@@ -1,0 +1,22 @@
+[project]
+name = "jepalab"
+version = "0.1.0"
+description = "Toy testbed for JEPA collapse, grounding and hierarchy experiments"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "torch>=2.4",
+    "torchvision>=0.19",
+    "numpy>=1.26",
+]
+
+# Only the interactive viewer needs a window: `uv run --group play python -m jepalab.play`.
+[dependency-groups]
+play = ["pygame>=2.5"]
+
+# The code is run in place with `python -m jepalab.run`, so there is nothing to build or install.
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120

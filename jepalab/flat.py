@@ -1,0 +1,441 @@
+"""Flat JEPA world model (experiments 1-3) and its controls.
+
+One embedding per frame; a predictor maps the embedding of frame t (and, if given, the action)
+to the embedding of frame t+1.
+"""
+
+from __future__ import annotations
+
+import copy
+import time
+from collections.abc import Callable
+from dataclasses import asdict, dataclass, field
+
+import torch
+import torch.nn.functional as F
+from torch import nn
+
+from .device import DeviceInfo, seed_everything
+from .losses import Regularizer, gaussian_nll, temporal_discrimination
+from .metrics import RidgeProbe, centred, mlp_probe_r2, rank_stats, sensitivity, static_fraction
+from .models import MLP, Decoder, Encoder, Predictor, PredOut, Receptor
+from .planning import evaluate_planning
+from .train import fit
+from .world import Batch, DotWorld, WorldCfg, factor_names, ingredient_names
+
+Tensor = torch.Tensor
+
+OBJECTIVES = ("jepa", "supervised", "autoencoder", "random")
+SUPERVISED_SCALE = 4.0  # positions lie in [0, 1]; this brings the regression targets to O(1)
+
+
+@dataclass(frozen=True)
+class FlatCfg:
+    world: WorldCfg = field(default_factory=WorldCfg)
+    # "jepa" is the method under test. The other objectives are controls, in which the encoder is
+    # shaped by its own loss and the predictor learns on top of it without sending gradients
+    # back: "supervised" regresses the true positions (the ceiling), "autoencoder" reconstructs
+    # the frame, "random" leaves the encoder untrained (the floor). Controls ignore the
+    # regulariser, the anchors, the target network, adapt_repr and the post-hoc phase.
+    objective: str = "jepa"
+    # model
+    dim: int = 64
+    width: int = 32
+    pred_kind: str = "det"  # det | hetero | latent
+    pred_hidden: int = 512
+    pred_residual: bool = True
+    latent_dim: int = 8
+    use_actions: bool = True
+    # prediction loss
+    onestep_w: float = 1.0  # one step ahead from every true embedding
+    rollout_w: float = 1.0  # open-loop rollout from the first frame over the whole episode
+    nll_beta: float = 0.0  # beta-NLL exponent of the heteroscedastic predictor; 0 = plain NLL
+    kl_w: float = 0.01  # weight of the KL term of the latent-variable predictor
+    # anti-collapse
+    reg_kind: str = "sigreg"  # none | sigreg | vicreg
+    reg_mode: str = "batch"  # batch | flat | time | centered
+    reg_w: float = 0.1
+    var_w: float = 16.0  # VICReg only
+    cov_w: float = 8.0  # VICReg only
+    adapt_repr: bool = False  # subtract each episode's temporal mean from the representation itself
+    target: str = "online"  # online (gradients on both sides) | stopgrad | ema
+    ema_start: float = 0.99
+    # anchors: losses whose targets the encoder cannot rewrite
+    idm_w: float = 0.0  # inverse dynamics: the action from two consecutive embeddings
+    reward_w: float = 0.0
+    receptor_w: float = 0.0  # regression onto a frozen random projection of the frame
+    tdisc_w: float = 0.0  # temporal discrimination (adjacent or distant frames)
+    tdisc_gap: int = 4
+    reward_scale: float = 5.0
+    # post-hoc arm: learn the encoder from passive video, freeze it, then fit an action predictor
+    posthoc: bool = False
+    posthoc_steps: int = 3000
+    # optimisation
+    steps: int = 6000
+    batch: int = 64
+    lr: float = 1e-3
+    weight_decay: float = 1e-4
+    warmup: int = 300
+    grad_clip: float = 1.0
+    # evaluation
+    probe_train_eps: int = 1000  # a multiple of five keeps whole episodes in the probes' held-out part
+    probe_test_eps: int = 500
+    mlp_probe_steps: int = 1500  # 0 switches the MLP probes off
+    plan: bool = True
+    plan_episodes: int = 64
+    log_every: int = 200
+    track_every: int = 500
+    seed: int = 0
+
+
+class FlatModel(nn.Module):
+    def __init__(self, cfg: FlatCfg, dev: DeviceInfo):
+        super().__init__()
+        if cfg.objective not in OBJECTIVES:
+            raise ValueError(f"unknown objective {cfg.objective!r}")
+        if cfg.target not in ("online", "stopgrad", "ema"):
+            raise ValueError(f"unknown target {cfg.target!r}")
+        world = cfg.world
+        if (cfg.use_actions or cfg.posthoc or cfg.idm_w > 0 or cfg.reward_w > 0) and not world.agent:
+            raise ValueError("actions, inverse dynamics and the reward head need a world with an agent")
+        if cfg.onestep_w <= 0 and cfg.rollout_w <= 0:
+            raise ValueError("onestep_w and rollout_w cannot both be zero: the predictor would have no loss")
+        self.cfg, self.dev = cfg, dev
+        jepa = cfg.objective == "jepa"
+        self.posthoc = jepa and cfg.posthoc
+        self.adapt = jepa and cfg.adapt_repr
+        self.normalise = jepa and cfg.target == "ema"
+        # In the post-hoc arm the encoder first learns from passive video.
+        self.use_actions = cfg.use_actions and not self.posthoc
+        self.factor_names = factor_names(world)
+
+        self.encoder = Encoder(cfg.dim, cfg.width, world.size)
+        if cfg.objective == "random":
+            self.encoder.requires_grad_(False)
+        self.predictor = self._new_predictor(cfg.pred_kind if jepa else "det")
+        self.reg = Regularizer(cfg.reg_kind if jepa else "none", cfg.reg_mode, cfg.var_w, cfg.cov_w)
+        self.idm = MLP(2 * cfg.dim, 2, 256) if jepa and cfg.idm_w > 0 else None
+        self.reward_head = MLP(cfg.dim, 1, 256) if jepa and cfg.reward_w > 0 else None
+        self.receptor = Receptor(world.size) if jepa and cfg.receptor_w > 0 else None
+        self.receptor_head = MLP(cfg.dim, Receptor.OUT_DIM, 256) if jepa and cfg.receptor_w > 0 else None
+        self.tdisc = MLP(2 * cfg.dim, 1, 256) if jepa and cfg.tdisc_w > 0 else None
+        self.target_encoder = copy.deepcopy(self.encoder).requires_grad_(False) if self.normalise else None
+        self.sup_head = nn.Linear(cfg.dim, 2 * len(self.factor_names)) if cfg.objective == "supervised" else None
+        self.decoder = Decoder(cfg.dim, cfg.width, world.size) if cfg.objective == "autoencoder" else None
+
+    def _new_predictor(self, kind: str) -> Predictor:
+        cfg = self.cfg
+        act_dim = 2 if self.use_actions else 0
+        return Predictor(cfg.dim, act_dim, kind, cfg.pred_hidden, cfg.latent_dim, cfg.pred_residual)
+
+    # ------------------------------------------------------------------ forward passes
+
+    def embed(self, frames: Tensor, encoder: nn.Module | None = None) -> Tensor:
+        """frames [N, 3, S, S] -> embeddings [N, D] in float32."""
+        net = self.encoder if encoder is None else encoder
+        with self.dev.autocast():
+            top = net.features(frames)[-1]
+        # The linear read-out always runs in float32: a half-precision output could not resolve
+        # the small differences between the embeddings of a nearly collapsed model.
+        z = net.head(top.float().flatten(1))
+        if self.normalise:
+            # EMA targets are layer-normalised as in I-JEPA. Normalising the online side as well
+            # keeps predictions and inputs in one space, so that rollouts remain meaningful.
+            z = F.layer_norm(z, (z.shape[-1],))
+        return z
+
+    def encode(self, obs: Tensor, encoder: nn.Module | None = None) -> Tensor:
+        """obs [B, T, 3, S, S] -> [B, T, D]."""
+        b, t = obs.shape[:2]
+        z = self.embed(obs.flatten(0, 1), encoder).view(b, t, -1)
+        if self.adapt:
+            z = z - z.mean(dim=1, keepdim=True)
+        return z
+
+    def predict(self, z: Tensor, actions: Tensor | None = None, z_next: Tensor | None = None) -> PredOut:
+        """One latent step. `actions` are in world units; a passive predictor ignores them."""
+        a = actions / self.cfg.world.agent_step if self.use_actions else None
+        return self.predictor(z, a, z_next)
+
+    def step_latent(self, z: Tensor, actions: Tensor) -> Tensor:
+        return self.predict(z, actions).mean
+
+    # ------------------------------------------------------------------ losses
+
+    def _rollout_loss(self, z0: Tensor, actions: Tensor | None, target: Tensor) -> Tensor:
+        z, total = z0, z0.new_zeros(())
+        steps = target.shape[1] - 1
+        for t in range(steps):
+            z = self.predict(z, None if actions is None else actions[:, t]).mean
+            total = total + F.mse_loss(z, target[:, t + 1])
+        return total / steps
+
+    def loss(self, batch: Batch) -> tuple[Tensor, dict[str, Tensor]]:
+        cfg = self.cfg
+        z = self.encode(batch.obs)
+        if cfg.objective != "jepa":
+            return self._control_loss(batch, z)
+        if cfg.target == "online":
+            target = z
+        elif cfg.target == "stopgrad":
+            target = z.detach()
+        else:
+            with torch.no_grad():
+                target = self.encode(batch.obs, self.target_encoder)
+        actions = batch.actions if self.use_actions else None
+        parts: dict[str, Tensor] = {}
+        total = z.new_zeros(())
+
+        if cfg.onestep_w > 0:
+            out = self.predict(z[:, :-1], actions, target[:, 1:] if cfg.pred_kind == "latent" else None)
+            if out.logvar is None:
+                parts["pred"] = F.mse_loss(out.mean, target[:, 1:])
+            else:
+                parts["pred"] = gaussian_nll(out.mean, out.logvar, target[:, 1:], cfg.nll_beta)
+            total = total + cfg.onestep_w * parts["pred"]
+            if out.kl is not None:
+                parts["kl"] = out.kl.mean()
+                total = total + cfg.kl_w * parts["kl"]
+        if cfg.rollout_w > 0:
+            parts["rollout"] = self._rollout_loss(z[:, 0], actions, target)
+            total = total + cfg.rollout_w * parts["rollout"]
+        if self.reg.kind != "none":
+            parts["reg"] = self.reg(z)
+            total = total + cfg.reg_w * parts["reg"]
+
+        if self.idm is not None:
+            guess = self.idm(torch.cat([z[:, :-1], z[:, 1:]], dim=-1))
+            parts["idm"] = F.mse_loss(guess, batch.actions / cfg.world.agent_step)
+            total = total + cfg.idm_w * parts["idm"]
+        if self.reward_head is not None:
+            parts["reward"] = F.mse_loss(self.reward_head(z).squeeze(-1), cfg.reward_scale * batch.reward)
+            total = total + cfg.reward_w * parts["reward"]
+        if self.receptor is not None:
+            seen = self.receptor(batch.obs.flatten(0, 1)).view(z.shape[0], z.shape[1], -1)
+            parts["receptor"] = F.mse_loss(self.receptor_head(z), seen)
+            total = total + cfg.receptor_w * parts["receptor"]
+        if self.tdisc is not None:
+            parts["tdisc"] = temporal_discrimination(self.tdisc, z, cfg.tdisc_gap)
+            total = total + cfg.tdisc_w * parts["tdisc"]
+        return total, parts
+
+    def _predictor_loss(self, z: Tensor, actions: Tensor | None) -> tuple[Tensor, dict[str, Tensor]]:
+        """The prediction losses, weighted as in the main objective, for a predictor that learns
+        on embeddings it cannot change."""
+        cfg = self.cfg
+        parts: dict[str, Tensor] = {}
+        total = z.new_zeros(())
+        if cfg.onestep_w > 0:
+            parts["pred"] = F.mse_loss(self.predict(z[:, :-1], actions).mean, z[:, 1:])
+            total = total + cfg.onestep_w * parts["pred"]
+        if cfg.rollout_w > 0:
+            parts["rollout"] = self._rollout_loss(z[:, 0], actions, z)
+            total = total + cfg.rollout_w * parts["rollout"]
+        return total, parts
+
+    def _control_loss(self, batch: Batch, z: Tensor) -> tuple[Tensor, dict[str, Tensor]]:
+        """Controls: the encoder's own objective, plus a predictor fitted on detached embeddings."""
+        parts: dict[str, Tensor] = {}
+        total = z.new_zeros(())
+        if self.sup_head is not None:
+            truth = torch.cat([batch.factors[name] for name in self.factor_names], dim=-1)
+            parts["supervised"] = F.mse_loss(self.sup_head(z), SUPERVISED_SCALE * (truth - 0.5))
+            total = total + parts["supervised"]
+        if self.decoder is not None:
+            with self.dev.autocast():
+                recon = self.decoder(z.flatten(0, 1))
+            parts["recon"] = F.mse_loss(recon.float(), batch.obs.flatten(0, 1))
+            total = total + parts["recon"]
+        pred_total, pred_parts = self._predictor_loss(z.detach(), batch.actions if self.use_actions else None)
+        return total + pred_total, {**parts, **pred_parts}
+
+    def start_posthoc(self) -> list[Tensor]:
+        """Freeze the encoder and attach a fresh action-conditioned predictor (the V-JEPA 2-AC
+        recipe). Returns the parameters that remain trainable."""
+        self.encoder.requires_grad_(False)
+        self.use_actions = True
+        self.predictor = self._new_predictor("det").to(self.dev.device)
+        return list(self.predictor.parameters())
+
+    def posthoc_loss(self, batch: Batch) -> tuple[Tensor, dict[str, Tensor]]:
+        with torch.no_grad():
+            z = self.encode(batch.obs)
+        return self._predictor_loss(z, batch.actions)
+
+    @torch.no_grad()
+    def update_target(self, momentum: float) -> None:
+        if self.target_encoder is None:
+            return
+        for slow, fast in zip(self.target_encoder.parameters(), self.encoder.parameters()):
+            slow.lerp_(fast, 1.0 - momentum)
+
+
+# ---------------------------------------------------------------------- evaluation
+
+
+@torch.no_grad()
+def _collect(model: FlatModel, world: DotWorld, episodes: int, chunk: int = 128) -> dict:
+    """Embeddings and ground truth of freshly sampled episodes, on the CPU."""
+    zs, acts, bgs = [], [], []
+    factors: dict[str, list[Tensor]] = {}
+    for start in range(0, episodes, chunk):
+        batch = world.sample(min(chunk, episodes - start))
+        zs.append(model.encode(batch.obs).cpu())
+        if batch.actions is not None:
+            acts.append(batch.actions.cpu())
+        if batch.bg_code is not None:
+            bgs.append(batch.bg_code.cpu())
+        for name, value in batch.factors.items():
+            factors.setdefault(name, []).append(value.cpu())
+    return {
+        "z": torch.cat(zs),
+        "actions": torch.cat(acts) if acts else None,
+        "bg_code": torch.cat(bgs) if bgs else None,
+        "factors": {name: torch.cat(values) for name, values in factors.items()},
+    }
+
+
+@torch.no_grad()
+def _sensitivity(model: FlatModel, world: DotWorld, episodes: int, chunk: int = 128) -> dict[str, float]:
+    """Share of the embedding's variance owed to each ingredient of the frame: embed fresh
+    episodes as they are and with one ingredient exchanged between episodes (metrics.sensitivity)."""
+    names = ingredient_names(world.cfg)
+    plain: list[Tensor] = []
+    moved: dict[str, list[Tensor]] = {name: [] for name in names}
+    for start in range(0, episodes, chunk):
+        n = min(chunk, episodes - start)
+        if n < 2:  # an exchange needs a neighbouring episode
+            break
+        batch = world.sample(n)
+        plain.append(model.encode(batch.obs).cpu())
+        for name in names:
+            moved[name].append(model.encode(world.swapped(batch, name)).cpu())
+    if not plain:
+        return {}
+    z = torch.cat(plain)
+    return {name: sensitivity(z, torch.cat(parts)) for name, parts in moved.items()}
+
+
+@torch.no_grad()
+def evaluate_flat(model: FlatModel, cfg: FlatCfg, dev: DeviceInfo) -> dict:
+    """Probe the trained model on episodes it has never seen. The probes are fitted on one set
+    of episodes and scored on another."""
+    tr = _collect(model, DotWorld(cfg.world, dev.device, cfg.seed + 1_000_003), cfg.probe_train_eps)
+    te = _collect(model, DotWorld(cfg.world, dev.device, cfg.seed + 2_000_003), cfg.probe_test_eps)
+    z_tr, z_te = tr["z"].flatten(0, 1), te["z"].flatten(0, 1)
+    f_tr = {name: f.flatten(0, 1) for name, f in tr["factors"].items()}
+    f_te = {name: f.flatten(0, 1) for name, f in te["factors"].items()}
+
+    out: dict = dict(rank_stats(z_te))
+    out["static_frac"] = static_fraction(te["z"])
+    # For reference: the value static_frac would take for a code that held exactly one object's
+    # position. Positions change slowly, so even such a code is mostly "static".
+    out["static_frac_truth"] = {name: static_fraction(f) for name, f in te["factors"].items() if name != "wall"}
+    sens_world = DotWorld(cfg.world, dev.device, cfg.seed + 4_000_003)
+    out["sens"] = _sensitivity(model, sens_world, min(cfg.probe_test_eps, 256))
+
+    probe = RidgeProbe().fit(z_tr, f_tr)
+    out["lin_r2"] = probe.r2(z_te, f_te)
+    # The same read-out for movement within an episode: embeddings and positions both have their
+    # episode means removed. lin_r2 is dominated by where an object is in the episode as a whole;
+    # this one asks whether its motion is followed. It is also the only fair read-out for the
+    # adapted representation, which cannot hold absolute positions by construction.
+    moving = [name for name in tr["factors"] if name != "wall"]
+    within = RidgeProbe().fit(
+        centred(tr["z"]).flatten(0, 1), {name: centred(tr["factors"][name]).flatten(0, 1) for name in moving}
+    )
+    out["within_r2"] = within.r2(
+        centred(te["z"]).flatten(0, 1), {name: centred(te["factors"][name]).flatten(0, 1) for name in moving}
+    )
+    if cfg.mlp_probe_steps > 0:
+        out["mlp_r2"] = {
+            name: mlp_probe_r2(z_tr, f_tr[name], z_te, f_te[name], dev.device, cfg.mlp_probe_steps) for name in f_tr
+        }
+    if tr["bg_code"] is not None and not model.adapt:
+        # The background is too high-dimensional to be read out of 64 numbers, so the question is
+        # asked the other way round: how much of each episode's mean embedding does it explain?
+        # (The adapted representation has no episode mean to explain.)
+        bg_probe = RidgeProbe().fit(tr["bg_code"], {"z": tr["z"].mean(1)})
+        out["bg_explains_z"] = bg_probe.r2(te["bg_code"], {"z": te["z"].mean(1)})["z"]
+
+    if model.use_actions and "agent" in f_tr:
+        # Roll the predictor forward from the first frame with the true actions and read the
+        # agent's position off the predicted embeddings. "copy" is the same read-out applied to
+        # the first embedding: what one gets by assuming that nothing moves. "skill" is the share
+        # of the copy's error that the rollout removes (1: perfect, 0: no better than copying).
+        # In the adapted arm positions are taken relative to the episode mean and read with the
+        # within-episode probe.
+        reader = within if model.adapt else probe
+        agent = centred(te["factors"]["agent"]) if model.adapt else te["factors"]["agent"]
+        z_all, actions = te["z"].to(dev.device), te["actions"].to(dev.device)
+        z, steps = z_all[:, 0], z_all.shape[1] - 1
+        out["rollout_r2"], out["copy_r2"], out["rollout_skill"] = {}, {}, {}
+        for t in range(steps):
+            z = model.step_latent(z, actions[:, t])
+            if t + 1 in (1, 4, steps):
+                key, truth = f"agent@{t + 1}", {"agent": agent[:, t + 1]}
+                rolled, copied = reader.r2(z, truth)["agent"], reader.r2(z_all[:, 0], truth)["agent"]
+                out["rollout_r2"][key], out["copy_r2"][key] = rolled, copied
+                out["rollout_skill"][key] = (rolled - copied) / (1.0 - copied) if copied < 1.0 - 1e-9 else float("nan")
+
+    # Planning needs single frames to be embeddable, which the adapted representation is not.
+    if cfg.plan and model.use_actions and not model.adapt:
+        plan_world = DotWorld(cfg.world, dev.device, cfg.seed + 3_000_003)
+        out.update(evaluate_planning(plan_world, model.embed, model.step_latent, cfg.plan_episodes))
+    return out
+
+
+# ---------------------------------------------------------------------- one run
+
+
+def run_flat(cfg: FlatCfg, dev: DeviceInfo, log: Callable[[str], None] | None = None) -> dict:
+    seed_everything(cfg.seed)
+    # The data stream gets a seed of its own: seeded like the global generator, it would repeat
+    # the random numbers that initialise the network.
+    world = DotWorld(cfg.world, dev.device, cfg.seed + 5_000_003)
+    model = FlatModel(cfg, dev).to(dev.device)
+    if model.receptor is not None:
+        model.receptor.calibrate(world.sample(64).obs.flatten(0, 1))
+
+    track_batch = DotWorld(cfg.world, dev.device, cfg.seed + 7_000_003).sample(64)
+    track: list[dict] = []
+
+    def tracker(step: int) -> None:
+        with torch.no_grad():
+            z = model.encode(track_batch.obs)
+        stats = rank_stats(z.flatten(0, 1))
+        track.append({"step": step, **stats})
+        if log is not None:
+            log(f"step {step}: rankme {stats['rankme']:.2f}, total_std {stats['total_std']:.3g}")
+
+    started = time.time()
+    params = [p for p in model.parameters() if p.requires_grad]
+    history, diverged = fit(model, world, params, cfg.steps, cfg, model.loss, tracker, log)
+    posthoc_history: list[dict] = []
+    if model.posthoc and not diverged:
+        if log is not None:
+            log("encoder frozen; fitting the action-conditioned predictor")
+        posthoc_history, diverged = fit(
+            model, world, model.start_posthoc(), cfg.posthoc_steps, cfg, model.posthoc_loss, None, log
+        )
+    dev.synchronize()
+    train_seconds = time.time() - started
+    metrics: dict = {}
+    if not diverged:
+        if log is not None:
+            log(f"training took {train_seconds:.0f} s; evaluating")
+        with dev.exact() as exact:  # measurements never use reduced precision
+            model.dev = exact
+            metrics = evaluate_flat(model, cfg, exact)
+
+    return {
+        "kind": "flat",
+        "config": asdict(cfg),
+        "device": dev.describe(),
+        "train_seconds": train_seconds,
+        "diverged": diverged,
+        "metrics": metrics,
+        "track": track,
+        "history": history,
+        "posthoc_history": posthoc_history,
+    }
