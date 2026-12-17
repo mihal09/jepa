@@ -1982,3 +1982,34 @@
 2026-12-17 13:23:32        training took 222 s; evaluating
 2026-12-17 13:23:35  [15/15] static-sigreg-receptor seed 3: done in 3.7 min | rankme 61.6; total_std 0.978; plan_success 0.172; sens[agent] 0.00; sens[background] 0.98; R2[agent] -0.00
 2026-12-17 13:23:35  finished: 15 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/exp1/run.log
+2026-12-17 16:54:36  ==== python -m jepalab.run exp1 --seeds 0 --quiet
+2026-12-17 16:54:37  exp1 (anchors versus the regulariser): 26 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-17 16:54:37  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-17 16:54:37  results and logs in /home/michal/jepa/results/exp1
+2026-12-17 16:54:37  [1/26] clean-none-none seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [2/26] clean-none-idm seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [3/26] clean-none-reward seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [4/26] clean-none-receptor seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [5/26] clean-sigreg-none seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [6/26] clean-sigreg-idm seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [7/26] clean-sigreg-reward seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [8/26] clean-sigreg-receptor seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [9/26] clean-ema seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [10/26] clean-posthoc seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [11/26] clean-ctrl_random seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [12/26] clean-ctrl_supervised seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [13/26] clean-ctrl_autoenc seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [14/26] static-none-none seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [15/26] static-none-idm seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [16/26] static-none-reward seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [17/26] static-none-receptor seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [18/26] static-sigreg-none seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [19/26] static-sigreg-idm seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [20/26] static-sigreg-reward seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [21/26] static-sigreg-receptor seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [22/26] static-ema seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [23/26] static-posthoc seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [24/26] static-ctrl_random seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [25/26] static-ctrl_supervised seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  [26/26] static-ctrl_autoenc seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:37  finished: 0 done, 26 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/exp1/run.log

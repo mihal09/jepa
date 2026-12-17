@@ -1,0 +1,4 @@
+2026-12-17 15:46:48  [8/20] ou-random seed 0: started
+2026-12-17 15:46:48        step 0: rankme h0_L1_k1 58.01, h1_L2_k5 58.62, h2_L3_k10 59.85
+2026-12-17 15:46:48        training took 0 s; evaluating
+2026-12-17 15:47:03  [8/20] ou-random seed 0: done in 0.2 min | h0_L1_k1: rankme 58.4, R2 ou0 0.57, ou1 0.45, ou2 0.40; h1_L2_k5: rankme 59.0, R2 ou0 0.52, ou1 0.39, ou2 0.29; h2_L3_k10: rankme 60.2, R2 ou0 0.53, ou1 0.35, ou2 0.22

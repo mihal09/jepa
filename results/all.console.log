@@ -84,26 +84,48 @@ results and logs in /home/michal/jepa/results/exp3
 [17/27] mid-ctrl_supervised seed 0: result exists, skipped (--force reruns it)
 [18/27] mid-ctrl_autoenc seed 0: result exists, skipped (--force reruns it)
 [19/27] high-det seed 0: result exists, skipped (--force reruns it)
-[20/27] high-det-reward seed 0: started
-[20/27] high-det-reward seed 0: done in 3.6 min | rankme 41.8; total_std 0.972; sens[agent] 1.00; sens[stoch] 0.00; R2[agent] 1.00; R2[stoch] 0.74
-[21/27] high-hetero seed 0: started
-[21/27] high-hetero seed 0: done in 3.3 min | rankme 6.87; total_std 1.27; sens[agent] 1.01; sens[stoch] 0.00; R2[agent] 1.00; R2[stoch] -0.00
-[22/27] high-hetero-reward seed 0: started
-[22/27] high-hetero-reward seed 0: done in 3.3 min | rankme 6.12; total_std 1.14; sens[agent] 1.01; sens[stoch] 0.40; R2[agent] 1.00; R2[stoch] 0.40
-[23/27] high-latent seed 0: started
-[23/27] high-latent seed 0: done in 3.4 min | rankme 41.7; total_std 0.968; sens[agent] 1.00; sens[stoch] 0.00; R2[agent] 1.00; R2[stoch] -0.00
-[24/27] high-latent-reward seed 0: started
-[24/27] high-latent-reward seed 0: done in 3.4 min | rankme 42.6; total_std 0.978; sens[agent] 0.98; sens[stoch] 0.10; R2[agent] 1.00; R2[stoch] 0.50
-[25/27] high-ctrl_random seed 0: started
-[25/27] high-ctrl_random seed 0: done in 1.2 min | rankme 58.4; total_std 0.291; sens[agent] 0.39; sens[stoch] 0.80; R2[agent] 0.26; R2[stoch] 0.71
-[26/27] high-ctrl_supervised seed 0: started
-[26/27] high-ctrl_supervised seed 0: done in 3.2 min | rankme 15.6; total_std 0.573; sens[agent] 0.52; sens[stoch] 0.51; R2[agent] 1.00; R2[stoch] 1.00
-[27/27] high-ctrl_autoenc seed 0: started
-[27/27] high-ctrl_autoenc seed 0: done in 7.2 min | rankme 50.7; total_std 1.36; sens[agent] 0.49; sens[stoch] 0.62; R2[agent] 0.86; R2[stoch] 0.95
-finished: 8 done, 19 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/exp3/run.log
+[20/27] high-det-reward seed 0: result exists, skipped (--force reruns it)
+[21/27] high-hetero seed 0: result exists, skipped (--force reruns it)
+[22/27] high-hetero-reward seed 0: result exists, skipped (--force reruns it)
+[23/27] high-latent seed 0: result exists, skipped (--force reruns it)
+[24/27] high-latent-reward seed 0: result exists, skipped (--force reruns it)
+[25/27] high-ctrl_random seed 0: result exists, skipped (--force reruns it)
+[26/27] high-ctrl_supervised seed 0: result exists, skipped (--force reruns it)
+[27/27] high-ctrl_autoenc seed 0: result exists, skipped (--force reruns it)
+finished: 0 done, 27 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/exp3/run.log
 ==== python -m jepalab.run exp4 --seeds 0 --quiet
 exp4 (hierarchical prediction: levels and horizons): 20 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
 torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
 results and logs in /home/michal/jepa/results/exp4
-[1/20] ou-base_final seed 0: started
-interrupted by SIGTERM; finished runs are kept and the same command resumes the grid
+[1/20] ou-base_final seed 0: result exists, skipped (--force reruns it)
+[2/20] ou-A_k1 seed 0: result exists, skipped (--force reruns it)
+[3/20] ou-B seed 0: result exists, skipped (--force reruns it)
+[4/20] ou-B_rev seed 0: result exists, skipped (--force reruns it)
+[5/20] ou-final_multi seed 0: result exists, skipped (--force reruns it)
+[6/20] ou-B_ctx seed 0: result exists, skipped (--force reruns it)
+[7/20] ou-B_sigreg seed 0: result exists, skipped (--force reruns it)
+[8/20] ou-random seed 0: result exists, skipped (--force reruns it)
+[9/20] ou_static-base_final seed 0: result exists, skipped (--force reruns it)
+[10/20] ou_static-A_k1 seed 0: result exists, skipped (--force reruns it)
+[11/20] ou_static-B seed 0: result exists, skipped (--force reruns it)
+[12/20] ou_static-B_rev seed 0: result exists, skipped (--force reruns it)
+[13/20] ou_static-final_multi seed 0: result exists, skipped (--force reruns it)
+[14/20] ou_static-B_ctx seed 0: result exists, skipped (--force reruns it)
+[15/20] ou_static-B_sigreg seed 0: result exists, skipped (--force reruns it)
+[16/20] ou_static-random seed 0: result exists, skipped (--force reruns it)
+[17/20] agent-B seed 0: result exists, skipped (--force reruns it)
+[18/20] agent-B_act seed 0: result exists, skipped (--force reruns it)
+[19/20] agent-B_rev seed 0: result exists, skipped (--force reruns it)
+[20/20] agent-B_rev_act seed 0: result exists, skipped (--force reruns it)
+finished: 0 done, 20 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/exp4/run.log
+==== python -m jepalab.run exp5 --seeds 0 --quiet
+exp5 (per-stage regularisation on CIFAR-10): 3 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+results and logs in /home/michal/jepa/results/exp5
+[1/3] final seed 0: started
+[1/3] final seed 0: done in 19.7 min | acc[stage1] 0.536; acc[stage2] 0.629; acc[stage3] 0.740; acc[stage4] 0.771; acc[concat] 0.798
+[2/3] per_block seed 0: started
+[2/3] per_block seed 0: done in 20.1 min | acc[stage1] 0.603; acc[stage2] 0.696; acc[stage3] 0.748; acc[stage4] 0.752; acc[concat] 0.783
+[3/3] blockwise seed 0: started
+[3/3] blockwise seed 0: done in 18.4 min | acc[stage1] 0.622; acc[stage2] 0.690; acc[stage3] 0.722; acc[stage4] 0.733; acc[concat] 0.758
+finished: 3 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/exp5/run.log

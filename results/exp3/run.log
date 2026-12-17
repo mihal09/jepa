@@ -1283,3 +1283,35 @@
 2026-12-17 03:32:42        training took 426 s; evaluating
 2026-12-17 03:32:46  [27/27] high-ctrl_autoenc seed 0: done in 7.2 min | rankme 50.7; total_std 1.36; sens[agent] 0.49; sens[stoch] 0.62; R2[agent] 0.86; R2[stoch] 0.95
 2026-12-17 03:32:46  finished: 8 done, 19 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/exp3/run.log
+2026-12-17 16:54:39  ==== python -m jepalab.run exp3 --seeds 0 --quiet
+2026-12-17 16:54:39  exp3 (uncertainty: deterministic, heteroscedastic and latent-variable predictors): 27 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-17 16:54:39  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-17 16:54:39  results and logs in /home/michal/jepa/results/exp3
+2026-12-17 16:54:39  [1/27] low-det seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [2/27] low-det-reward seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [3/27] low-hetero seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [4/27] low-hetero-reward seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [5/27] low-latent seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [6/27] low-latent-reward seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [7/27] low-ctrl_random seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [8/27] low-ctrl_supervised seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [9/27] low-ctrl_autoenc seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [10/27] mid-det seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [11/27] mid-det-reward seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [12/27] mid-hetero seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [13/27] mid-hetero-reward seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [14/27] mid-latent seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [15/27] mid-latent-reward seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [16/27] mid-ctrl_random seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [17/27] mid-ctrl_supervised seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [18/27] mid-ctrl_autoenc seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [19/27] high-det seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [20/27] high-det-reward seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [21/27] high-hetero seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [22/27] high-hetero-reward seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [23/27] high-latent seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [24/27] high-latent-reward seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [25/27] high-ctrl_random seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [26/27] high-ctrl_supervised seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  [27/27] high-ctrl_autoenc seed 0: result exists, skipped (--force reruns it)
+2026-12-17 16:54:39  finished: 0 done, 27 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/exp3/run.log
