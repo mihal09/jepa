@@ -1,0 +1,46 @@
+2026-12-17 03:32:48  ==== python -m jepalab.run exp4 --seeds 0 --quiet
+2026-12-17 03:32:48  exp4 (hierarchical prediction: levels and horizons): 20 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-17 03:32:48  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-17 03:32:48  results and logs in /home/michal/jepa/results/exp4
+2026-12-17 03:32:48  [1/20] ou-base_final seed 0: started
+2026-12-17 03:32:50        step 0: rankme h0_L3_k1 59.94
+2026-12-17 03:33:03        step 200/6000  loss 0.1512  pred0 0.1512  (14 s)
+2026-12-17 03:33:13        step 400/6000  loss 0.02684  pred0 0.02684  (24 s)
+2026-12-17 03:33:18        step 500: rankme h0_L3_k1 20.93
+2026-12-17 03:33:23        step 600/6000  loss 0.06687  pred0 0.06687  (34 s)
+2026-12-17 03:33:33        step 800/6000  loss 0.09575  pred0 0.09575  (44 s)
+2026-12-17 03:33:43        step 1000/6000  loss 0.1112  pred0 0.1112  (54 s)
+2026-12-17 03:33:43        step 1000: rankme h0_L3_k1 23.89
+2026-12-17 03:33:53        step 1200/6000  loss 0.1204  pred0 0.1204  (64 s)
+2026-12-17 03:34:03        step 1400/6000  loss 0.1287  pred0 0.1287  (74 s)
+2026-12-17 03:34:08        step 1500: rankme h0_L3_k1 24.86
+2026-12-17 03:34:13        step 1600/6000  loss 0.1363  pred0 0.1363  (84 s)
+2026-12-17 03:34:23        step 1800/6000  loss 0.1415  pred0 0.1415  (94 s)
+2026-12-17 03:34:33        step 2000/6000  loss 0.1462  pred0 0.1462  (104 s)
+2026-12-17 03:34:33        step 2000: rankme h0_L3_k1 25.12
+2026-12-17 03:34:43        step 2200/6000  loss 0.1504  pred0 0.1504  (114 s)
+2026-12-17 03:34:53        step 2400/6000  loss 0.1526  pred0 0.1526  (124 s)
+2026-12-17 03:34:58        step 2500: rankme h0_L3_k1 25.25
+2026-12-17 03:35:03        step 2600/6000  loss 0.1542  pred0 0.1542  (134 s)
+2026-12-17 03:35:13        step 2800/6000  loss 0.1569  pred0 0.1569  (144 s)
+2026-12-17 03:35:23        step 3000/6000  loss 0.1583  pred0 0.1583  (154 s)
+2026-12-17 03:35:23        step 3000: rankme h0_L3_k1 25.30
+2026-12-17 03:35:33        step 3200/6000  loss 0.1601  pred0 0.1601  (164 s)
+2026-12-17 03:35:43        step 3400/6000  loss 0.1607  pred0 0.1607  (174 s)
+2026-12-17 03:35:48        step 3500: rankme h0_L3_k1 25.30
+2026-12-17 03:35:53        step 3600/6000  loss 0.1603  pred0 0.1603  (184 s)
+2026-12-17 03:36:03        step 3800/6000  loss 0.1614  pred0 0.1614  (194 s)
+2026-12-17 03:36:13        step 4000/6000  loss 0.1615  pred0 0.1615  (204 s)
+2026-12-17 03:36:13        step 4000: rankme h0_L3_k1 25.41
+2026-12-17 03:36:23        step 4200/6000  loss 0.162  pred0 0.162  (214 s)
+2026-12-17 03:36:33        step 4400/6000  loss 0.1621  pred0 0.1621  (224 s)
+2026-12-17 03:36:38        step 4500: rankme h0_L3_k1 25.42
+2026-12-17 03:36:43        step 4600/6000  loss 0.1617  pred0 0.1617  (234 s)
+2026-12-17 03:36:53        step 4800/6000  loss 0.1615  pred0 0.1615  (244 s)
+2026-12-17 03:37:03        step 5000/6000  loss 0.1618  pred0 0.1618  (254 s)
+2026-12-17 03:37:03        step 5000: rankme h0_L3_k1 25.43
+2026-12-17 03:37:13        step 5200/6000  loss 0.1615  pred0 0.1615  (264 s)
+2026-12-17 03:37:23        step 5400/6000  loss 0.1619  pred0 0.1619  (274 s)
+2026-12-17 03:37:28        step 5500: rankme h0_L3_k1 25.50
+2026-12-17 03:37:33        step 5600/6000  loss 0.1619  pred0 0.1619  (284 s)
+2026-12-17 03:37:40  interrupted by SIGTERM; finished runs are kept and the same command resumes the grid

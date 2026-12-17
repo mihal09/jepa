@@ -1,0 +1,46 @@
+2026-12-17 03:22:22  [26/27] high-ctrl_supervised seed 0: started
+2026-12-17 03:22:22        step 0: rankme 58.03, total_std 0.29
+2026-12-17 03:22:29        step 200/6000  loss 0.1795  supervised 0.09036  pred 0.08909  (6 s)
+2026-12-17 03:22:35        step 400/6000  loss 0.04486  supervised 0.001793  pred 0.04306  (13 s)
+2026-12-17 03:22:38        step 500: rankme 20.44, total_std 0.519
+2026-12-17 03:22:41        step 600/6000  loss 0.04093  supervised 0.0001975  pred 0.04073  (19 s)
+2026-12-17 03:22:48        step 800/6000  loss 0.04146  supervised 0.0004148  pred 0.04104  (25 s)
+2026-12-17 03:22:54        step 1000/6000  loss 0.04145  supervised 0.0003029  pred 0.04115  (32 s)
+2026-12-17 03:22:54        step 1000: rankme 18.43, total_std 0.532
+2026-12-17 03:23:00        step 1200/6000  loss 0.04157  supervised 0.0001003  pred 0.04147  (38 s)
+2026-12-17 03:23:06        step 1400/6000  loss 0.04313  supervised 0.0005184  pred 0.04261  (44 s)
+2026-12-17 03:23:10        step 1500: rankme 16.87, total_std 0.55
+2026-12-17 03:23:13        step 1600/6000  loss 0.04401  supervised 9.999e-05  pred 0.04391  (51 s)
+2026-12-17 03:23:19        step 1800/6000  loss 0.04407  supervised 1.55e-05  pred 0.04406  (57 s)
+2026-12-17 03:23:25        step 2000/6000  loss 0.0442  supervised 0.0001267  pred 0.04408  (63 s)
+2026-12-17 03:23:25        step 2000: rankme 16.57, total_std 0.557
+2026-12-17 03:23:32        step 2200/6000  loss 0.04513  supervised 0.0001402  pred 0.04499  (70 s)
+2026-12-17 03:23:38        step 2400/6000  loss 0.04609  supervised 0.0002584  pred 0.04583  (76 s)
+2026-12-17 03:23:41        step 2500: rankme 15.88, total_std 0.571
+2026-12-17 03:23:44        step 2600/6000  loss 0.04606  supervised 5.261e-05  pred 0.04601  (82 s)
+2026-12-17 03:23:51        step 2800/6000  loss 0.04621  supervised 1.371e-05  pred 0.0462  (88 s)
+2026-12-17 03:23:57        step 3000/6000  loss 0.04624  supervised 1.011e-05  pred 0.04623  (95 s)
+2026-12-17 03:23:57        step 3000: rankme 15.66, total_std 0.572
+2026-12-17 03:24:03        step 3200/6000  loss 0.04653  supervised 5.919e-06  pred 0.04652  (101 s)
+2026-12-17 03:24:10        step 3400/6000  loss 0.04613  supervised 1.357e-05  pred 0.04612  (108 s)
+2026-12-17 03:24:13        step 3500: rankme 15.57, total_std 0.572
+2026-12-17 03:24:16        step 3600/6000  loss 0.04669  supervised 1.365e-05  pred 0.04668  (114 s)
+2026-12-17 03:24:22        step 3800/6000  loss 0.04659  supervised 1.053e-05  pred 0.04658  (120 s)
+2026-12-17 03:24:29        step 4000/6000  loss 0.04663  supervised 6.107e-06  pred 0.04663  (127 s)
+2026-12-17 03:24:29        step 4000: rankme 15.48, total_std 0.573
+2026-12-17 03:24:35        step 4200/6000  loss 0.04667  supervised 4.015e-06  pred 0.04667  (133 s)
+2026-12-17 03:24:41        step 4400/6000  loss 0.04676  supervised 4.563e-06  pred 0.04675  (139 s)
+2026-12-17 03:24:44        step 4500: rankme 15.42, total_std 0.573
+2026-12-17 03:24:48        step 4600/6000  loss 0.04654  supervised 2.933e-06  pred 0.04654  (145 s)
+2026-12-17 03:24:54        step 4800/6000  loss 0.04648  supervised 2.608e-06  pred 0.04648  (152 s)
+2026-12-17 03:25:00        step 5000/6000  loss 0.04648  supervised 2.229e-06  pred 0.04648  (158 s)
+2026-12-17 03:25:00        step 5000: rankme 15.38, total_std 0.573
+2026-12-17 03:25:07        step 5200/6000  loss 0.04671  supervised 2.176e-06  pred 0.04671  (164 s)
+2026-12-17 03:25:13        step 5400/6000  loss 0.04639  supervised 2.07e-06  pred 0.04638  (171 s)
+2026-12-17 03:25:16        step 5500: rankme 15.34, total_std 0.573
+2026-12-17 03:25:19        step 5600/6000  loss 0.04663  supervised 1.887e-06  pred 0.04663  (177 s)
+2026-12-17 03:25:26        step 5800/6000  loss 0.04641  supervised 1.871e-06  pred 0.04641  (183 s)
+2026-12-17 03:25:32        step 6000/6000  loss 0.04647  supervised 1.987e-06  pred 0.04646  (190 s)
+2026-12-17 03:25:32        step 6000: rankme 15.32, total_std 0.573
+2026-12-17 03:25:32        training took 190 s; evaluating
+2026-12-17 03:25:36  [26/27] high-ctrl_supervised seed 0: done in 3.2 min | rankme 15.6; total_std 0.573; sens[agent] 0.52; sens[stoch] 0.51; R2[agent] 1.00; R2[stoch] 1.00

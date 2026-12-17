@@ -26,3 +26,21 @@
 2026-12-17 03:19:44        step 3500: rankme 39.46, total_std 0.964
 2026-12-17 03:19:48        step 3600/6000  loss 0.1636  pred 0.008481  kl 0.8359  reg 1.455  reward 0.001341  (122 s)
 2026-12-17 03:19:54        step 3800/6000  loss 0.1626  pred 0.008216  kl 0.8331  reg 1.45  reward 0.001116  (129 s)
+2026-12-17 03:20:01        step 4000/6000  loss 0.1612  pred 0.007972  kl 0.8296  reg 1.44  reward 0.0009032  (135 s)
+2026-12-17 03:20:01        step 4000: rankme 40.37, total_std 0.962
+2026-12-17 03:20:08        step 4200/6000  loss 0.1602  pred 0.007688  kl 0.8169  reg 1.434  reward 0.0009418  (142 s)
+2026-12-17 03:20:14        step 4400/6000  loss 0.1593  pred 0.007409  kl 0.8042  reg 1.431  reward 0.0007454  (149 s)
+2026-12-17 03:20:17        step 4500: rankme 40.91, total_std 0.964
+2026-12-17 03:20:21        step 4600/6000  loss 0.1582  pred 0.0071  kl 0.7931  reg 1.424  reward 0.0007573  (155 s)
+2026-12-17 03:20:27        step 4800/6000  loss 0.1582  pred 0.006885  kl 0.7915  reg 1.428  reward 0.0006117  (162 s)
+2026-12-17 03:20:34        step 5000/6000  loss 0.1557  pred 0.006625  kl 0.7833  reg 1.408  reward 0.0004358  (168 s)
+2026-12-17 03:20:34        step 5000: rankme 41.16, total_std 0.971
+2026-12-17 03:20:40        step 5200/6000  loss 0.1546  pred 0.006295  kl 0.7727  reg 1.401  reward 0.0004905  (175 s)
+2026-12-17 03:20:47        step 5400/6000  loss 0.1554  pred 0.006158  kl 0.7612  reg 1.412  reward 0.0004518  (182 s)
+2026-12-17 03:20:50        step 5500: rankme 41.52, total_std 0.966
+2026-12-17 03:20:54        step 5600/6000  loss 0.1549  pred 0.006021  kl 0.7611  reg 1.408  reward 0.0004369  (188 s)
+2026-12-17 03:21:00        step 5800/6000  loss 0.1541  pred 0.005912  kl 0.7575  reg 1.402  reward 0.0003781  (195 s)
+2026-12-17 03:21:07        step 6000/6000  loss 0.1532  pred 0.005726  kl 0.7467  reg 1.395  reward 0.000453  (201 s)
+2026-12-17 03:21:07        step 6000: rankme 41.67, total_std 0.97
+2026-12-17 03:21:07        training took 201 s; evaluating
+2026-12-17 03:21:11  [24/27] high-latent-reward seed 0: done in 3.4 min | rankme 42.6; total_std 0.978; sens[agent] 0.98; sens[stoch] 0.10; R2[agent] 1.00; R2[stoch] 0.50

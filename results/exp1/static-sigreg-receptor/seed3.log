@@ -1,0 +1,46 @@
+2026-12-17 13:19:51  [15/15] static-sigreg-receptor seed 3: started
+2026-12-17 13:19:51        step 0: rankme 53.26, total_std 0.25
+2026-12-17 13:19:58        step 200/6000  loss 2.944  pred 0.03442  rollout 0.8579  reg 9.685  receptor 1.083  (7 s)
+2026-12-17 13:20:05        step 400/6000  loss 1.078  pred 0.002467  rollout 0.03062  reg 2.327  receptor 0.8127  (15 s)
+2026-12-17 13:20:09        step 500: rankme 36.87, total_std 0.941
+2026-12-17 13:20:13        step 600/6000  loss 0.6096  pred 0.001443  rollout 0.00939  reg 1.655  receptor 0.4333  (22 s)
+2026-12-17 13:20:20        step 800/6000  loss 0.3413  pred 0.001082  rollout 0.004958  reg 1.447  receptor 0.1906  (30 s)
+2026-12-17 13:20:28        step 1000/6000  loss 0.2531  pred 0.0009557  rollout 0.003796  reg 1.339  receptor 0.1145  (37 s)
+2026-12-17 13:20:28        step 1000: rankme 42.50, total_std 0.983
+2026-12-17 13:20:35        step 1200/6000  loss 0.2235  pred 0.0009153  rollout 0.003367  reg 1.311  receptor 0.08816  (44 s)
+2026-12-17 13:20:42        step 1400/6000  loss 0.2035  pred 0.0008798  rollout 0.003131  reg 1.278  receptor 0.07172  (52 s)
+2026-12-17 13:20:46        step 1500: rankme 45.11, total_std 0.978
+2026-12-17 13:20:50        step 1600/6000  loss 0.194  pred 0.0008689  rollout 0.002968  reg 1.262  receptor 0.06398  (59 s)
+2026-12-17 13:20:57        step 1800/6000  loss 0.1832  pred 0.0008556  rollout 0.002871  reg 1.236  receptor 0.05592  (66 s)
+2026-12-17 13:21:04        step 2000/6000  loss 0.1736  pred 0.0008406  rollout 0.002756  reg 1.191  receptor 0.05082  (74 s)
+2026-12-17 13:21:04        step 2000: rankme 46.98, total_std 0.999
+2026-12-17 13:21:12        step 2200/6000  loss 0.1705  pred 0.0008327  rollout 0.002649  reg 1.196  receptor 0.04745  (81 s)
+2026-12-17 13:21:19        step 2400/6000  loss 0.166  pred 0.0008188  rollout 0.00259  reg 1.187  receptor 0.04394  (89 s)
+2026-12-17 13:21:23        step 2500: rankme 47.81, total_std 0.988
+2026-12-17 13:21:27        step 2600/6000  loss 0.1635  pred 0.0008229  rollout 0.002552  reg 1.187  receptor 0.04141  (96 s)
+2026-12-17 13:21:34        step 2800/6000  loss 0.1595  pred 0.0008075  rollout 0.002461  reg 1.167  receptor 0.0395  (103 s)
+2026-12-17 13:21:41        step 3000/6000  loss 0.1577  pred 0.0007999  rollout 0.002414  reg 1.166  receptor 0.03786  (111 s)
+2026-12-17 13:21:41        step 3000: rankme 48.66, total_std 0.998
+2026-12-17 13:21:49        step 3200/6000  loss 0.1532  pred 0.0008045  rollout 0.002433  reg 1.143  receptor 0.03564  (118 s)
+2026-12-17 13:21:56        step 3400/6000  loss 0.1525  pred 0.0007999  rollout 0.002373  reg 1.149  receptor 0.03442  (126 s)
+2026-12-17 13:22:00        step 3500: rankme 49.02, total_std 0.999
+2026-12-17 13:22:04        step 3600/6000  loss 0.1491  pred 0.0008017  rollout 0.002328  reg 1.131  receptor 0.03287  (133 s)
+2026-12-17 13:22:11        step 3800/6000  loss 0.1474  pred 0.0008042  rollout 0.002286  reg 1.125  receptor 0.03185  (140 s)
+2026-12-17 13:22:18        step 4000/6000  loss 0.1455  pred 0.000795  rollout 0.00225  reg 1.116  receptor 0.03087  (148 s)
+2026-12-17 13:22:18        step 4000: rankme 49.44, total_std 0.998
+2026-12-17 13:22:26        step 4200/6000  loss 0.1442  pred 0.0007964  rollout 0.00224  reg 1.115  receptor 0.02968  (155 s)
+2026-12-17 13:22:33        step 4400/6000  loss 0.1424  pred 0.0007818  rollout 0.002176  reg 1.109  receptor 0.02853  (163 s)
+2026-12-17 13:22:37        step 4500: rankme 49.80, total_std 0.989
+2026-12-17 13:22:41        step 4600/6000  loss 0.1424  pred 0.0007855  rollout 0.002181  reg 1.115  receptor 0.02791  (170 s)
+2026-12-17 13:22:48        step 4800/6000  loss 0.1399  pred 0.0007857  rollout 0.002167  reg 1.096  receptor 0.02735  (177 s)
+2026-12-17 13:22:55        step 5000/6000  loss 0.1383  pred 0.0008003  rollout 0.002181  reg 1.09  receptor 0.0263  (185 s)
+2026-12-17 13:22:55        step 5000: rankme 50.11, total_std 0.984
+2026-12-17 13:23:03        step 5200/6000  loss 0.1377  pred 0.0007813  rollout 0.002129  reg 1.089  receptor 0.02584  (192 s)
+2026-12-17 13:23:10        step 5400/6000  loss 0.1366  pred 0.0007832  rollout 0.002102  reg 1.082  receptor 0.02544  (200 s)
+2026-12-17 13:23:14        step 5500: rankme 50.20, total_std 0.982
+2026-12-17 13:23:18        step 5600/6000  loss 0.1367  pred 0.0007778  rollout 0.002082  reg 1.089  receptor 0.02499  (207 s)
+2026-12-17 13:23:25        step 5800/6000  loss 0.1349  pred 0.0007636  rollout 0.002035  reg 1.075  receptor 0.02462  (214 s)
+2026-12-17 13:23:32        step 6000/6000  loss 0.1352  pred 0.0007848  rollout 0.002091  reg 1.079  receptor 0.02437  (222 s)
+2026-12-17 13:23:32        step 6000: rankme 50.35, total_std 0.986
+2026-12-17 13:23:32        training took 222 s; evaluating
+2026-12-17 13:23:35  [15/15] static-sigreg-receptor seed 3: done in 3.7 min | rankme 61.6; total_std 0.978; plan_success 0.172; sens[agent] 0.00; sens[background] 0.98; R2[agent] -0.00
