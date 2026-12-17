@@ -1,0 +1,8 @@
+2026-12-16 18:09:36  [2/27] static-time seed 0: started
+2026-12-16 18:09:36        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:37        step 10/20  loss 7.389  pred 0.08326  rollout 5.873  reg 14.32  (0 s)
+2026-12-16 18:09:37        step 10: rankme 17.48, total_std 0.108
+2026-12-16 18:09:37        step 20/20  loss 1.331  pred 0.008261  rollout 0.2636  reg 10.59  (1 s)
+2026-12-16 18:09:37        step 20: rankme 18.46, total_std 0.116
+2026-12-16 18:09:37        training took 1 s; evaluating
+2026-12-16 18:09:37  [2/27] static-time seed 0: done in 0.0 min | rankme 10.2; total_std 0.103; plan_success 0; sens[agent] 0.03; sens[background] 1.10; R2[agent] -0.10

@@ -1,0 +1,46 @@
+2026-12-16 18:39:02  [5/26] clean-sigreg-none seed 0: started
+2026-12-16 18:39:02        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:39:09        step 200/6000  loss 1.781  pred 0.07657  rollout 0.9015  reg 8.028  (7 s)
+2026-12-16 18:39:16        step 400/6000  loss 0.5556  pred 0.02779  rollout 0.128  reg 3.998  (15 s)
+2026-12-16 18:39:20        step 500: rankme 14.48, total_std 0.927
+2026-12-16 18:39:24        step 600/6000  loss 0.4181  pred 0.01393  rollout 0.07786  reg 3.263  (22 s)
+2026-12-16 18:39:31        step 800/6000  loss 0.378  pred 0.0113  rollout 0.06306  reg 3.036  (29 s)
+2026-12-16 18:39:38        step 1000/6000  loss 0.3482  pred 0.009716  rollout 0.05434  reg 2.841  (37 s)
+2026-12-16 18:39:38        step 1000: rankme 15.59, total_std 0.981
+2026-12-16 18:39:46        step 1200/6000  loss 0.3224  pred 0.007593  rollout 0.04036  reg 2.745  (44 s)
+2026-12-16 18:39:53        step 1400/6000  loss 0.3117  pred 0.006436  rollout 0.03479  reg 2.705  (51 s)
+2026-12-16 18:39:57        step 1500: rankme 16.16, total_std 0.983
+2026-12-16 18:40:00        step 1600/6000  loss 0.2952  pred 0.005263  rollout 0.0271  reg 2.628  (59 s)
+2026-12-16 18:40:07        step 1800/6000  loss 0.2979  pred 0.005331  rollout 0.02502  reg 2.675  (66 s)
+2026-12-16 18:40:15        step 2000/6000  loss 0.2846  pred 0.004789  rollout 0.01989  reg 2.6  (73 s)
+2026-12-16 18:40:15        step 2000: rankme 17.35, total_std 0.966
+2026-12-16 18:40:22        step 2200/6000  loss 0.2768  pred 0.004769  rollout 0.01826  reg 2.537  (80 s)
+2026-12-16 18:40:29        step 2400/6000  loss 0.2746  pred 0.004936  rollout 0.02032  reg 2.493  (88 s)
+2026-12-16 18:40:33        step 2500: rankme 18.81, total_std 0.978
+2026-12-16 18:40:37        step 2600/6000  loss 0.2632  pred 0.004634  rollout 0.01816  reg 2.404  (95 s)
+2026-12-16 18:40:44        step 2800/6000  loss 0.2513  pred 0.004098  rollout 0.01529  reg 2.319  (102 s)
+2026-12-16 18:40:51        step 3000/6000  loss 0.2443  pred 0.003667  rollout 0.01345  reg 2.272  (110 s)
+2026-12-16 18:40:51        step 3000: rankme 19.84, total_std 0.989
+2026-12-16 18:40:59        step 3200/6000  loss 0.2437  pred 0.003499  rollout 0.01324  reg 2.27  (117 s)
+2026-12-16 18:41:06        step 3400/6000  loss 0.2395  pred 0.00311  rollout 0.01097  reg 2.255  (124 s)
+2026-12-16 18:41:09        step 3500: rankme 20.37, total_std 0.988
+2026-12-16 18:41:13        step 3600/6000  loss 0.2339  pred 0.002857  rollout 0.0101  reg 2.21  (132 s)
+2026-12-16 18:41:21        step 3800/6000  loss 0.2338  pred 0.002599  rollout 0.00809  reg 2.231  (139 s)
+2026-12-16 18:41:28        step 4000/6000  loss 0.2263  pred 0.00238  rollout 0.006557  reg 2.173  (146 s)
+2026-12-16 18:41:28        step 4000: rankme 21.04, total_std 0.967
+2026-12-16 18:41:35        step 4200/6000  loss 0.2277  pred 0.002415  rollout 0.007076  reg 2.182  (154 s)
+2026-12-16 18:41:42        step 4400/6000  loss 0.2235  pred 0.002257  rollout 0.005917  reg 2.153  (161 s)
+2026-12-16 18:41:46        step 4500: rankme 21.69, total_std 0.978
+2026-12-16 18:41:50        step 4600/6000  loss 0.2226  pred 0.00231  rollout 0.006014  reg 2.142  (168 s)
+2026-12-16 18:41:57        step 4800/6000  loss 0.222  pred 0.002285  rollout 0.005751  reg 2.14  (175 s)
+2026-12-16 18:42:04        step 5000/6000  loss 0.2188  pred 0.002144  rollout 0.005055  reg 2.116  (183 s)
+2026-12-16 18:42:04        step 5000: rankme 22.17, total_std 0.957
+2026-12-16 18:42:12        step 5200/6000  loss 0.2154  pred 0.002094  rollout 0.004896  reg 2.084  (190 s)
+2026-12-16 18:42:19        step 5400/6000  loss 0.2142  pred 0.001962  rollout 0.004489  reg 2.077  (197 s)
+2026-12-16 18:42:23        step 5500: rankme 22.54, total_std 0.973
+2026-12-16 18:42:26        step 5600/6000  loss 0.2096  pred 0.001907  rollout 0.004403  reg 2.033  (205 s)
+2026-12-16 18:42:33        step 5800/6000  loss 0.2138  pred 0.001843  rollout 0.004153  reg 2.078  (212 s)
+2026-12-16 18:42:41        step 6000/6000  loss 0.2097  pred 0.001783  rollout 0.004106  reg 2.038  (219 s)
+2026-12-16 18:42:41        step 6000: rankme 22.82, total_std 0.978
+2026-12-16 18:42:41        training took 219 s; evaluating
+2026-12-16 18:42:43  [5/26] clean-sigreg-none seed 0: done in 3.7 min | rankme 23.2; total_std 0.993; plan_success 0.891; sens[agent] 1.00; R2[agent] 1.00

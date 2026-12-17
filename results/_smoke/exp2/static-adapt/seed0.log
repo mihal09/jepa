@@ -1,0 +1,8 @@
+2026-12-16 18:09:38  [5/27] static-adapt seed 0: started
+2026-12-16 18:09:38        step 0: rankme 61.88, total_std 0.0774
+2026-12-16 18:09:39        step 10/20  loss 6.344  pred 0.2442  rollout 5.781  reg 3.189  (0 s)
+2026-12-16 18:09:39        step 10: rankme 39.37, total_std 0.0284
+2026-12-16 18:09:39        step 20/20  loss 1.442  pred 0.2285  rollout 0.8922  reg 3.208  (1 s)
+2026-12-16 18:09:39        step 20: rankme 35.15, total_std 0.0204
+2026-12-16 18:09:39        training took 1 s; evaluating
+2026-12-16 18:09:39  [5/27] static-adapt seed 0: done in 0.0 min | rankme 29.2; total_std 0.0159; sens[agent] 1.00; sens[background] 0.70; R2[agent] -0.10

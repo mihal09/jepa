@@ -1,0 +1,8 @@
+2026-12-16 18:09:10  [6/26] clean-sigreg-idm seed 0: started
+2026-12-16 18:09:10        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:11        step 10/20  loss 7.016  pred 0.1388  rollout 5.756  reg 7.107  idm 0.4108  (0 s)
+2026-12-16 18:09:11        step 10: rankme 14.95, total_std 0.669
+2026-12-16 18:09:11        step 20/20  loss 1.57  pred 0.03908  rollout 0.4763  reg 7.264  idm 0.3286  (1 s)
+2026-12-16 18:09:11        step 20: rankme 14.58, total_std 0.578
+2026-12-16 18:09:11        training took 1 s; evaluating
+2026-12-16 18:09:11  [6/26] clean-sigreg-idm seed 0: done in 0.0 min | rankme 11.8; total_std 0.561; plan_success 0; sens[agent] 1.08; R2[agent] 1.00

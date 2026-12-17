@@ -1,0 +1,8 @@
+2026-12-16 18:09:48  [19/27] moving-ctrl_supervised seed 0: started
+2026-12-16 18:09:49        step 0: rankme 58.89, total_std 0.28
+2026-12-16 18:09:49        step 10/20  loss 7.264  supervised 1.24  pred 0.2005  rollout 5.824  (0 s)
+2026-12-16 18:09:49        step 10: rankme 19.29, total_std 0.413
+2026-12-16 18:09:49        step 20/20  loss 1.887  supervised 0.6107  pred 0.195  rollout 1.081  (0 s)
+2026-12-16 18:09:49        step 20: rankme 20.46, total_std 0.371
+2026-12-16 18:09:49        training took 0 s; evaluating
+2026-12-16 18:09:49  [19/27] moving-ctrl_supervised seed 0: done in 0.0 min | rankme 18.7; total_std 0.385; plan_success 0; sens[agent] 0.04; sens[distractor] 1.10; R2[agent] 0.19; R2[distractor] 0.96

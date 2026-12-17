@@ -1,0 +1,8 @@
+2026-12-16 18:11:29  [4/10] ou-base_final_sigreg seed 0: started
+2026-12-16 18:11:29        step 0: rankme h0_L3_k1 59.94
+2026-12-16 18:11:30        step 10/20  loss 0.6727  pred0 0.3059  reg0 3.668  (0 s)
+2026-12-16 18:11:30        step 10: rankme h0_L3_k1 15.81
+2026-12-16 18:11:30        step 20/20  loss 0.3283  pred0 0.07616  reg0 2.522  (0 s)
+2026-12-16 18:11:30        step 20: rankme h0_L3_k1 12.65
+2026-12-16 18:11:30        training took 0 s; evaluating
+2026-12-16 18:11:32  [4/10] ou-base_final_sigreg seed 0: done in 0.0 min | h0_L3_k1: rankme 11.8, R2 ou0 1.00, ou1 -0.18, ou2 -0.16

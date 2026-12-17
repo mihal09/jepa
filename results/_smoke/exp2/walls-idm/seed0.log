@@ -1,0 +1,8 @@
+2026-12-16 18:09:53  [24/27] walls-idm seed 0: started
+2026-12-16 18:09:53        step 0: rankme 56.54, total_std 0.273
+2026-12-16 18:09:53        step 10/20  loss 7.014  pred 0.08835  rollout 5.289  reg 12.1  idm 0.4269  (0 s)
+2026-12-16 18:09:53        step 10: rankme 13.76, total_std 0.498
+2026-12-16 18:09:53        step 20/20  loss 1.755  pred 0.01611  rollout 0.3586  reg 10.51  idm 0.3296  (1 s)
+2026-12-16 18:09:53        step 20: rankme 12.07, total_std 0.557
+2026-12-16 18:09:53        training took 1 s; evaluating
+2026-12-16 18:09:54  [24/27] walls-idm seed 0: done in 0.0 min | rankme 7.84; total_std 0.653; plan_success 0; sens[agent] 0.26; sens[wall] 0.66; R2[agent] -0.03; R2[wall] 0.52

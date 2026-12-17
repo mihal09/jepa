@@ -1,0 +1,8 @@
+2026-12-16 18:09:51  [22/27] walls-centered seed 0: started
+2026-12-16 18:09:51        step 0: rankme 56.54, total_std 0.273
+2026-12-16 18:09:51        step 10/20  loss 5.622  pred 0.08903  rollout 5.221  reg 3.114  (0 s)
+2026-12-16 18:09:51        step 10: rankme 14.03, total_std 0.355
+2026-12-16 18:09:51        step 20/20  loss 0.4608  pred 0.005262  rollout 0.1398  reg 3.157  (1 s)
+2026-12-16 18:09:51        step 20: rankme 12.08, total_std 0.278
+2026-12-16 18:09:51        training took 1 s; evaluating
+2026-12-16 18:09:52  [22/27] walls-centered seed 0: done in 0.0 min | rankme 8.63; total_std 0.315; plan_success 0; sens[agent] 0.24; sens[wall] 0.75; R2[agent] 0.08; R2[wall] 0.61

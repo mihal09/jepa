@@ -1,0 +1,64 @@
+{
+ "kind": "cifar",
+ "config": {
+  "arm": "final",
+  "views": 2,
+  "proj_dim": 64,
+  "proj_hidden": 1024,
+  "lamb": 0.02,
+  "epochs": 1,
+  "warmup_epochs": 0,
+  "batch": 64,
+  "lr": 0.002,
+  "weight_decay": 0.05,
+  "data_dir": "data",
+  "train_subset": 512,
+  "test_subset": 256,
+  "seed": 0
+ },
+ "device": "cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32",
+ "train_seconds": 5.9323015213012695,
+ "diverged": false,
+ "metrics": {
+  "acc": {
+   "stage1": 0.2734375,
+   "stage2": 0.28125,
+   "stage3": 0.265625,
+   "stage4": 0.26171875,
+   "concat": 0.30078125
+  },
+  "rankme": {
+   "stage1": 16.75129823347999,
+   "stage2": 23.039236636475323,
+   "stage3": 28.933305125814062,
+   "stage4": 15.88110172717372
+  },
+  "part_ratio": {
+   "stage1": 2.64411371169348,
+   "stage2": 1.9585652580898587,
+   "stage3": 1.9443990239213,
+   "stage4": 1.2823893581898287
+  }
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "loss": 0.3896327614784241,
+   "inv4": 0.130266010761261,
+   "sigreg4": 13.098604202270508
+  }
+ ],
+ "experiment": "exp5",
+ "condition": "final",
+ "order": 0,
+ "seed": 0,
+ "smoke": true,
+ "meta": {
+  "started": "2026-12-16T18:11:56+01:00",
+  "finished": "2026-12-16T18:33:05+01:00",
+  "command": "python -m jepalab.run exp5 --smoke",
+  "torch": "2.15.0+cu132",
+  "python": "3.12.12",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+ }
+}

@@ -1,0 +1,46 @@
+2026-12-16 20:48:52  [11/27] moving-baseline seed 0: started
+2026-12-16 20:48:52        step 0: rankme 58.89, total_std 0.28
+2026-12-16 20:49:00        step 200/6000  loss 1.974  pred 0.09169  rollout 1.032  reg 8.509  (8 s)
+2026-12-16 20:49:08        step 400/6000  loss 0.5603  pred 0.02829  rollout 0.132  reg 4  (15 s)
+2026-12-16 20:49:11        step 500: rankme 14.47, total_std 0.922
+2026-12-16 20:49:15        step 600/6000  loss 0.4366  pred 0.01514  rollout 0.08529  reg 3.362  (23 s)
+2026-12-16 20:49:23        step 800/6000  loss 0.3806  pred 0.01162  rollout 0.06545  reg 3.036  (30 s)
+2026-12-16 20:49:30        step 1000/6000  loss 0.354  pred 0.01007  rollout 0.05653  reg 2.874  (38 s)
+2026-12-16 20:49:30        step 1000: rankme 15.86, total_std 0.939
+2026-12-16 20:49:38        step 1200/6000  loss 0.3226  pred 0.007671  rollout 0.0421  reg 2.728  (45 s)
+2026-12-16 20:49:45        step 1400/6000  loss 0.3073  pred 0.006408  rollout 0.03243  reg 2.684  (53 s)
+2026-12-16 20:49:49        step 1500: rankme 16.39, total_std 1.01
+2026-12-16 20:49:53        step 1600/6000  loss 0.2983  pred 0.005623  rollout 0.02661  reg 2.66  (60 s)
+2026-12-16 20:50:00        step 1800/6000  loss 0.2927  pred 0.005283  rollout 0.02479  reg 2.627  (68 s)
+2026-12-16 20:50:08        step 2000/6000  loss 0.2798  pred 0.004788  rollout 0.02031  reg 2.547  (75 s)
+2026-12-16 20:50:08        step 2000: rankme 17.70, total_std 0.966
+2026-12-16 20:50:15        step 2200/6000  loss 0.2741  pred 0.0049  rollout 0.01982  reg 2.494  (83 s)
+2026-12-16 20:50:23        step 2400/6000  loss 0.265  pred 0.004671  rollout 0.01809  reg 2.422  (90 s)
+2026-12-16 20:50:26        step 2500: rankme 18.95, total_std 0.938
+2026-12-16 20:50:30        step 2600/6000  loss 0.2587  pred 0.004404  rollout 0.01821  reg 2.361  (98 s)
+2026-12-16 20:50:37        step 2800/6000  loss 0.2525  pred 0.00403  rollout 0.01543  reg 2.33  (105 s)
+2026-12-16 20:50:45        step 3000/6000  loss 0.2479  pred 0.00373  rollout 0.01437  reg 2.298  (113 s)
+2026-12-16 20:50:45        step 3000: rankme 19.82, total_std 0.974
+2026-12-16 20:50:52        step 3200/6000  loss 0.2413  pred 0.003337  rollout 0.01217  reg 2.258  (120 s)
+2026-12-16 20:51:00        step 3400/6000  loss 0.2381  pred 0.003085  rollout 0.0105  reg 2.245  (127 s)
+2026-12-16 20:51:04        step 3500: rankme 20.45, total_std 0.97
+2026-12-16 20:51:07        step 3600/6000  loss 0.2332  pred 0.002834  rollout 0.009077  reg 2.213  (135 s)
+2026-12-16 20:51:15        step 3800/6000  loss 0.2304  pred 0.002622  rollout 0.008415  reg 2.194  (143 s)
+2026-12-16 20:51:22        step 4000/6000  loss 0.227  pred 0.002415  rollout 0.006724  reg 2.178  (150 s)
+2026-12-16 20:51:22        step 4000: rankme 20.96, total_std 0.978
+2026-12-16 20:51:30        step 4200/6000  loss 0.2252  pred 0.002353  rollout 0.006781  reg 2.161  (157 s)
+2026-12-16 20:51:37        step 4400/6000  loss 0.2232  pred 0.002282  rollout 0.006152  reg 2.148  (165 s)
+2026-12-16 20:51:41        step 4500: rankme 21.45, total_std 0.993
+2026-12-16 20:51:45        step 4600/6000  loss 0.2204  pred 0.002176  rollout 0.005596  reg 2.126  (173 s)
+2026-12-16 20:51:52        step 4800/6000  loss 0.2184  pred 0.002087  rollout 0.005188  reg 2.111  (180 s)
+2026-12-16 20:52:00        step 5000/6000  loss 0.219  pred 0.001995  rollout 0.004708  reg 2.123  (188 s)
+2026-12-16 20:52:00        step 5000: rankme 21.93, total_std 0.986
+2026-12-16 20:52:07        step 5200/6000  loss 0.216  pred 0.001899  rollout 0.004438  reg 2.097  (195 s)
+2026-12-16 20:52:15        step 5400/6000  loss 0.2155  pred 0.001812  rollout 0.004123  reg 2.096  (202 s)
+2026-12-16 20:52:19        step 5500: rankme 22.36, total_std 0.967
+2026-12-16 20:52:22        step 5600/6000  loss 0.2132  pred 0.001795  rollout 0.004011  reg 2.074  (210 s)
+2026-12-16 20:52:30        step 5800/6000  loss 0.2104  pred 0.001757  rollout 0.004023  reg 2.046  (218 s)
+2026-12-16 20:52:38        step 6000/6000  loss 0.2132  pred 0.001719  rollout 0.003864  reg 2.076  (225 s)
+2026-12-16 20:52:38        step 6000: rankme 22.59, total_std 0.988
+2026-12-16 20:52:38        training took 225 s; evaluating
+2026-12-16 20:52:43  [11/27] moving-baseline seed 0: done in 3.8 min | rankme 23; total_std 0.992; plan_success 0.953; sens[agent] 1.00; sens[distractor] 0.00; R2[agent] 1.00; R2[distractor] -0.00

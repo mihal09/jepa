@@ -1,0 +1,8 @@
+2026-12-16 18:09:22  [21/26] static-sigreg-receptor seed 0: started
+2026-12-16 18:09:22        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:23        step 10/20  loss 8.024  pred 0.08929  rollout 5.454  reg 13.26  receptor 1.155  (0 s)
+2026-12-16 18:09:23        step 10: rankme 16.02, total_std 0.2
+2026-12-16 18:09:23        step 20/20  loss 2.362  pred 0.01379  rollout 0.3908  reg 7.932  receptor 1.164  (1 s)
+2026-12-16 18:09:23        step 20: rankme 16.47, total_std 0.277
+2026-12-16 18:09:23        training took 1 s; evaluating
+2026-12-16 18:09:23  [21/26] static-sigreg-receptor seed 0: done in 0.0 min | rankme 9.68; total_std 0.241; plan_success 0; sens[agent] 0.02; sens[background] 1.00; R2[agent] -0.09

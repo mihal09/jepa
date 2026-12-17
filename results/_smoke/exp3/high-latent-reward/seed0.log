@@ -1,0 +1,8 @@
+2026-12-16 18:10:10  [24/27] high-latent-reward seed 0: started
+2026-12-16 18:10:10        step 0: rankme 58.03, total_std 0.29
+2026-12-16 18:10:10        step 10/20  loss 3.014  pred 0.2211  kl 0.5899  reg 5.585  reward 2.228  (0 s)
+2026-12-16 18:10:10        step 10: rankme 14.85, total_std 0.632
+2026-12-16 18:10:10        step 20/20  loss 1.652  pred 0.2157  kl 0.5592  reg 2.908  reward 1.139  (0 s)
+2026-12-16 18:10:10        step 20: rankme 15.96, total_std 0.588
+2026-12-16 18:10:10        training took 0 s; evaluating
+2026-12-16 18:10:10  [24/27] high-latent-reward seed 0: done in 0.0 min | rankme 15.2; total_std 0.592; sens[agent] 0.15; sens[stoch] 0.89; R2[agent] 0.36; R2[stoch] 0.93

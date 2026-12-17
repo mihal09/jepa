@@ -1,0 +1,8 @@
+2026-12-16 18:10:08  [19/27] high-det seed 0: started
+2026-12-16 18:10:08        step 0: rankme 58.03, total_std 0.29
+2026-12-16 18:10:08        step 10/20  loss 0.4352  pred 0.1537  reg 2.816  (0 s)
+2026-12-16 18:10:08        step 10: rankme 11.50, total_std 0.692
+2026-12-16 18:10:08        step 20/20  loss 0.2159  pred 0.03814  reg 1.778  (0 s)
+2026-12-16 18:10:08        step 20: rankme 11.11, total_std 0.719
+2026-12-16 18:10:08        training took 0 s; evaluating
+2026-12-16 18:10:08  [19/27] high-det seed 0: done in 0.0 min | rankme 9.31; total_std 0.688; sens[agent] 1.08; sens[stoch] 0.00; R2[agent] 1.00; R2[stoch] -0.24

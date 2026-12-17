@@ -1,0 +1,8 @@
+2026-12-16 18:10:07  [18/27] mid-ctrl_autoenc seed 0: started
+2026-12-16 18:10:07        step 0: rankme 57.54, total_std 0.292
+2026-12-16 18:10:07        step 10/20  loss 0.1062  recon 0.04146  pred 0.06478  (0 s)
+2026-12-16 18:10:07        step 10: rankme 13.83, total_std 0.394
+2026-12-16 18:10:08        step 20/20  loss 0.03506  recon 0.01436  pred 0.0207  (0 s)
+2026-12-16 18:10:08        step 20: rankme 12.36, total_std 0.484
+2026-12-16 18:10:08        training took 0 s; evaluating
+2026-12-16 18:10:08  [18/27] mid-ctrl_autoenc seed 0: done in 0.0 min | rankme 11.6; total_std 0.455; sens[agent] 0.27; sens[stoch] 0.84; R2[agent] -0.95; R2[stoch] 0.60

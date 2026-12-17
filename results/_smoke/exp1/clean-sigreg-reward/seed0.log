@@ -1,0 +1,8 @@
+2026-12-16 18:09:11  [7/26] clean-sigreg-reward seed 0: started
+2026-12-16 18:09:11        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:11        step 10/20  loss 7.098  pred 0.1274  rollout 5.396  reg 6.96  reward 0.8782  (0 s)
+2026-12-16 18:09:11        step 10: rankme 15.69, total_std 0.725
+2026-12-16 18:09:12        step 20/20  loss 1.313  pred 0.04505  rollout 0.5308  reg 7.065  reward 0.03043  (1 s)
+2026-12-16 18:09:12        step 20: rankme 15.22, total_std 0.572
+2026-12-16 18:09:12        training took 1 s; evaluating
+2026-12-16 18:09:12  [7/26] clean-sigreg-reward seed 0: done in 0.0 min | rankme 12.5; total_std 0.541; plan_success 0.25; sens[agent] 1.05; R2[agent] 1.00

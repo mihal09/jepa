@@ -1,0 +1,46 @@
+2026-12-16 20:35:18  [8/27] static-ctrl_random seed 0: started
+2026-12-16 20:35:18        step 0: rankme 54.96, total_std 0.268
+2026-12-16 20:35:23        step 200/6000  loss 0.9158  pred 0.03957  rollout 0.8763  (5 s)
+2026-12-16 20:35:28        step 400/6000  loss 0.0275  pred 0.008243  rollout 0.01926  (10 s)
+2026-12-16 20:35:31        step 500: rankme 54.96, total_std 0.268
+2026-12-16 20:35:33        step 600/6000  loss 0.02335  pred 0.008203  rollout 0.01514  (15 s)
+2026-12-16 20:35:37        step 800/6000  loss 0.02259  pred 0.00816  rollout 0.01443  (19 s)
+2026-12-16 20:35:42        step 1000/6000  loss 0.02239  pred 0.008216  rollout 0.01417  (25 s)
+2026-12-16 20:35:42        step 1000: rankme 54.96, total_std 0.268
+2026-12-16 20:35:47        step 1200/6000  loss 0.02199  pred 0.008153  rollout 0.01384  (30 s)
+2026-12-16 20:35:51        step 1400/6000  loss 0.02195  pred 0.008151  rollout 0.0138  (34 s)
+2026-12-16 20:35:53        step 1500: rankme 54.96, total_std 0.268
+2026-12-16 20:35:55        step 1600/6000  loss 0.02202  pred 0.008237  rollout 0.01379  (38 s)
+2026-12-16 20:35:59        step 1800/6000  loss 0.02168  pred 0.008157  rollout 0.01352  (42 s)
+2026-12-16 20:36:04        step 2000/6000  loss 0.02177  pred 0.008249  rollout 0.01352  (46 s)
+2026-12-16 20:36:04        step 2000: rankme 54.96, total_std 0.268
+2026-12-16 20:36:09        step 2200/6000  loss 0.02148  pred 0.008165  rollout 0.01331  (51 s)
+2026-12-16 20:36:13        step 2400/6000  loss 0.02155  pred 0.008201  rollout 0.01335  (55 s)
+2026-12-16 20:36:15        step 2500: rankme 54.96, total_std 0.268
+2026-12-16 20:36:17        step 2600/6000  loss 0.02144  pred 0.0082  rollout 0.01324  (60 s)
+2026-12-16 20:36:22        step 2800/6000  loss 0.02145  pred 0.008201  rollout 0.01325  (64 s)
+2026-12-16 20:36:26        step 3000/6000  loss 0.02133  pred 0.008174  rollout 0.01316  (68 s)
+2026-12-16 20:36:26        step 3000: rankme 54.96, total_std 0.268
+2026-12-16 20:36:30        step 3200/6000  loss 0.02128  pred 0.008186  rollout 0.0131  (72 s)
+2026-12-16 20:36:34        step 3400/6000  loss 0.02122  pred 0.008209  rollout 0.01302  (77 s)
+2026-12-16 20:36:37        step 3500: rankme 54.96, total_std 0.268
+2026-12-16 20:36:39        step 3600/6000  loss 0.02135  pred 0.008242  rollout 0.01311  (81 s)
+2026-12-16 20:36:44        step 3800/6000  loss 0.02124  pred 0.008229  rollout 0.01301  (86 s)
+2026-12-16 20:36:50        step 4000/6000  loss 0.02127  pred 0.008235  rollout 0.01303  (92 s)
+2026-12-16 20:36:50        step 4000: rankme 54.96, total_std 0.268
+2026-12-16 20:36:55        step 4200/6000  loss 0.02117  pred 0.008198  rollout 0.01297  (97 s)
+2026-12-16 20:36:59        step 4400/6000  loss 0.02114  pred 0.008217  rollout 0.01293  (101 s)
+2026-12-16 20:37:01        step 4500: rankme 54.96, total_std 0.268
+2026-12-16 20:37:03        step 4600/6000  loss 0.02103  pred 0.008177  rollout 0.01286  (106 s)
+2026-12-16 20:37:08        step 4800/6000  loss 0.02103  pred 0.008186  rollout 0.01284  (110 s)
+2026-12-16 20:37:13        step 5000/6000  loss 0.02098  pred 0.008167  rollout 0.01282  (115 s)
+2026-12-16 20:37:13        step 5000: rankme 54.96, total_std 0.268
+2026-12-16 20:37:18        step 5200/6000  loss 0.0209  pred 0.008147  rollout 0.01275  (120 s)
+2026-12-16 20:37:22        step 5400/6000  loss 0.02102  pred 0.008197  rollout 0.01282  (124 s)
+2026-12-16 20:37:24        step 5500: rankme 54.96, total_std 0.268
+2026-12-16 20:37:26        step 5600/6000  loss 0.02102  pred 0.008204  rollout 0.01281  (128 s)
+2026-12-16 20:37:30        step 5800/6000  loss 0.02097  pred 0.008192  rollout 0.01278  (132 s)
+2026-12-16 20:37:34        step 6000/6000  loss 0.02109  pred 0.00826  rollout 0.01283  (136 s)
+2026-12-16 20:37:34        step 6000: rankme 54.96, total_std 0.268
+2026-12-16 20:37:34        training took 136 s; evaluating
+2026-12-16 20:37:37  [8/27] static-ctrl_random seed 0: done in 2.3 min | rankme 62.3; total_std 0.269; plan_success 0.0469; sens[agent] 0.11; sens[background] 0.99; R2[agent] -0.00

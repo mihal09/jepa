@@ -1,0 +1,46 @@
+2026-12-16 21:37:28  [23/27] walls-adapt seed 0: started
+2026-12-16 21:37:29        step 0: rankme 61.27, total_std 0.154
+2026-12-16 21:37:36        step 200/6000  loss 2.575  pred 0.1539  rollout 1.089  reg 13.32  (8 s)
+2026-12-16 21:37:44        step 400/6000  loss 0.8583  pred 0.102  rollout 0.2805  reg 4.758  (15 s)
+2026-12-16 21:37:47        step 500: rankme 15.49, total_std 0.928
+2026-12-16 21:37:51        step 600/6000  loss 0.7928  pred 0.08587  rollout 0.2449  reg 4.621  (23 s)
+2026-12-16 21:37:59        step 800/6000  loss 0.6913  pred 0.0754  rollout 0.2242  reg 3.916  (30 s)
+2026-12-16 21:38:06        step 1000/6000  loss 0.6089  pred 0.06293  rollout 0.1989  reg 3.47  (38 s)
+2026-12-16 21:38:06        step 1000: rankme 11.43, total_std 0.945
+2026-12-16 21:38:14        step 1200/6000  loss 0.5557  pred 0.058  rollout 0.1792  reg 3.184  (45 s)
+2026-12-16 21:38:21        step 1400/6000  loss 0.5196  pred 0.05336  rollout 0.1643  reg 3.018  (53 s)
+2026-12-16 21:38:25        step 1500: rankme 10.61, total_std 0.939
+2026-12-16 21:38:29        step 1600/6000  loss 0.4873  pred 0.05002  rollout 0.1493  reg 2.88  (60 s)
+2026-12-16 21:38:36        step 1800/6000  loss 0.4652  pred 0.04703  rollout 0.1397  reg 2.785  (68 s)
+2026-12-16 21:38:44        step 2000/6000  loss 0.4455  pred 0.04496  rollout 0.1321  reg 2.684  (75 s)
+2026-12-16 21:38:44        step 2000: rankme 10.78, total_std 0.985
+2026-12-16 21:38:51        step 2200/6000  loss 0.4266  pred 0.04279  rollout 0.1235  reg 2.603  (83 s)
+2026-12-16 21:38:58        step 2400/6000  loss 0.4126  pred 0.04126  rollout 0.1173  reg 2.54  (90 s)
+2026-12-16 21:39:02        step 2500: rankme 10.77, total_std 0.995
+2026-12-16 21:39:06        step 2600/6000  loss 0.3966  pred 0.03939  rollout 0.1114  reg 2.458  (97 s)
+2026-12-16 21:39:13        step 2800/6000  loss 0.3865  pred 0.03904  rollout 0.1072  reg 2.403  (105 s)
+2026-12-16 21:39:21        step 3000/6000  loss 0.3768  pred 0.03825  rollout 0.1039  reg 2.346  (112 s)
+2026-12-16 21:39:21        step 3000: rankme 11.32, total_std 0.962
+2026-12-16 21:39:28        step 3200/6000  loss 0.3641  pred 0.03718  rollout 0.0971  reg 2.299  (120 s)
+2026-12-16 21:39:36        step 3400/6000  loss 0.3554  pred 0.03667  rollout 0.09553  reg 2.232  (127 s)
+2026-12-16 21:39:40        step 3500: rankme 11.50, total_std 0.982
+2026-12-16 21:39:44        step 3600/6000  loss 0.3451  pred 0.03579  rollout 0.09124  reg 2.181  (135 s)
+2026-12-16 21:39:51        step 3800/6000  loss 0.3359  pred 0.03458  rollout 0.08585  reg 2.155  (142 s)
+2026-12-16 21:39:58        step 4000/6000  loss 0.3293  pred 0.03356  rollout 0.08124  reg 2.145  (150 s)
+2026-12-16 21:39:58        step 4000: rankme 11.71, total_std 0.977
+2026-12-16 21:40:06        step 4200/6000  loss 0.322  pred 0.03269  rollout 0.07819  reg 2.112  (157 s)
+2026-12-16 21:40:13        step 4400/6000  loss 0.3145  pred 0.03169  rollout 0.07546  reg 2.074  (165 s)
+2026-12-16 21:40:17        step 4500: rankme 11.81, total_std 0.987
+2026-12-16 21:40:21        step 4600/6000  loss 0.3116  pred 0.03123  rollout 0.07236  reg 2.08  (172 s)
+2026-12-16 21:40:28        step 4800/6000  loss 0.3061  pred 0.03071  rollout 0.0701  reg 2.053  (180 s)
+2026-12-16 21:40:36        step 5000/6000  loss 0.3011  pred 0.03008  rollout 0.06757  reg 2.034  (187 s)
+2026-12-16 21:40:36        step 5000: rankme 11.88, total_std 0.988
+2026-12-16 21:40:43        step 5200/6000  loss 0.2987  pred 0.02938  rollout 0.06519  reg 2.042  (195 s)
+2026-12-16 21:40:51        step 5400/6000  loss 0.2931  pred 0.02925  rollout 0.06362  reg 2.002  (202 s)
+2026-12-16 21:40:54        step 5500: rankme 11.92, total_std 0.993
+2026-12-16 21:40:58        step 5600/6000  loss 0.2906  pred 0.02867  rollout 0.06214  reg 1.998  (210 s)
+2026-12-16 21:41:06        step 5800/6000  loss 0.2908  pred 0.02885  rollout 0.06191  reg 2  (217 s)
+2026-12-16 21:41:13        step 6000/6000  loss 0.2911  pred 0.02851  rollout 0.06094  reg 2.016  (225 s)
+2026-12-16 21:41:13        step 6000: rankme 11.94, total_std 1
+2026-12-16 21:41:13        training took 225 s; evaluating
+2026-12-16 21:41:17  [23/27] walls-adapt seed 0: done in 3.8 min | rankme 11.8; total_std 1.08; sens[agent] 0.98; sens[wall] 0.00; R2[agent] 0.07; R2[wall] -0.00

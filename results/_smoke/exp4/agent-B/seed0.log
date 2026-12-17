@@ -1,0 +1,8 @@
+2026-12-16 18:11:02  [17/20] agent-B seed 0: started
+2026-12-16 18:11:02        step 0: rankme h0_L1_k1 59.30, h1_L2_k5 59.58, h2_L3_k10 60.59
+2026-12-16 18:11:02        step 10/20  loss 1.768  pred0 0.5894  pred1 0.6192  pred2 0.5591  (0 s)
+2026-12-16 18:11:02        step 10: rankme h0_L1_k1 30.26, h1_L2_k5 22.26, h2_L3_k10 12.81
+2026-12-16 18:11:02        step 20/20  loss 0.5008  pred0 0.1286  pred1 0.219  pred2 0.1532  (0 s)
+2026-12-16 18:11:02        step 20: rankme h0_L1_k1 28.25, h1_L2_k5 19.69, h2_L3_k10 11.21
+2026-12-16 18:11:02        training took 0 s; evaluating
+2026-12-16 18:11:05  [17/20] agent-B seed 0: done in 0.1 min | h0_L1_k1: rankme 27.4, R2 agent 0.31, ou0 0.06, ou1 -0.08, ou2 0.13; h1_L2_k5: rankme 19.4, R2 agent 0.27, ou0 -0.02, ou1 -0.27, ou2 0.16; h2_L3_k10: rankme 10.7, R2 agent 0.13, ou0 -0.03, ou1 -0.51, ou2 0.22

@@ -1,0 +1,46 @@
+2026-12-16 20:31:27  [7/27] static-tdisc seed 0: started
+2026-12-16 20:31:27        step 0: rankme 54.96, total_std 0.268
+2026-12-16 20:31:35        step 200/6000  loss 2.523  pred 0.03647  rollout 0.8269  reg 9.643  tdisc 0.6949  (8 s)
+2026-12-16 20:31:42        step 400/6000  loss 0.9426  pred 0.001132  rollout 0.02005  reg 2.282  tdisc 0.6932  (15 s)
+2026-12-16 20:31:46        step 500: rankme 32.32, total_std 1.06
+2026-12-16 20:31:49        step 600/6000  loss 0.866  pred 0.0003149  rollout 0.004819  reg 1.677  tdisc 0.6932  (22 s)
+2026-12-16 20:31:57        step 800/6000  loss 0.849  pred 0.0001241  rollout 0.002279  reg 1.534  tdisc 0.6932  (30 s)
+2026-12-16 20:32:04        step 1000/6000  loss 0.8389  pred 9.857e-05  rollout 0.001294  reg 1.443  tdisc 0.6932  (37 s)
+2026-12-16 20:32:04        step 1000: rankme 39.56, total_std 1.03
+2026-12-16 20:32:11        step 1200/6000  loss 0.8295  pred 4.925e-05  rollout 0.0007172  reg 1.356  tdisc 0.6931  (44 s)
+2026-12-16 20:32:19        step 1400/6000  loss 0.825  pred 8.245e-05  rollout 0.0005728  reg 1.312  tdisc 0.6932  (52 s)
+2026-12-16 20:32:22        step 1500: rankme 43.46, total_std 0.985
+2026-12-16 20:32:26        step 1600/6000  loss 0.823  pred 3.884e-05  rollout 0.0003148  reg 1.295  tdisc 0.6931  (59 s)
+2026-12-16 20:32:33        step 1800/6000  loss 0.8221  pred 3.1e-05  rollout 0.0002437  reg 1.287  tdisc 0.6931  (66 s)
+2026-12-16 20:32:41        step 2000/6000  loss 0.8197  pred 4.554e-05  rollout 0.0002611  reg 1.263  tdisc 0.6931  (74 s)
+2026-12-16 20:32:41        step 2000: rankme 45.30, total_std 1.03
+2026-12-16 20:32:48        step 2200/6000  loss 0.815  pred 2.358e-05  rollout 0.0001679  reg 1.217  tdisc 0.6931  (81 s)
+2026-12-16 20:32:56        step 2400/6000  loss 0.8171  pred 4.164e-05  rollout 0.0002402  reg 1.236  tdisc 0.6931  (89 s)
+2026-12-16 20:32:59        step 2500: rankme 46.69, total_std 0.963
+2026-12-16 20:33:03        step 2600/6000  loss 0.814  pred 2.79e-05  rollout 0.0001535  reg 1.206  tdisc 0.6931  (96 s)
+2026-12-16 20:33:11        step 2800/6000  loss 0.8139  pred 2.18e-05  rollout 0.0001447  reg 1.206  tdisc 0.6931  (104 s)
+2026-12-16 20:33:18        step 3000/6000  loss 0.8101  pred 2.002e-05  rollout 0.0001143  reg 1.169  tdisc 0.6931  (111 s)
+2026-12-16 20:33:18        step 3000: rankme 47.39, total_std 0.97
+2026-12-16 20:33:26        step 3200/6000  loss 0.8103  pred 1.747e-05  rollout 0.0001093  reg 1.17  tdisc 0.6931  (119 s)
+2026-12-16 20:33:34        step 3400/6000  loss 0.8105  pred 2.304e-05  rollout 0.0001224  reg 1.172  tdisc 0.6931  (127 s)
+2026-12-16 20:33:38        step 3500: rankme 48.27, total_std 0.974
+2026-12-16 20:33:42        step 3600/6000  loss 0.8075  pred 2.418e-05  rollout 0.0001139  reg 1.142  tdisc 0.6931  (135 s)
+2026-12-16 20:33:50        step 3800/6000  loss 0.8075  pred 1.974e-05  rollout 9.577e-05  reg 1.143  tdisc 0.6931  (143 s)
+2026-12-16 20:33:58        step 4000/6000  loss 0.8058  pred 2.002e-05  rollout 9.141e-05  reg 1.126  tdisc 0.6931  (151 s)
+2026-12-16 20:33:58        step 4000: rankme 48.45, total_std 0.966
+2026-12-16 20:34:05        step 4200/6000  loss 0.8053  pred 1.292e-05  rollout 6.418e-05  reg 1.12  tdisc 0.6931  (158 s)
+2026-12-16 20:34:13        step 4400/6000  loss 0.8054  pred 1.221e-05  rollout 5.835e-05  reg 1.122  tdisc 0.6931  (167 s)
+2026-12-16 20:34:17        step 4500: rankme 48.78, total_std 0.977
+2026-12-16 20:34:21        step 4600/6000  loss 0.805  pred 1.271e-05  rollout 5.183e-05  reg 1.117  tdisc 0.6931  (174 s)
+2026-12-16 20:34:29        step 4800/6000  loss 0.8035  pred 2.014e-05  rollout 6.918e-05  reg 1.103  tdisc 0.6931  (182 s)
+2026-12-16 20:34:37        step 5000/6000  loss 0.8041  pred 1.792e-05  rollout 6.043e-05  reg 1.109  tdisc 0.6931  (190 s)
+2026-12-16 20:34:37        step 5000: rankme 49.08, total_std 0.971
+2026-12-16 20:34:45        step 5200/6000  loss 0.8036  pred 1.127e-05  rollout 4.274e-05  reg 1.104  tdisc 0.6931  (198 s)
+2026-12-16 20:34:52        step 5400/6000  loss 0.8034  pred 1.015e-05  rollout 3.785e-05  reg 1.102  tdisc 0.6931  (205 s)
+2026-12-16 20:34:56        step 5500: rankme 49.59, total_std 0.961
+2026-12-16 20:35:00        step 5600/6000  loss 0.8025  pred 1.062e-05  rollout 3.818e-05  reg 1.093  tdisc 0.6931  (213 s)
+2026-12-16 20:35:08        step 5800/6000  loss 0.8022  pred 1.278e-05  rollout 4.488e-05  reg 1.089  tdisc 0.6931  (221 s)
+2026-12-16 20:35:15        step 6000/6000  loss 0.8001  pred 1.154e-05  rollout 4.124e-05  reg 1.069  tdisc 0.6931  (228 s)
+2026-12-16 20:35:15        step 6000: rankme 49.74, total_std 0.965
+2026-12-16 20:35:15        training took 228 s; evaluating
+2026-12-16 20:35:18  [7/27] static-tdisc seed 0: done in 3.8 min | rankme 61.9; total_std 0.988; plan_success 0.0156; sens[agent] 0.00; sens[background] 1.00; R2[agent] -0.01

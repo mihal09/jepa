@@ -1,0 +1,46 @@
+2026-12-16 20:37:37  [9/27] static-ctrl_supervised seed 0: started
+2026-12-16 20:37:37        step 0: rankme 54.96, total_std 0.268
+2026-12-16 20:37:44        step 200/6000  loss 1.26  supervised 0.2883  pred 0.04457  rollout 0.9267  (7 s)
+2026-12-16 20:37:51        step 400/6000  loss 0.01314  supervised 0.003373  pred 0.001689  rollout 0.008078  (14 s)
+2026-12-16 20:37:54        step 500: rankme 11.67, total_std 0.44
+2026-12-16 20:37:58        step 600/6000  loss 0.003983  supervised 0.0001838  pred 0.0008673  rollout 0.002932  (21 s)
+2026-12-16 20:38:05        step 800/6000  loss 0.00287  supervised 0.0002677  pred 0.0006575  rollout 0.001945  (28 s)
+2026-12-16 20:38:12        step 1000/6000  loss 0.002711  supervised 0.0007852  pred 0.0005185  rollout 0.001408  (36 s)
+2026-12-16 20:38:12        step 1000: rankme 10.14, total_std 0.477
+2026-12-16 20:38:20        step 1200/6000  loss 0.001748  supervised 0.0001056  pred 0.0004115  rollout 0.00123  (43 s)
+2026-12-16 20:38:27        step 1400/6000  loss 0.001694  supervised 0.0001322  pred 0.0003621  rollout 0.0012  (50 s)
+2026-12-16 20:38:30        step 1500: rankme 9.70, total_std 0.491
+2026-12-16 20:38:34        step 1600/6000  loss 0.002069  supervised 0.000476  pred 0.0003469  rollout 0.001247  (57 s)
+2026-12-16 20:38:41        step 1800/6000  loss 0.0009251  supervised 5.27e-05  pred 0.0002631  rollout 0.0006093  (64 s)
+2026-12-16 20:38:48        step 2000/6000  loss 0.0009136  supervised 4.651e-05  pred 0.0002382  rollout 0.000629  (71 s)
+2026-12-16 20:38:48        step 2000: rankme 9.35, total_std 0.503
+2026-12-16 20:38:55        step 2200/6000  loss 0.0007566  supervised 3.801e-05  pred 0.0002186  rollout 0.0005  (78 s)
+2026-12-16 20:39:02        step 2400/6000  loss 0.0006407  supervised 5.188e-05  pred 0.0001956  rollout 0.0003933  (85 s)
+2026-12-16 20:39:06        step 2500: rankme 9.26, total_std 0.504
+2026-12-16 20:39:09        step 2600/6000  loss 0.00102  supervised 0.0001302  pred 0.0002089  rollout 0.0006807  (92 s)
+2026-12-16 20:39:16        step 2800/6000  loss 0.000644  supervised 7.285e-05  pred 0.0001761  rollout 0.000395  (100 s)
+2026-12-16 20:39:23        step 3000/6000  loss 0.0006504  supervised 7.632e-05  pred 0.0001641  rollout 0.0004099  (107 s)
+2026-12-16 20:39:23        step 3000: rankme 9.00, total_std 0.515
+2026-12-16 20:39:30        step 3200/6000  loss 0.0006752  supervised 6.309e-05  pred 0.0001633  rollout 0.0004488  (114 s)
+2026-12-16 20:39:38        step 3400/6000  loss 0.0004483  supervised 4.05e-05  pred 0.0001433  rollout 0.0002646  (121 s)
+2026-12-16 20:39:41        step 3500: rankme 8.74, total_std 0.529
+2026-12-16 20:39:45        step 3600/6000  loss 0.0009509  supervised 0.0002417  pred 0.0001704  rollout 0.0005388  (128 s)
+2026-12-16 20:39:52        step 3800/6000  loss 0.0003385  supervised 1.249e-05  pred 0.0001278  rollout 0.0001982  (135 s)
+2026-12-16 20:39:59        step 4000/6000  loss 0.0003356  supervised 1.203e-05  pred 0.000122  rollout 0.0002016  (142 s)
+2026-12-16 20:39:59        step 4000: rankme 8.73, total_std 0.531
+2026-12-16 20:40:06        step 4200/6000  loss 0.0003095  supervised 1.155e-05  pred 0.000117  rollout 0.0001809  (149 s)
+2026-12-16 20:40:13        step 4400/6000  loss 0.0002747  supervised 1.026e-05  pred 0.0001118  rollout 0.0001527  (157 s)
+2026-12-16 20:40:17        step 4500: rankme 8.73, total_std 0.531
+2026-12-16 20:40:20        step 4600/6000  loss 0.0002725  supervised 9.731e-06  pred 0.0001084  rollout 0.0001544  (164 s)
+2026-12-16 20:40:27        step 4800/6000  loss 0.000254  supervised 9.577e-06  pred 0.0001047  rollout 0.0001397  (171 s)
+2026-12-16 20:40:35        step 5000/6000  loss 0.0002462  supervised 8.871e-06  pred 0.0001023  rollout 0.000135  (178 s)
+2026-12-16 20:40:35        step 5000: rankme 8.74, total_std 0.531
+2026-12-16 20:40:42        step 5200/6000  loss 0.0002373  supervised 8.345e-06  pred 9.942e-05  rollout 0.0001295  (185 s)
+2026-12-16 20:40:49        step 5400/6000  loss 0.0002294  supervised 7.936e-06  pred 9.725e-05  rollout 0.0001243  (192 s)
+2026-12-16 20:40:52        step 5500: rankme 8.73, total_std 0.531
+2026-12-16 20:40:56        step 5600/6000  loss 0.0002234  supervised 7.609e-06  pred 9.498e-05  rollout 0.0001208  (199 s)
+2026-12-16 20:41:03        step 5800/6000  loss 0.0002177  supervised 7.502e-06  pred 9.342e-05  rollout 0.0001168  (206 s)
+2026-12-16 20:41:10        step 6000/6000  loss 0.0002154  supervised 7.252e-06  pred 9.202e-05  rollout 0.0001161  (213 s)
+2026-12-16 20:41:10        step 6000: rankme 8.74, total_std 0.531
+2026-12-16 20:41:10        training took 213 s; evaluating
+2026-12-16 20:41:13  [9/27] static-ctrl_supervised seed 0: done in 3.6 min | rankme 9.12; total_std 0.52; plan_success 1; sens[agent] 1.01; sens[background] 0.00; R2[agent] 1.00

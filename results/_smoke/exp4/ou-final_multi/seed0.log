@@ -1,0 +1,8 @@
+2026-12-16 18:10:28  [5/20] ou-final_multi seed 0: started
+2026-12-16 18:10:28        step 0: rankme h0_L3_k1 59.94, h1_L3_k5 59.92, h2_L3_k10 60.04
+2026-12-16 18:10:28        step 10/20  loss 1.791  pred0 0.6092  pred1 0.5767  pred2 0.6051  (0 s)
+2026-12-16 18:10:28        step 10: rankme h0_L3_k1 10.92, h1_L3_k5 11.96, h2_L3_k10 12.82
+2026-12-16 18:10:28        step 20/20  loss 0.6768  pred0 0.2496  pred1 0.2105  pred2 0.2167  (0 s)
+2026-12-16 18:10:28        step 20: rankme h0_L3_k1 9.79, h1_L3_k5 11.23, h2_L3_k10 11.77
+2026-12-16 18:10:28        training took 0 s; evaluating
+2026-12-16 18:10:31  [5/20] ou-final_multi seed 0: done in 0.0 min | h0_L3_k1: rankme 9.8, R2 ou0 -0.34, ou1 -0.19, ou2 0.43; h1_L3_k5: rankme 11.0, R2 ou0 -0.27, ou1 -0.06, ou2 0.53; h2_L3_k10: rankme 11.6, R2 ou0 -0.23, ou1 -0.24, ou2 0.53

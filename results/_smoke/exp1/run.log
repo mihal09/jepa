@@ -1,0 +1,217 @@
+2026-12-16 18:09:03  ==== python -m jepalab.run exp1 --smoke --quiet
+2026-12-16 18:09:03  exp1 (anchors versus the regulariser): 26 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-16 18:09:03  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-16 18:09:03  results and logs in /home/michal/jepa/results/_smoke/exp1
+2026-12-16 18:09:03  [1/26] clean-none-none seed 0: started
+2026-12-16 18:09:05        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:06        step 10/20  loss 5.705  pred 0.1278  rollout 5.578  (2 s)
+2026-12-16 18:09:06        step 10: rankme 15.46, total_std 0.322
+2026-12-16 18:09:06        step 20/20  loss 0.1515  pred 0.005412  rollout 0.1461  (2 s)
+2026-12-16 18:09:06        step 20: rankme 16.03, total_std 0.0468
+2026-12-16 18:09:06        training took 3 s; evaluating
+2026-12-16 18:09:07  [1/26] clean-none-none seed 0: done in 0.1 min | rankme 14.5; total_std 0.0368; plan_success 0; sens[agent] 1.04; R2[agent] 0.90
+2026-12-16 18:09:07  [2/26] clean-none-idm seed 0: started
+2026-12-16 18:09:07        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:07        step 10/20  loss 6.14  pred 0.1291  rollout 5.597  idm 0.4138  (0 s)
+2026-12-16 18:09:07        step 10: rankme 15.62, total_std 0.36
+2026-12-16 18:09:07        step 20/20  loss 0.5008  pred 0.006227  rollout 0.1538  idm 0.3408  (0 s)
+2026-12-16 18:09:07        step 20: rankme 16.14, total_std 0.0495
+2026-12-16 18:09:07        training took 0 s; evaluating
+2026-12-16 18:09:08  [2/26] clean-none-idm seed 0: done in 0.0 min | rankme 14.4; total_std 0.0394; plan_success 0; sens[agent] 1.04; R2[agent] 0.94
+2026-12-16 18:09:08  [3/26] clean-none-reward seed 0: started
+2026-12-16 18:09:08        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:08        step 10/20  loss 6.174  pred 0.1156  rollout 5.108  reward 0.9496  (0 s)
+2026-12-16 18:09:08        step 10: rankme 15.74, total_std 0.607
+2026-12-16 18:09:08        step 20/20  loss 0.3889  pred 0.02775  rollout 0.3072  reward 0.05392  (1 s)
+2026-12-16 18:09:08        step 20: rankme 16.16, total_std 0.381
+2026-12-16 18:09:08        training took 1 s; evaluating
+2026-12-16 18:09:08  [3/26] clean-none-reward seed 0: done in 0.0 min | rankme 13.8; total_std 0.362; plan_success 0; sens[agent] 0.98; R2[agent] 1.00
+2026-12-16 18:09:08  [4/26] clean-none-receptor seed 0: started
+2026-12-16 18:09:08        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:09        step 10/20  loss 6.91  pred 0.1186  rollout 5.755  receptor 1.036  (0 s)
+2026-12-16 18:09:09        step 10: rankme 16.39, total_std 0.253
+2026-12-16 18:09:09        step 20/20  loss 1.184  pred 0.004066  rollout 0.1335  receptor 1.046  (1 s)
+2026-12-16 18:09:09        step 20: rankme 17.20, total_std 0.055
+2026-12-16 18:09:09        training took 1 s; evaluating
+2026-12-16 18:09:09  [4/26] clean-none-receptor seed 0: done in 0.0 min | rankme 14.3; total_std 0.0491; plan_success 0; sens[agent] 1.06; R2[agent] 0.96
+2026-12-16 18:09:09  [5/26] clean-sigreg-none seed 0: started
+2026-12-16 18:09:09        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:10        step 10/20  loss 6.564  pred 0.1368  rollout 5.702  reg 7.245  (0 s)
+2026-12-16 18:09:10        step 10: rankme 14.78, total_std 0.656
+2026-12-16 18:09:10        step 20/20  loss 1.221  pred 0.03822  rollout 0.462  reg 7.212  (1 s)
+2026-12-16 18:09:10        step 20: rankme 14.50, total_std 0.573
+2026-12-16 18:09:10        training took 1 s; evaluating
+2026-12-16 18:09:10  [5/26] clean-sigreg-none seed 0: done in 0.0 min | rankme 11.8; total_std 0.551; plan_success 0; sens[agent] 1.09; R2[agent] 1.00
+2026-12-16 18:09:10  [6/26] clean-sigreg-idm seed 0: started
+2026-12-16 18:09:10        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:11        step 10/20  loss 7.016  pred 0.1388  rollout 5.756  reg 7.107  idm 0.4108  (0 s)
+2026-12-16 18:09:11        step 10: rankme 14.95, total_std 0.669
+2026-12-16 18:09:11        step 20/20  loss 1.57  pred 0.03908  rollout 0.4763  reg 7.264  idm 0.3286  (1 s)
+2026-12-16 18:09:11        step 20: rankme 14.58, total_std 0.578
+2026-12-16 18:09:11        training took 1 s; evaluating
+2026-12-16 18:09:11  [6/26] clean-sigreg-idm seed 0: done in 0.0 min | rankme 11.8; total_std 0.561; plan_success 0; sens[agent] 1.08; R2[agent] 1.00
+2026-12-16 18:09:11  [7/26] clean-sigreg-reward seed 0: started
+2026-12-16 18:09:11        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:11        step 10/20  loss 7.098  pred 0.1274  rollout 5.396  reg 6.96  reward 0.8782  (0 s)
+2026-12-16 18:09:11        step 10: rankme 15.69, total_std 0.725
+2026-12-16 18:09:12        step 20/20  loss 1.313  pred 0.04505  rollout 0.5308  reg 7.065  reward 0.03043  (1 s)
+2026-12-16 18:09:12        step 20: rankme 15.22, total_std 0.572
+2026-12-16 18:09:12        training took 1 s; evaluating
+2026-12-16 18:09:12  [7/26] clean-sigreg-reward seed 0: done in 0.0 min | rankme 12.5; total_std 0.541; plan_success 0.25; sens[agent] 1.05; R2[agent] 1.00
+2026-12-16 18:09:12  [8/26] clean-sigreg-receptor seed 0: started
+2026-12-16 18:09:12        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:12        step 10/20  loss 7.948  pred 0.1357  rollout 6.097  reg 6.926  receptor 1.022  (0 s)
+2026-12-16 18:09:12        step 10: rankme 15.05, total_std 0.75
+2026-12-16 18:09:13        step 20/20  loss 2.31  pred 0.03893  rollout 0.588  reg 7.26  receptor 0.9566  (1 s)
+2026-12-16 18:09:13        step 20: rankme 15.73, total_std 0.578
+2026-12-16 18:09:13        training took 1 s; evaluating
+2026-12-16 18:09:13  [8/26] clean-sigreg-receptor seed 0: done in 0.0 min | rankme 13; total_std 0.545; plan_success 0.25; sens[agent] 1.10; R2[agent] 1.00
+2026-12-16 18:09:13  [9/26] clean-ema seed 0: started
+2026-12-16 18:09:13        step 0: rankme 56.20, total_std 0.752
+2026-12-16 18:09:13        step 10/20  loss 8.666  pred 1.113  rollout 7.552  (0 s)
+2026-12-16 18:09:13        step 10: rankme 14.71, total_std 0.299
+2026-12-16 18:09:13        step 20/20  loss 1.54  pred 0.4467  rollout 1.093  (1 s)
+2026-12-16 18:09:13        step 20: rankme 13.62, total_std 0.256
+2026-12-16 18:09:13        training took 1 s; evaluating
+2026-12-16 18:09:14  [9/26] clean-ema seed 0: done in 0.0 min | rankme 12; total_std 0.228; plan_success 0.25; sens[agent] 1.08; R2[agent] 0.99
+2026-12-16 18:09:14  [10/26] clean-posthoc seed 0: started
+2026-12-16 18:09:14        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:14        step 10/20  loss 6.764  pred 0.1501  rollout 5.944  reg 6.703  (0 s)
+2026-12-16 18:09:14        step 10: rankme 14.16, total_std 0.688
+2026-12-16 18:09:14        step 20/20  loss 1.3  pred 0.03919  rollout 0.5797  reg 6.814  (1 s)
+2026-12-16 18:09:14        step 20: rankme 14.21, total_std 0.543
+2026-12-16 18:09:14        encoder frozen; fitting the action-conditioned predictor
+2026-12-16 18:09:15        step 10/10  loss 5.62  pred 0.1978  rollout 5.422  (0 s)
+2026-12-16 18:09:15        training took 1 s; evaluating
+2026-12-16 18:09:15  [10/26] clean-posthoc seed 0: done in 0.0 min | rankme 11.6; total_std 0.517; plan_success 0; sens[agent] 1.11; R2[agent] 1.00
+2026-12-16 18:09:15  [11/26] clean-ctrl_random seed 0: started
+2026-12-16 18:09:15        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:15        step 10/20  loss 5.186  pred 0.2251  rollout 4.961  (0 s)
+2026-12-16 18:09:15        step 10: rankme 56.94, total_std 0.285
+2026-12-16 18:09:15        step 20/20  loss 1.029  pred 0.2179  rollout 0.8115  (0 s)
+2026-12-16 18:09:15        step 20: rankme 56.94, total_std 0.285
+2026-12-16 18:09:15        training took 0 s; evaluating
+2026-12-16 18:09:15  [11/26] clean-ctrl_random seed 0: done in 0.0 min | rankme 52.6; total_std 0.271; plan_success 0.25; sens[agent] 1.05; R2[agent] 0.81
+2026-12-16 18:09:15  [12/26] clean-ctrl_supervised seed 0: started
+2026-12-16 18:09:15        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:16        step 10/20  loss 7.35  supervised 1.341  pred 0.2062  rollout 5.803  (0 s)
+2026-12-16 18:09:16        step 10: rankme 15.46, total_std 0.458
+2026-12-16 18:09:16        step 20/20  loss 1.38  supervised 0.1505  pred 0.1898  rollout 1.039  (0 s)
+2026-12-16 18:09:16        step 20: rankme 15.72, total_std 0.378
+2026-12-16 18:09:16        training took 0 s; evaluating
+2026-12-16 18:09:16  [12/26] clean-ctrl_supervised seed 0: done in 0.0 min | rankme 11.7; total_std 0.394; plan_success 0; sens[agent] 1.16; R2[agent] 1.00
+2026-12-16 18:09:16  [13/26] clean-ctrl_autoenc seed 0: started
+2026-12-16 18:09:16        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:17        step 10/20  loss 5.516  recon 0.03173  pred 0.09947  rollout 5.385  (1 s)
+2026-12-16 18:09:17        step 10: rankme 14.36, total_std 0.193
+2026-12-16 18:09:17        step 20/20  loss 0.1467  recon 0.005716  pred 0.00497  rollout 0.136  (1 s)
+2026-12-16 18:09:17        step 20: rankme 12.82, total_std 0.193
+2026-12-16 18:09:17        training took 1 s; evaluating
+2026-12-16 18:09:17  [13/26] clean-ctrl_autoenc seed 0: done in 0.0 min | rankme 11.1; total_std 0.166; plan_success 0; sens[agent] 1.13; R2[agent] 0.95
+2026-12-16 18:09:17  [14/26] static-none-none seed 0: started
+2026-12-16 18:09:17        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:18        step 10/20  loss 5.642  pred 0.07839  rollout 5.564  (0 s)
+2026-12-16 18:09:18        step 10: rankme 17.17, total_std 0.1
+2026-12-16 18:09:18        step 20/20  loss 0.1209  pred 0.002088  rollout 0.1188  (1 s)
+2026-12-16 18:09:18        step 20: rankme 14.28, total_std 0.105
+2026-12-16 18:09:18        training took 1 s; evaluating
+2026-12-16 18:09:18  [14/26] static-none-none seed 0: done in 0.0 min | rankme 9.32; total_std 0.0873; plan_success 0; sens[agent] 0.07; sens[background] 0.90; R2[agent] -0.12
+2026-12-16 18:09:18  [15/26] static-none-idm seed 0: started
+2026-12-16 18:09:18        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:18        step 10/20  loss 5.807  pred 0.07499  rollout 5.29  idm 0.4421  (0 s)
+2026-12-16 18:09:18        step 10: rankme 16.60, total_std 0.106
+2026-12-16 18:09:19        step 20/20  loss 0.4522  pred 0.001996  rollout 0.1124  idm 0.3378  (1 s)
+2026-12-16 18:09:19        step 20: rankme 13.93, total_std 0.109
+2026-12-16 18:09:19        training took 1 s; evaluating
+2026-12-16 18:09:19  [15/26] static-none-idm seed 0: done in 0.0 min | rankme 9.15; total_std 0.0922; plan_success 0.25; sens[agent] 0.08; sens[background] 0.84; R2[agent] -0.12
+2026-12-16 18:09:19  [16/26] static-none-reward seed 0: started
+2026-12-16 18:09:19        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:19        step 10/20  loss 5.964  pred 0.07009  rollout 4.853  reward 1.041  (0 s)
+2026-12-16 18:09:19        step 10: rankme 16.80, total_std 0.125
+2026-12-16 18:09:19        step 20/20  loss 0.5397  pred 0.001979  rollout 0.115  reward 0.4228  (1 s)
+2026-12-16 18:09:19        step 20: rankme 13.61, total_std 0.144
+2026-12-16 18:09:19        training took 1 s; evaluating
+2026-12-16 18:09:20  [16/26] static-none-reward seed 0: done in 0.0 min | rankme 8.83; total_std 0.118; plan_success 0.25; sens[agent] 0.05; sens[background] 0.88; R2[agent] -0.12
+2026-12-16 18:09:20  [17/26] static-none-receptor seed 0: started
+2026-12-16 18:09:20        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:20        step 10/20  loss 6.547  pred 0.0863  rollout 5.308  receptor 1.153  (0 s)
+2026-12-16 18:09:20        step 10: rankme 15.69, total_std 0.132
+2026-12-16 18:09:20        step 20/20  loss 1.253  pred 0.002485  rollout 0.1214  receptor 1.129  (1 s)
+2026-12-16 18:09:20        step 20: rankme 13.52, total_std 0.133
+2026-12-16 18:09:20        training took 1 s; evaluating
+2026-12-16 18:09:20  [17/26] static-none-receptor seed 0: done in 0.0 min | rankme 8.88; total_std 0.117; plan_success 0.25; sens[agent] 0.04; sens[background] 1.14; R2[agent] -0.08
+2026-12-16 18:09:20  [18/26] static-sigreg-none seed 0: started
+2026-12-16 18:09:20        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:21        step 10/20  loss 7.374  pred 0.08364  rollout 5.894  reg 13.97  (0 s)
+2026-12-16 18:09:21        step 10: rankme 16.11, total_std 0.149
+2026-12-16 18:09:21        step 20/20  loss 1.278  pred 0.009685  rollout 0.2929  reg 9.751  (1 s)
+2026-12-16 18:09:21        step 20: rankme 15.70, total_std 0.263
+2026-12-16 18:09:21        training took 1 s; evaluating
+2026-12-16 18:09:21  [18/26] static-sigreg-none seed 0: done in 0.0 min | rankme 8.05; total_std 0.259; plan_success 0; sens[agent] 0.02; sens[background] 1.17; R2[agent] -3.08
+2026-12-16 18:09:21  [19/26] static-sigreg-idm seed 0: started
+2026-12-16 18:09:21        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:21        step 10/20  loss 7.691  pred 0.07999  rollout 5.739  reg 14.32  idm 0.4394  (0 s)
+2026-12-16 18:09:21        step 10: rankme 15.77, total_std 0.16
+2026-12-16 18:09:21        step 20/20  loss 1.723  pred 0.006906  rollout 0.2375  reg 11.33  idm 0.345  (0 s)
+2026-12-16 18:09:21        step 20: rankme 15.18, total_std 0.316
+2026-12-16 18:09:21        training took 0 s; evaluating
+2026-12-16 18:09:22  [19/26] static-sigreg-idm seed 0: done in 0.0 min | rankme 7.99; total_std 0.307; plan_success 0; sens[agent] 0.03; sens[background] 1.18; R2[agent] -0.10
+2026-12-16 18:09:22  [20/26] static-sigreg-reward seed 0: started
+2026-12-16 18:09:22        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:22        step 10/20  loss 7.561  pred 0.07219  rollout 5.04  reg 13.87  reward 1.062  (0 s)
+2026-12-16 18:09:22        step 10: rankme 15.57, total_std 0.204
+2026-12-16 18:09:22        step 20/20  loss 1.828  pred 0.005178  rollout 0.1997  reg 11.58  reward 0.4654  (0 s)
+2026-12-16 18:09:22        step 20: rankme 13.33, total_std 0.449
+2026-12-16 18:09:22        training took 0 s; evaluating
+2026-12-16 18:09:22  [20/26] static-sigreg-reward seed 0: done in 0.0 min | rankme 6.85; total_std 0.456; plan_success 0; sens[agent] 0.02; sens[background] 1.17; R2[agent] -0.09
+2026-12-16 18:09:22  [21/26] static-sigreg-receptor seed 0: started
+2026-12-16 18:09:22        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:23        step 10/20  loss 8.024  pred 0.08929  rollout 5.454  reg 13.26  receptor 1.155  (0 s)
+2026-12-16 18:09:23        step 10: rankme 16.02, total_std 0.2
+2026-12-16 18:09:23        step 20/20  loss 2.362  pred 0.01379  rollout 0.3908  reg 7.932  receptor 1.164  (1 s)
+2026-12-16 18:09:23        step 20: rankme 16.47, total_std 0.277
+2026-12-16 18:09:23        training took 1 s; evaluating
+2026-12-16 18:09:23  [21/26] static-sigreg-receptor seed 0: done in 0.0 min | rankme 9.68; total_std 0.241; plan_success 0; sens[agent] 0.02; sens[background] 1.00; R2[agent] -0.09
+2026-12-16 18:09:23  [22/26] static-ema seed 0: started
+2026-12-16 18:09:23        step 0: rankme 54.24, total_std 0.681
+2026-12-16 18:09:23        step 10/20  loss 8.763  pred 1.18  rollout 7.583  (0 s)
+2026-12-16 18:09:23        step 10: rankme 21.58, total_std 0.0193
+2026-12-16 18:09:24        step 20/20  loss 1.485  pred 0.4143  rollout 1.071  (1 s)
+2026-12-16 18:09:24        step 20: rankme 19.12, total_std 0.0179
+2026-12-16 18:09:24        training took 1 s; evaluating
+2026-12-16 18:09:24  [22/26] static-ema seed 0: done in 0.0 min | rankme 10.6; total_std 0.0164; plan_success 0; sens[agent] 0.04; sens[background] 1.03; R2[agent] -0.10
+2026-12-16 18:09:24  [23/26] static-posthoc seed 0: started
+2026-12-16 18:09:24        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:24        step 10/20  loss 6.817  pred 0.08554  rollout 5.446  reg 12.85  (0 s)
+2026-12-16 18:09:24        step 10: rankme 19.26, total_std 0.125
+2026-12-16 18:09:24        step 20/20  loss 1.232  pred 0.008856  rollout 0.2693  reg 9.534  (1 s)
+2026-12-16 18:09:24        step 20: rankme 17.57, total_std 0.227
+2026-12-16 18:09:24        encoder frozen; fitting the action-conditioned predictor
+2026-12-16 18:09:25        step 10/10  loss 5.725  pred 0.2217  rollout 5.503  (0 s)
+2026-12-16 18:09:25        training took 1 s; evaluating
+2026-12-16 18:09:25  [23/26] static-posthoc seed 0: done in 0.0 min | rankme 9.81; total_std 0.212; plan_success 0; sens[agent] 0.06; sens[background] 1.18; R2[agent] -0.09
+2026-12-16 18:09:25  [24/26] static-ctrl_random seed 0: started
+2026-12-16 18:09:25        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:25        step 10/20  loss 4.971  pred 0.1856  rollout 4.785  (0 s)
+2026-12-16 18:09:25        step 10: rankme 54.96, total_std 0.268
+2026-12-16 18:09:25        step 20/20  loss 1.024  pred 0.1666  rollout 0.857  (0 s)
+2026-12-16 18:09:25        step 20: rankme 54.96, total_std 0.268
+2026-12-16 18:09:25        training took 0 s; evaluating
+2026-12-16 18:09:25  [24/26] static-ctrl_random seed 0: done in 0.0 min | rankme 34.1; total_std 0.256; plan_success 0; sens[agent] 0.12; sens[background] 1.06; R2[agent] -0.10
+2026-12-16 18:09:25  [25/26] static-ctrl_supervised seed 0: started
+2026-12-16 18:09:25        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:26        step 10/20  loss 9.83  supervised 2.268  pred 0.2196  rollout 7.343  (0 s)
+2026-12-16 18:09:26        step 10: rankme 22.69, total_std 0.102
+2026-12-16 18:09:26        step 20/20  loss 2.776  supervised 1.062  pred 0.2022  rollout 1.511  (0 s)
+2026-12-16 18:09:26        step 20: rankme 17.08, total_std 0.14
+2026-12-16 18:09:26        training took 0 s; evaluating
+2026-12-16 18:09:26  [25/26] static-ctrl_supervised seed 0: done in 0.0 min | rankme 11.4; total_std 0.129; plan_success 0; sens[agent] 0.20; sens[background] 0.94; R2[agent] -0.07
+2026-12-16 18:09:26  [26/26] static-ctrl_autoenc seed 0: started
+2026-12-16 18:09:26        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:26        step 10/20  loss 4.986  recon 0.2891  pred 0.07659  rollout 4.621  (0 s)
+2026-12-16 18:09:26        step 10: rankme 23.37, total_std 0.0988
+2026-12-16 18:09:27        step 20/20  loss 0.395  recon 0.261  pred 0.002909  rollout 0.1312  (1 s)
+2026-12-16 18:09:27        step 20: rankme 20.10, total_std 0.103
+2026-12-16 18:09:27        training took 1 s; evaluating
+2026-12-16 18:09:27  [26/26] static-ctrl_autoenc seed 0: done in 0.0 min | rankme 11.5; total_std 0.104; plan_success 0; sens[agent] 0.06; sens[background] 1.14; R2[agent] -1.11
+2026-12-16 18:09:27  finished: 26 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/_smoke/exp1/run.log

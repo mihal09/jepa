@@ -1,0 +1,6 @@
+==== python -m jepalab.run exp1 --seeds 0 --quiet
+exp1 (anchors versus the regulariser): 26 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+results and logs in /home/michal/jepa/results/exp1
+[1/26] clean-none-none seed 0: started
+interrupted by SIGTERM; finished runs are kept and the same command resumes the grid

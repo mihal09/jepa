@@ -1,0 +1,8 @@
+2026-12-16 18:09:16  [13/26] clean-ctrl_autoenc seed 0: started
+2026-12-16 18:09:16        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:17        step 10/20  loss 5.516  recon 0.03173  pred 0.09947  rollout 5.385  (1 s)
+2026-12-16 18:09:17        step 10: rankme 14.36, total_std 0.193
+2026-12-16 18:09:17        step 20/20  loss 0.1467  recon 0.005716  pred 0.00497  rollout 0.136  (1 s)
+2026-12-16 18:09:17        step 20: rankme 12.82, total_std 0.193
+2026-12-16 18:09:17        training took 1 s; evaluating
+2026-12-16 18:09:17  [13/26] clean-ctrl_autoenc seed 0: done in 0.0 min | rankme 11.1; total_std 0.166; plan_success 0; sens[agent] 1.13; R2[agent] 0.95

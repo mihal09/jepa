@@ -1,0 +1,46 @@
+2026-12-16 22:34:26  [11/27] mid-det-reward seed 0: started
+2026-12-16 22:34:26        step 0: rankme 57.54, total_std 0.292
+2026-12-16 22:34:33        step 200/6000  loss 1.279  pred 0.122  reg 6.298  reward 0.5276  (7 s)
+2026-12-16 22:34:40        step 400/6000  loss 0.3644  pred 0.04845  reg 2.631  reward 0.05285  (13 s)
+2026-12-16 22:34:43        step 500: rankme 30.42, total_std 0.952
+2026-12-16 22:34:46        step 600/6000  loss 0.2481  pred 0.03036  reg 1.953  reward 0.02239  (20 s)
+2026-12-16 22:34:53        step 800/6000  loss 0.215  pred 0.02515  reg 1.78  reward 0.01177  (26 s)
+2026-12-16 22:34:59        step 1000/6000  loss 0.1965  pred 0.02222  reg 1.672  reward 0.007108  (33 s)
+2026-12-16 22:34:59        step 1000: rankme 34.16, total_std 0.961
+2026-12-16 22:35:05        step 1200/6000  loss 0.1904  pred 0.02064  reg 1.632  reward 0.00656  (39 s)
+2026-12-16 22:35:12        step 1400/6000  loss 0.1845  pred 0.01983  reg 1.586  reward 0.00607  (46 s)
+2026-12-16 22:35:15        step 1500: rankme 36.67, total_std 0.975
+2026-12-16 22:35:18        step 1600/6000  loss 0.1768  pred 0.01808  reg 1.539  reward 0.004815  (52 s)
+2026-12-16 22:35:25        step 1800/6000  loss 0.1766  pred 0.01754  reg 1.54  reward 0.005096  (59 s)
+2026-12-16 22:35:31        step 2000/6000  loss 0.1724  pred 0.01653  reg 1.519  reward 0.003939  (65 s)
+2026-12-16 22:35:31        step 2000: rankme 37.96, total_std 0.955
+2026-12-16 22:35:38        step 2200/6000  loss 0.17  pred 0.0162  reg 1.508  reward 0.003029  (72 s)
+2026-12-16 22:35:44        step 2400/6000  loss 0.1678  pred 0.01531  reg 1.494  reward 0.003071  (78 s)
+2026-12-16 22:35:48        step 2500: rankme 39.00, total_std 0.96
+2026-12-16 22:35:51        step 2600/6000  loss 0.1655  pred 0.01472  reg 1.479  reward 0.002875  (85 s)
+2026-12-16 22:35:57        step 2800/6000  loss 0.1646  pred 0.01452  reg 1.474  reward 0.002713  (91 s)
+2026-12-16 22:36:04        step 3000/6000  loss 0.1615  pred 0.01382  reg 1.458  reward 0.00188  (97 s)
+2026-12-16 22:36:04        step 3000: rankme 40.30, total_std 0.962
+2026-12-16 22:36:10        step 3200/6000  loss 0.1595  pred 0.01348  reg 1.439  reward 0.002135  (104 s)
+2026-12-16 22:36:17        step 3400/6000  loss 0.1564  pred 0.01264  reg 1.422  reward 0.001608  (110 s)
+2026-12-16 22:36:20        step 3500: rankme 41.17, total_std 0.96
+2026-12-16 22:36:23        step 3600/6000  loss 0.1555  pred 0.01213  reg 1.419  reward 0.001475  (117 s)
+2026-12-16 22:36:30        step 3800/6000  loss 0.1534  pred 0.01187  reg 1.404  reward 0.001104  (123 s)
+2026-12-16 22:36:36        step 4000/6000  loss 0.1527  pred 0.01166  reg 1.401  reward 0.001001  (130 s)
+2026-12-16 22:36:36        step 4000: rankme 41.72, total_std 0.969
+2026-12-16 22:36:43        step 4200/6000  loss 0.1507  pred 0.01105  reg 1.388  reward 0.0009048  (136 s)
+2026-12-16 22:36:49        step 4400/6000  loss 0.1507  pred 0.01045  reg 1.394  reward 0.0008208  (143 s)
+2026-12-16 22:36:52        step 4500: rankme 42.09, total_std 0.961
+2026-12-16 22:36:56        step 4600/6000  loss 0.1496  pred 0.01024  reg 1.388  reward 0.0006218  (149 s)
+2026-12-16 22:37:02        step 4800/6000  loss 0.1498  pred 0.01025  reg 1.39  reward 0.0005382  (156 s)
+2026-12-16 22:37:09        step 5000/6000  loss 0.1483  pred 0.009929  reg 1.379  reward 0.0004633  (162 s)
+2026-12-16 22:37:09        step 5000: rankme 42.48, total_std 0.967
+2026-12-16 22:37:15        step 5200/6000  loss 0.147  pred 0.00969  reg 1.368  reward 0.0004335  (169 s)
+2026-12-16 22:37:22        step 5400/6000  loss 0.1487  pred 0.009534  reg 1.387  reward 0.0004439  (175 s)
+2026-12-16 22:37:25        step 5500: rankme 42.89, total_std 0.959
+2026-12-16 22:37:28        step 5600/6000  loss 0.1472  pred 0.009601  reg 1.373  reward 0.0003067  (182 s)
+2026-12-16 22:37:35        step 5800/6000  loss 0.1476  pred 0.009565  reg 1.377  reward 0.0003456  (188 s)
+2026-12-16 22:37:41        step 6000/6000  loss 0.1462  pred 0.009256  reg 1.366  reward 0.0002793  (195 s)
+2026-12-16 22:37:41        step 6000: rankme 43.13, total_std 0.965
+2026-12-16 22:37:41        training took 195 s; evaluating
+2026-12-16 22:37:45  [11/27] mid-det-reward seed 0: done in 3.3 min | rankme 44.1; total_std 0.973; sens[agent] 0.93; sens[stoch] 0.15; R2[agent] 1.00; R2[stoch] 0.98

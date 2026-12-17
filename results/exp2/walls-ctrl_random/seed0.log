@@ -1,0 +1,46 @@
+2026-12-16 21:45:11  [25/27] walls-ctrl_random seed 0: started
+2026-12-16 21:45:11        step 0: rankme 56.54, total_std 0.273
+2026-12-16 21:45:16        step 200/6000  loss 0.9581  pred 0.06125  rollout 0.8968  (5 s)
+2026-12-16 21:45:21        step 400/6000  loss 0.07744  pred 0.03108  rollout 0.04636  (10 s)
+2026-12-16 21:45:23        step 500: rankme 56.54, total_std 0.273
+2026-12-16 21:45:26        step 600/6000  loss 0.07314  pred 0.03044  rollout 0.04271  (15 s)
+2026-12-16 21:45:32        step 800/6000  loss 0.0714  pred 0.03005  rollout 0.04135  (21 s)
+2026-12-16 21:45:37        step 1000/6000  loss 0.0698  pred 0.02938  rollout 0.04041  (27 s)
+2026-12-16 21:45:37        step 1000: rankme 56.54, total_std 0.273
+2026-12-16 21:45:42        step 1200/6000  loss 0.06873  pred 0.02912  rollout 0.03961  (31 s)
+2026-12-16 21:45:47        step 1400/6000  loss 0.06786  pred 0.02885  rollout 0.03901  (36 s)
+2026-12-16 21:45:49        step 1500: rankme 56.54, total_std 0.273
+2026-12-16 21:45:52        step 1600/6000  loss 0.06683  pred 0.02847  rollout 0.03836  (42 s)
+2026-12-16 21:45:57        step 1800/6000  loss 0.06614  pred 0.02829  rollout 0.03785  (47 s)
+2026-12-16 21:46:02        step 2000/6000  loss 0.06548  pred 0.02806  rollout 0.03742  (52 s)
+2026-12-16 21:46:02        step 2000: rankme 56.54, total_std 0.273
+2026-12-16 21:46:08        step 2200/6000  loss 0.06508  pred 0.02796  rollout 0.03712  (57 s)
+2026-12-16 21:46:13        step 2400/6000  loss 0.06465  pred 0.02778  rollout 0.03688  (62 s)
+2026-12-16 21:46:15        step 2500: rankme 56.54, total_std 0.273
+2026-12-16 21:46:18        step 2600/6000  loss 0.06446  pred 0.02774  rollout 0.03672  (67 s)
+2026-12-16 21:46:24        step 2800/6000  loss 0.06403  pred 0.02761  rollout 0.03642  (74 s)
+2026-12-16 21:46:30        step 3000/6000  loss 0.06337  pred 0.02733  rollout 0.03605  (79 s)
+2026-12-16 21:46:30        step 3000: rankme 56.54, total_std 0.273
+2026-12-16 21:46:35        step 3200/6000  loss 0.06265  pred 0.02705  rollout 0.03561  (85 s)
+2026-12-16 21:46:41        step 3400/6000  loss 0.06268  pred 0.02706  rollout 0.03562  (91 s)
+2026-12-16 21:46:43        step 3500: rankme 56.54, total_std 0.273
+2026-12-16 21:46:46        step 3600/6000  loss 0.06251  pred 0.02701  rollout 0.0355  (95 s)
+2026-12-16 21:46:51        step 3800/6000  loss 0.06217  pred 0.02691  rollout 0.03526  (101 s)
+2026-12-16 21:46:57        step 4000/6000  loss 0.06191  pred 0.02674  rollout 0.03518  (106 s)
+2026-12-16 21:46:57        step 4000: rankme 56.54, total_std 0.273
+2026-12-16 21:47:03        step 4200/6000  loss 0.0618  pred 0.02673  rollout 0.03507  (113 s)
+2026-12-16 21:47:09        step 4400/6000  loss 0.0618  pred 0.02677  rollout 0.03503  (119 s)
+2026-12-16 21:47:12        step 4500: rankme 56.54, total_std 0.273
+2026-12-16 21:47:14        step 4600/6000  loss 0.06105  pred 0.02643  rollout 0.03462  (124 s)
+2026-12-16 21:47:19        step 4800/6000  loss 0.06084  pred 0.02634  rollout 0.0345  (129 s)
+2026-12-16 21:47:24        step 5000/6000  loss 0.06076  pred 0.02633  rollout 0.03443  (134 s)
+2026-12-16 21:47:24        step 5000: rankme 56.54, total_std 0.273
+2026-12-16 21:47:30        step 5200/6000  loss 0.06036  pred 0.02618  rollout 0.03419  (139 s)
+2026-12-16 21:47:35        step 5400/6000  loss 0.06034  pred 0.02621  rollout 0.03413  (145 s)
+2026-12-16 21:47:38        step 5500: rankme 56.54, total_std 0.273
+2026-12-16 21:47:41        step 5600/6000  loss 0.06022  pred 0.02616  rollout 0.03406  (150 s)
+2026-12-16 21:47:46        step 5800/6000  loss 0.06038  pred 0.02626  rollout 0.03412  (155 s)
+2026-12-16 21:47:52        step 6000/6000  loss 0.06002  pred 0.0261  rollout 0.03392  (162 s)
+2026-12-16 21:47:52        step 6000: rankme 56.54, total_std 0.273
+2026-12-16 21:47:52        training took 162 s; evaluating
+2026-12-16 21:47:57  [25/27] walls-ctrl_random seed 0: done in 2.8 min | rankme 59.2; total_std 0.269; plan_success 0.5; sens[agent] 0.50; sens[wall] 0.75; R2[agent] 0.50; R2[wall] 0.53

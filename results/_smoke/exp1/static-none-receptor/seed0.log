@@ -1,0 +1,8 @@
+2026-12-16 18:09:20  [17/26] static-none-receptor seed 0: started
+2026-12-16 18:09:20        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:20        step 10/20  loss 6.547  pred 0.0863  rollout 5.308  receptor 1.153  (0 s)
+2026-12-16 18:09:20        step 10: rankme 15.69, total_std 0.132
+2026-12-16 18:09:20        step 20/20  loss 1.253  pred 0.002485  rollout 0.1214  receptor 1.129  (1 s)
+2026-12-16 18:09:20        step 20: rankme 13.52, total_std 0.133
+2026-12-16 18:09:20        training took 1 s; evaluating
+2026-12-16 18:09:20  [17/26] static-none-receptor seed 0: done in 0.0 min | rankme 8.88; total_std 0.117; plan_success 0.25; sens[agent] 0.04; sens[background] 1.14; R2[agent] -0.08

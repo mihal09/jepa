@@ -1,0 +1,221 @@
+2026-12-16 18:09:57  ==== python -m jepalab.run exp3 --smoke --quiet
+2026-12-16 18:09:57  exp3 (uncertainty: deterministic, heteroscedastic and latent-variable predictors): 27 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-16 18:09:57  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-16 18:09:57  results and logs in /home/michal/jepa/results/_smoke/exp3
+2026-12-16 18:09:57  [1/27] low-det seed 0: started
+2026-12-16 18:09:59        step 0: rankme 56.83, total_std 0.294
+2026-12-16 18:10:00        step 10/20  loss 0.3157  pred 0.08357  reg 2.322  (2 s)
+2026-12-16 18:10:00        step 10: rankme 17.27, total_std 0.776
+2026-12-16 18:10:00        step 20/20  loss 0.177  pred 0.03901  reg 1.38  (2 s)
+2026-12-16 18:10:00        step 20: rankme 16.49, total_std 0.847
+2026-12-16 18:10:00        training took 2 s; evaluating
+2026-12-16 18:10:01  [1/27] low-det seed 0: done in 0.1 min | rankme 13; total_std 0.811; sens[agent] 0.00; sens[stoch] 1.04; R2[agent] -0.07; R2[stoch] 0.97
+2026-12-16 18:10:01  [2/27] low-det-reward seed 0: started
+2026-12-16 18:10:01        step 0: rankme 56.83, total_std 0.294
+2026-12-16 18:10:01        step 10/20  loss 2.462  pred 0.07224  reg 4.874  reward 1.902  (0 s)
+2026-12-16 18:10:01        step 10: rankme 13.69, total_std 1.03
+2026-12-16 18:10:01        step 20/20  loss 1.626  pred 0.03724  reg 4.069  reward 1.182  (0 s)
+2026-12-16 18:10:01        step 20: rankme 13.53, total_std 1.05
+2026-12-16 18:10:01        training took 0 s; evaluating
+2026-12-16 18:10:01  [2/27] low-det-reward seed 0: done in 0.0 min | rankme 10.5; total_std 1.09; sens[agent] 0.01; sens[stoch] 1.03; R2[agent] -0.14; R2[stoch] 0.94
+2026-12-16 18:10:01  [3/27] low-hetero seed 0: started
+2026-12-16 18:10:01        step 0: rankme 56.83, total_std 0.294
+2026-12-16 18:10:01        step 10/20  loss -0.1747  pred -0.415  reg 2.403  (0 s)
+2026-12-16 18:10:01        step 10: rankme 16.61, total_std 0.703
+2026-12-16 18:10:01        step 20/20  loss -0.9747  pred -1.166  reg 1.91  (0 s)
+2026-12-16 18:10:01        step 20: rankme 14.95, total_std 0.67
+2026-12-16 18:10:01        training took 0 s; evaluating
+2026-12-16 18:10:01  [3/27] low-hetero seed 0: done in 0.0 min | rankme 12; total_std 0.63; sens[agent] 0.00; sens[stoch] 0.99; R2[agent] -0.27; R2[stoch] 1.00
+2026-12-16 18:10:01  [4/27] low-hetero-reward seed 0: started
+2026-12-16 18:10:01        step 0: rankme 56.83, total_std 0.294
+2026-12-16 18:10:01        step 10/20  loss 1.816  pred -0.4174  reg 5.459  reward 1.687  (0 s)
+2026-12-16 18:10:01        step 10: rankme 14.89, total_std 0.823
+2026-12-16 18:10:02        step 20/20  loss 0.5086  pred -1.121  reg 5.139  reward 1.116  (0 s)
+2026-12-16 18:10:02        step 20: rankme 13.76, total_std 0.882
+2026-12-16 18:10:02        training took 0 s; evaluating
+2026-12-16 18:10:02  [4/27] low-hetero-reward seed 0: done in 0.0 min | rankme 11; total_std 0.875; sens[agent] 0.06; sens[stoch] 1.06; R2[agent] -0.29; R2[stoch] 0.86
+2026-12-16 18:10:02  [5/27] low-latent seed 0: started
+2026-12-16 18:10:02        step 0: rankme 56.83, total_std 0.294
+2026-12-16 18:10:02        step 10/20  loss 0.3206  pred 0.08554  kl 0.5614  reg 2.294  (0 s)
+2026-12-16 18:10:02        step 10: rankme 17.53, total_std 0.814
+2026-12-16 18:10:02        step 20/20  loss 0.185  pred 0.04  kl 0.3299  reg 1.417  (0 s)
+2026-12-16 18:10:02        step 20: rankme 16.95, total_std 0.843
+2026-12-16 18:10:02        training took 0 s; evaluating
+2026-12-16 18:10:02  [5/27] low-latent seed 0: done in 0.0 min | rankme 13.2; total_std 0.817; sens[agent] 0.00; sens[stoch] 1.03; R2[agent] -0.19; R2[stoch] 0.99
+2026-12-16 18:10:02  [6/27] low-latent-reward seed 0: started
+2026-12-16 18:10:02        step 0: rankme 56.83, total_std 0.294
+2026-12-16 18:10:02        step 10/20  loss 2.075  pred 0.08708  kl 0.5448  reg 4.07  reward 1.576  (0 s)
+2026-12-16 18:10:02        step 10: rankme 16.58, total_std 1.01
+2026-12-16 18:10:03        step 20/20  loss 1.396  pred 0.0805  kl 0.2723  reg 2.984  reward 1.015  (0 s)
+2026-12-16 18:10:03        step 20: rankme 15.81, total_std 0.985
+2026-12-16 18:10:03        training took 0 s; evaluating
+2026-12-16 18:10:03  [6/27] low-latent-reward seed 0: done in 0.0 min | rankme 13.6; total_std 0.937; sens[agent] 0.73; sens[stoch] 0.42; R2[agent] 0.58; R2[stoch] 0.03
+2026-12-16 18:10:03  [7/27] low-ctrl_random seed 0: started
+2026-12-16 18:10:03        step 0: rankme 56.83, total_std 0.294
+2026-12-16 18:10:03        step 10/20  loss 0.09647  pred 0.09647  (0 s)
+2026-12-16 18:10:03        step 10: rankme 56.83, total_std 0.294
+2026-12-16 18:10:03        step 20/20  loss 0.05088  pred 0.05088  (0 s)
+2026-12-16 18:10:03        step 20: rankme 56.83, total_std 0.294
+2026-12-16 18:10:03        training took 0 s; evaluating
+2026-12-16 18:10:03  [7/27] low-ctrl_random seed 0: done in 0.0 min | rankme 51.6; total_std 0.277; sens[agent] 0.39; sens[stoch] 0.83; R2[agent] 0.13; R2[stoch] 0.49
+2026-12-16 18:10:03  [8/27] low-ctrl_supervised seed 0: started
+2026-12-16 18:10:03        step 0: rankme 56.83, total_std 0.294
+2026-12-16 18:10:03        step 10/20  loss 1.182  supervised 1.09  pred 0.09217  (0 s)
+2026-12-16 18:10:03        step 10: rankme 21.09, total_std 0.379
+2026-12-16 18:10:03        step 20/20  loss 0.6183  supervised 0.5884  pred 0.02992  (0 s)
+2026-12-16 18:10:03        step 20: rankme 18.26, total_std 0.352
+2026-12-16 18:10:03        training took 0 s; evaluating
+2026-12-16 18:10:03  [8/27] low-ctrl_supervised seed 0: done in 0.0 min | rankme 14.8; total_std 0.339; sens[agent] 1.13; sens[stoch] 0.27; R2[agent] 0.59; R2[stoch] 0.04
+2026-12-16 18:10:03  [9/27] low-ctrl_autoenc seed 0: started
+2026-12-16 18:10:03        step 0: rankme 56.83, total_std 0.294
+2026-12-16 18:10:04        step 10/20  loss 0.09649  recon 0.03912  pred 0.05737  (0 s)
+2026-12-16 18:10:04        step 10: rankme 14.89, total_std 0.609
+2026-12-16 18:10:04        step 20/20  loss 0.02602  recon 0.01353  pred 0.01249  (1 s)
+2026-12-16 18:10:04        step 20: rankme 13.67, total_std 0.661
+2026-12-16 18:10:04        training took 1 s; evaluating
+2026-12-16 18:10:04  [9/27] low-ctrl_autoenc seed 0: done in 0.0 min | rankme 11.8; total_std 0.61; sens[agent] 0.29; sens[stoch] 0.94; R2[agent] -0.04; R2[stoch] 0.63
+2026-12-16 18:10:04  [10/27] mid-det seed 0: started
+2026-12-16 18:10:04        step 0: rankme 57.54, total_std 0.292
+2026-12-16 18:10:04        step 10/20  loss 0.3835  pred 0.1205  reg 2.63  (0 s)
+2026-12-16 18:10:04        step 10: rankme 13.48, total_std 0.57
+2026-12-16 18:10:04        step 20/20  loss 0.2537  pred 0.06481  reg 1.889  (0 s)
+2026-12-16 18:10:04        step 20: rankme 11.57, total_std 0.702
+2026-12-16 18:10:04        training took 0 s; evaluating
+2026-12-16 18:10:04  [10/27] mid-det seed 0: done in 0.0 min | rankme 11.2; total_std 0.672; sens[agent] 0.00; sens[stoch] 0.94; R2[agent] -0.31; R2[stoch] 1.00
+2026-12-16 18:10:04  [11/27] mid-det-reward seed 0: started
+2026-12-16 18:10:05        step 0: rankme 57.54, total_std 0.292
+2026-12-16 18:10:05        step 10/20  loss 2.515  pred 0.1182  reg 4.88  reward 1.908  (0 s)
+2026-12-16 18:10:05        step 10: rankme 12.42, total_std 0.878
+2026-12-16 18:10:05        step 20/20  loss 1.933  pred 0.1031  reg 4.987  reward 1.331  (0 s)
+2026-12-16 18:10:05        step 20: rankme 12.74, total_std 0.824
+2026-12-16 18:10:05        training took 0 s; evaluating
+2026-12-16 18:10:05  [11/27] mid-det-reward seed 0: done in 0.0 min | rankme 12.4; total_std 0.78; sens[agent] 0.01; sens[stoch] 0.99; R2[agent] 0.01; R2[stoch] 0.99
+2026-12-16 18:10:05  [12/27] mid-hetero seed 0: started
+2026-12-16 18:10:05        step 0: rankme 57.54, total_std 0.292
+2026-12-16 18:10:05        step 10/20  loss -0.1047  pred -0.3705  reg 2.658  (0 s)
+2026-12-16 18:10:05        step 10: rankme 13.18, total_std 0.473
+2026-12-16 18:10:05        step 20/20  loss -0.8965  pred -1.146  reg 2.494  (0 s)
+2026-12-16 18:10:05        step 20: rankme 10.96, total_std 0.41
+2026-12-16 18:10:05        training took 0 s; evaluating
+2026-12-16 18:10:05  [12/27] mid-hetero seed 0: done in 0.0 min | rankme 10.5; total_std 0.392; sens[agent] 0.00; sens[stoch] 0.93; R2[agent] -0.31; R2[stoch] 1.00
+2026-12-16 18:10:05  [13/27] mid-hetero-reward seed 0: started
+2026-12-16 18:10:05        step 0: rankme 57.54, total_std 0.292
+2026-12-16 18:10:05        step 10/20  loss 1.854  pred -0.3539  reg 5.328  reward 1.675  (0 s)
+2026-12-16 18:10:05        step 10: rankme 13.29, total_std 0.685
+2026-12-16 18:10:06        step 20/20  loss 1.076  pred -0.8715  reg 5.144  reward 1.433  (0 s)
+2026-12-16 18:10:06        step 20: rankme 12.48, total_std 0.63
+2026-12-16 18:10:06        training took 0 s; evaluating
+2026-12-16 18:10:06  [13/27] mid-hetero-reward seed 0: done in 0.0 min | rankme 12.4; total_std 0.592; sens[agent] 0.00; sens[stoch] 0.95; R2[agent] -0.15; R2[stoch] 0.99
+2026-12-16 18:10:06  [14/27] mid-latent seed 0: started
+2026-12-16 18:10:06        step 0: rankme 57.54, total_std 0.292
+2026-12-16 18:10:06        step 10/20  loss 0.3763  pred 0.122  kl 0.5632  reg 2.487  (0 s)
+2026-12-16 18:10:06        step 10: rankme 13.30, total_std 0.588
+2026-12-16 18:10:06        step 20/20  loss 0.26  pred 0.06609  kl 0.3092  reg 1.908  (0 s)
+2026-12-16 18:10:06        step 20: rankme 11.63, total_std 0.708
+2026-12-16 18:10:06        training took 0 s; evaluating
+2026-12-16 18:10:06  [14/27] mid-latent seed 0: done in 0.0 min | rankme 11.2; total_std 0.683; sens[agent] 0.00; sens[stoch] 0.94; R2[agent] -0.30; R2[stoch] 1.00
+2026-12-16 18:10:06  [15/27] mid-latent-reward seed 0: started
+2026-12-16 18:10:06        step 0: rankme 57.54, total_std 0.292
+2026-12-16 18:10:06        step 10/20  loss 2.46  pred 0.1405  kl 0.5764  reg 4.166  reward 1.897  (0 s)
+2026-12-16 18:10:06        step 10: rankme 14.60, total_std 0.843
+2026-12-16 18:10:06        step 20/20  loss 1.689  pred 0.1076  kl 0.4799  reg 3.605  reward 1.216  (0 s)
+2026-12-16 18:10:06        step 20: rankme 15.16, total_std 0.841
+2026-12-16 18:10:06        training took 0 s; evaluating
+2026-12-16 18:10:06  [15/27] mid-latent-reward seed 0: done in 0.0 min | rankme 13.7; total_std 0.839; sens[agent] 0.11; sens[stoch] 1.00; R2[agent] 0.17; R2[stoch] 0.95
+2026-12-16 18:10:06  [16/27] mid-ctrl_random seed 0: started
+2026-12-16 18:10:07        step 0: rankme 57.54, total_std 0.292
+2026-12-16 18:10:07        step 10/20  loss 0.1253  pred 0.1253  (0 s)
+2026-12-16 18:10:07        step 10: rankme 57.54, total_std 0.292
+2026-12-16 18:10:07        step 20/20  loss 0.07644  pred 0.07644  (0 s)
+2026-12-16 18:10:07        step 20: rankme 57.54, total_std 0.292
+2026-12-16 18:10:07        training took 0 s; evaluating
+2026-12-16 18:10:07  [16/27] mid-ctrl_random seed 0: done in 0.0 min | rankme 54.4; total_std 0.284; sens[agent] 0.42; sens[stoch] 0.81; R2[agent] -0.06; R2[stoch] 0.63
+2026-12-16 18:10:07  [17/27] mid-ctrl_supervised seed 0: started
+2026-12-16 18:10:07        step 0: rankme 57.54, total_std 0.292
+2026-12-16 18:10:07        step 10/20  loss 1.213  supervised 1.101  pred 0.1121  (0 s)
+2026-12-16 18:10:07        step 10: rankme 21.53, total_std 0.389
+2026-12-16 18:10:07        step 20/20  loss 0.6675  supervised 0.6253  pred 0.04213  (0 s)
+2026-12-16 18:10:07        step 20: rankme 21.59, total_std 0.321
+2026-12-16 18:10:07        training took 0 s; evaluating
+2026-12-16 18:10:07  [17/27] mid-ctrl_supervised seed 0: done in 0.0 min | rankme 18.7; total_std 0.331; sens[agent] 0.22; sens[stoch] 0.92; R2[agent] 0.26; R2[stoch] 0.91
+2026-12-16 18:10:07  [18/27] mid-ctrl_autoenc seed 0: started
+2026-12-16 18:10:07        step 0: rankme 57.54, total_std 0.292
+2026-12-16 18:10:07        step 10/20  loss 0.1062  recon 0.04146  pred 0.06478  (0 s)
+2026-12-16 18:10:07        step 10: rankme 13.83, total_std 0.394
+2026-12-16 18:10:08        step 20/20  loss 0.03506  recon 0.01436  pred 0.0207  (0 s)
+2026-12-16 18:10:08        step 20: rankme 12.36, total_std 0.484
+2026-12-16 18:10:08        training took 0 s; evaluating
+2026-12-16 18:10:08  [18/27] mid-ctrl_autoenc seed 0: done in 0.0 min | rankme 11.6; total_std 0.455; sens[agent] 0.27; sens[stoch] 0.84; R2[agent] -0.95; R2[stoch] 0.60
+2026-12-16 18:10:08  [19/27] high-det seed 0: started
+2026-12-16 18:10:08        step 0: rankme 58.03, total_std 0.29
+2026-12-16 18:10:08        step 10/20  loss 0.4352  pred 0.1537  reg 2.816  (0 s)
+2026-12-16 18:10:08        step 10: rankme 11.50, total_std 0.692
+2026-12-16 18:10:08        step 20/20  loss 0.2159  pred 0.03814  reg 1.778  (0 s)
+2026-12-16 18:10:08        step 20: rankme 11.11, total_std 0.719
+2026-12-16 18:10:08        training took 0 s; evaluating
+2026-12-16 18:10:08  [19/27] high-det seed 0: done in 0.0 min | rankme 9.31; total_std 0.688; sens[agent] 1.08; sens[stoch] 0.00; R2[agent] 1.00; R2[stoch] -0.24
+2026-12-16 18:10:08  [20/27] high-det-reward seed 0: started
+2026-12-16 18:10:08        step 0: rankme 58.03, total_std 0.29
+2026-12-16 18:10:08        step 10/20  loss 2.902  pred 0.2187  reg 4.862  reward 2.197  (0 s)
+2026-12-16 18:10:08        step 10: rankme 12.70, total_std 0.634
+2026-12-16 18:10:08        step 20/20  loss 1.763  pred 0.1719  reg 3.7  reward 1.222  (0 s)
+2026-12-16 18:10:08        step 20: rankme 12.73, total_std 0.553
+2026-12-16 18:10:08        training took 0 s; evaluating
+2026-12-16 18:10:08  [20/27] high-det-reward seed 0: done in 0.0 min | rankme 12.5; total_std 0.556; sens[agent] 0.00; sens[stoch] 0.94; R2[agent] 0.12; R2[stoch] 1.00
+2026-12-16 18:10:08  [21/27] high-hetero seed 0: started
+2026-12-16 18:10:09        step 0: rankme 58.03, total_std 0.29
+2026-12-16 18:10:09        step 10/20  loss -0.02243  pred -0.3159  reg 2.934  (0 s)
+2026-12-16 18:10:09        step 10: rankme 17.67, total_std 0.388
+2026-12-16 18:10:09        step 20/20  loss -0.9191  pred -1.16  reg 2.408  (0 s)
+2026-12-16 18:10:09        step 20: rankme 9.36, total_std 0.511
+2026-12-16 18:10:09        training took 0 s; evaluating
+2026-12-16 18:10:09  [21/27] high-hetero seed 0: done in 0.0 min | rankme 8.09; total_std 0.468; sens[agent] 1.12; sens[stoch] 0.00; R2[agent] 1.00; R2[stoch] -0.23
+2026-12-16 18:10:09  [22/27] high-hetero-reward seed 0: started
+2026-12-16 18:10:09        step 0: rankme 58.03, total_std 0.29
+2026-12-16 18:10:09        step 10/20  loss 2.252  pred -0.1955  reg 5.864  reward 1.861  (0 s)
+2026-12-16 18:10:09        step 10: rankme 13.77, total_std 0.495
+2026-12-16 18:10:09        step 20/20  loss 0.8643  pred -0.6941  reg 3.769  reward 1.181  (0 s)
+2026-12-16 18:10:09        step 20: rankme 13.99, total_std 0.349
+2026-12-16 18:10:09        training took 0 s; evaluating
+2026-12-16 18:10:09  [22/27] high-hetero-reward seed 0: done in 0.0 min | rankme 13.7; total_std 0.349; sens[agent] 0.00; sens[stoch] 0.96; R2[agent] -0.04; R2[stoch] 1.00
+2026-12-16 18:10:09  [23/27] high-latent seed 0: started
+2026-12-16 18:10:09        step 0: rankme 58.03, total_std 0.29
+2026-12-16 18:10:09        step 10/20  loss 0.4247  pred 0.1534  kl 0.5983  reg 2.653  (0 s)
+2026-12-16 18:10:09        step 10: rankme 12.67, total_std 0.629
+2026-12-16 18:10:10        step 20/20  loss 0.2266  pred 0.04031  kl 0.2652  reg 1.836  (0 s)
+2026-12-16 18:10:10        step 20: rankme 10.36, total_std 0.716
+2026-12-16 18:10:10        training took 0 s; evaluating
+2026-12-16 18:10:10  [23/27] high-latent seed 0: done in 0.0 min | rankme 8.83; total_std 0.655; sens[agent] 1.07; sens[stoch] 0.00; R2[agent] 1.00; R2[stoch] -0.10
+2026-12-16 18:10:10  [24/27] high-latent-reward seed 0: started
+2026-12-16 18:10:10        step 0: rankme 58.03, total_std 0.29
+2026-12-16 18:10:10        step 10/20  loss 3.014  pred 0.2211  kl 0.5899  reg 5.585  reward 2.228  (0 s)
+2026-12-16 18:10:10        step 10: rankme 14.85, total_std 0.632
+2026-12-16 18:10:10        step 20/20  loss 1.652  pred 0.2157  kl 0.5592  reg 2.908  reward 1.139  (0 s)
+2026-12-16 18:10:10        step 20: rankme 15.96, total_std 0.588
+2026-12-16 18:10:10        training took 0 s; evaluating
+2026-12-16 18:10:10  [24/27] high-latent-reward seed 0: done in 0.0 min | rankme 15.2; total_std 0.592; sens[agent] 0.15; sens[stoch] 0.89; R2[agent] 0.36; R2[stoch] 0.93
+2026-12-16 18:10:10  [25/27] high-ctrl_random seed 0: started
+2026-12-16 18:10:10        step 0: rankme 58.03, total_std 0.29
+2026-12-16 18:10:10        step 10/20  loss 0.1526  pred 0.1526  (0 s)
+2026-12-16 18:10:10        step 10: rankme 58.03, total_std 0.29
+2026-12-16 18:10:10        step 20/20  loss 0.1017  pred 0.1017  (0 s)
+2026-12-16 18:10:10        step 20: rankme 58.03, total_std 0.29
+2026-12-16 18:10:10        training took 0 s; evaluating
+2026-12-16 18:10:10  [25/27] high-ctrl_random seed 0: done in 0.0 min | rankme 55.5; total_std 0.289; sens[agent] 0.44; sens[stoch] 0.78; R2[agent] 0.11; R2[stoch] 0.68
+2026-12-16 18:10:10  [26/27] high-ctrl_supervised seed 0: started
+2026-12-16 18:10:10        step 0: rankme 58.03, total_std 0.29
+2026-12-16 18:10:10        step 10/20  loss 1.109  supervised 0.9516  pred 0.1577  (0 s)
+2026-12-16 18:10:10        step 10: rankme 21.37, total_std 0.401
+2026-12-16 18:10:11        step 20/20  loss 0.6009  supervised 0.5174  pred 0.08354  (0 s)
+2026-12-16 18:10:11        step 20: rankme 23.63, total_std 0.362
+2026-12-16 18:10:11        training took 0 s; evaluating
+2026-12-16 18:10:11  [26/27] high-ctrl_supervised seed 0: done in 0.0 min | rankme 21.7; total_std 0.372; sens[agent] 0.25; sens[stoch] 0.85; R2[agent] 0.54; R2[stoch] 0.96
+2026-12-16 18:10:11  [27/27] high-ctrl_autoenc seed 0: started
+2026-12-16 18:10:11        step 0: rankme 58.03, total_std 0.29
+2026-12-16 18:10:11        step 10/20  loss 0.1613  recon 0.04382  pred 0.1175  (0 s)
+2026-12-16 18:10:11        step 10: rankme 14.08, total_std 0.478
+2026-12-16 18:10:11        step 20/20  loss 0.1274  recon 0.01413  pred 0.1133  (0 s)
+2026-12-16 18:10:11        step 20: rankme 12.88, total_std 0.532
+2026-12-16 18:10:11        training took 0 s; evaluating
+2026-12-16 18:10:11  [27/27] high-ctrl_autoenc seed 0: done in 0.0 min | rankme 12.2; total_std 0.543; sens[agent] 0.33; sens[stoch] 0.85; R2[agent] 0.44; R2[stoch] 0.86
+2026-12-16 18:10:11  finished: 27 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/_smoke/exp3/run.log

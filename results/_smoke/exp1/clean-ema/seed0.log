@@ -1,0 +1,8 @@
+2026-12-16 18:09:13  [9/26] clean-ema seed 0: started
+2026-12-16 18:09:13        step 0: rankme 56.20, total_std 0.752
+2026-12-16 18:09:13        step 10/20  loss 8.666  pred 1.113  rollout 7.552  (0 s)
+2026-12-16 18:09:13        step 10: rankme 14.71, total_std 0.299
+2026-12-16 18:09:13        step 20/20  loss 1.54  pred 0.4467  rollout 1.093  (1 s)
+2026-12-16 18:09:13        step 20: rankme 13.62, total_std 0.256
+2026-12-16 18:09:13        training took 1 s; evaluating
+2026-12-16 18:09:14  [9/26] clean-ema seed 0: done in 0.0 min | rankme 12; total_std 0.228; plan_success 0.25; sens[agent] 1.08; R2[agent] 0.99

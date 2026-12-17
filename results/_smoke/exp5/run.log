@@ -1,0 +1,17 @@
+2026-12-16 18:11:56  ==== python -m jepalab.run exp5 --smoke
+2026-12-16 18:11:56  exp5 (per-stage regularisation on CIFAR-10): 3 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-16 18:11:56  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-16 18:11:56  results and logs in /home/michal/jepa/results/_smoke/exp5
+2026-12-16 18:11:56  [1/3] final seed 0: started
+2026-12-16 18:33:00        epoch 1/1  loss 0.3896  inv4 0.1303  sigreg4 13.1  (6 s)
+2026-12-16 18:33:00        training took 6 s; evaluating
+2026-12-16 18:33:05  [1/3] final seed 0: done in 21.2 min | acc[stage1] 0.273; acc[stage2] 0.281; acc[stage3] 0.266; acc[stage4] 0.262; acc[concat] 0.301
+2026-12-16 18:33:05  [2/3] per_block seed 0: started
+2026-12-16 18:33:07        epoch 1/1  loss 1.448  inv1 0.1388  sigreg1 10.22  inv2 0.1387  sigreg2 11.01  inv3 0.1289  sigreg3 11.85  inv4 0.1065  sigreg4 14.18  (1 s)
+2026-12-16 18:33:07        training took 1 s; evaluating
+2026-12-16 18:33:07  [2/3] per_block seed 0: done in 0.0 min | acc[stage1] 0.281; acc[stage2] 0.312; acc[stage3] 0.289; acc[stage4] 0.242; acc[concat] 0.285
+2026-12-16 18:33:07  [3/3] blockwise seed 0: started
+2026-12-16 18:33:09        epoch 1/1  loss 1.42  inv1 0.1423  sigreg1 9.638  inv2 0.1364  sigreg2 10.87  inv3 0.1301  sigreg3 11.44  inv4 0.1124  sigreg4 13.53  (1 s)
+2026-12-16 18:33:09        training took 1 s; evaluating
+2026-12-16 18:33:10  [3/3] blockwise seed 0: done in 0.0 min | acc[stage1] 0.258; acc[stage2] 0.293; acc[stage3] 0.281; acc[stage4] 0.246; acc[concat] 0.312
+2026-12-16 18:33:10  finished: 3 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/_smoke/exp5/run.log

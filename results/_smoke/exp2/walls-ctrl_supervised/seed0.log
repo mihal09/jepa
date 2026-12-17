@@ -1,0 +1,8 @@
+2026-12-16 18:09:54  [26/27] walls-ctrl_supervised seed 0: started
+2026-12-16 18:09:54        step 0: rankme 56.54, total_std 0.273
+2026-12-16 18:09:55        step 10/20  loss 7.361  supervised 1.069  pred 0.2205  rollout 6.072  (0 s)
+2026-12-16 18:09:55        step 10: rankme 19.25, total_std 0.347
+2026-12-16 18:09:55        step 20/20  loss 1.655  supervised 0.2786  pred 0.2289  rollout 1.148  (1 s)
+2026-12-16 18:09:55        step 20: rankme 18.25, total_std 0.338
+2026-12-16 18:09:55        training took 1 s; evaluating
+2026-12-16 18:09:55  [26/27] walls-ctrl_supervised seed 0: done in 0.0 min | rankme 15; total_std 0.337; plan_success 0; sens[agent] 0.84; sens[wall] 0.18; R2[agent] 0.86; R2[wall] -0.33

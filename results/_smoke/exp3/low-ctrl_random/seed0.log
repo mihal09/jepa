@@ -1,0 +1,8 @@
+2026-12-16 18:10:03  [7/27] low-ctrl_random seed 0: started
+2026-12-16 18:10:03        step 0: rankme 56.83, total_std 0.294
+2026-12-16 18:10:03        step 10/20  loss 0.09647  pred 0.09647  (0 s)
+2026-12-16 18:10:03        step 10: rankme 56.83, total_std 0.294
+2026-12-16 18:10:03        step 20/20  loss 0.05088  pred 0.05088  (0 s)
+2026-12-16 18:10:03        step 20: rankme 56.83, total_std 0.294
+2026-12-16 18:10:03        training took 0 s; evaluating
+2026-12-16 18:10:03  [7/27] low-ctrl_random seed 0: done in 0.0 min | rankme 51.6; total_std 0.277; sens[agent] 0.39; sens[stoch] 0.83; R2[agent] 0.13; R2[stoch] 0.49

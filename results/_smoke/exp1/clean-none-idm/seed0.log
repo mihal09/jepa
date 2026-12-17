@@ -1,0 +1,8 @@
+2026-12-16 18:09:07  [2/26] clean-none-idm seed 0: started
+2026-12-16 18:09:07        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:07        step 10/20  loss 6.14  pred 0.1291  rollout 5.597  idm 0.4138  (0 s)
+2026-12-16 18:09:07        step 10: rankme 15.62, total_std 0.36
+2026-12-16 18:09:07        step 20/20  loss 0.5008  pred 0.006227  rollout 0.1538  idm 0.3408  (0 s)
+2026-12-16 18:09:07        step 20: rankme 16.14, total_std 0.0495
+2026-12-16 18:09:07        training took 0 s; evaluating
+2026-12-16 18:09:08  [2/26] clean-none-idm seed 0: done in 0.0 min | rankme 14.4; total_std 0.0394; plan_success 0; sens[agent] 1.04; R2[agent] 0.94

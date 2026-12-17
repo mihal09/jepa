@@ -1,0 +1,8 @@
+2026-12-16 18:10:06  [16/27] mid-ctrl_random seed 0: started
+2026-12-16 18:10:07        step 0: rankme 57.54, total_std 0.292
+2026-12-16 18:10:07        step 10/20  loss 0.1253  pred 0.1253  (0 s)
+2026-12-16 18:10:07        step 10: rankme 57.54, total_std 0.292
+2026-12-16 18:10:07        step 20/20  loss 0.07644  pred 0.07644  (0 s)
+2026-12-16 18:10:07        step 20: rankme 57.54, total_std 0.292
+2026-12-16 18:10:07        training took 0 s; evaluating
+2026-12-16 18:10:07  [16/27] mid-ctrl_random seed 0: done in 0.0 min | rankme 54.4; total_std 0.284; sens[agent] 0.42; sens[stoch] 0.81; R2[agent] -0.06; R2[stoch] 0.63

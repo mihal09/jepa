@@ -1,0 +1,8 @@
+2026-12-16 18:09:43  [11/27] moving-baseline seed 0: started
+2026-12-16 18:09:43        step 0: rankme 58.89, total_std 0.28
+2026-12-16 18:09:43        step 10/20  loss 6.615  pred 0.1117  rollout 5.535  reg 9.686  (0 s)
+2026-12-16 18:09:43        step 10: rankme 19.31, total_std 0.514
+2026-12-16 18:09:43        step 20/20  loss 1.252  pred 0.03008  rollout 0.4482  reg 7.737  (0 s)
+2026-12-16 18:09:43        step 20: rankme 16.44, total_std 0.485
+2026-12-16 18:09:43        training took 0 s; evaluating
+2026-12-16 18:09:44  [11/27] moving-baseline seed 0: done in 0.0 min | rankme 14.4; total_std 0.447; plan_success 0; sens[agent] 1.05; sens[distractor] 0.00; R2[agent] 0.99; R2[distractor] -0.06

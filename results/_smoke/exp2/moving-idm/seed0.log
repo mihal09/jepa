@@ -1,0 +1,8 @@
+2026-12-16 18:09:46  [16/27] moving-idm seed 0: started
+2026-12-16 18:09:46        step 0: rankme 58.89, total_std 0.28
+2026-12-16 18:09:47        step 10/20  loss 6.758  pred 0.1052  rollout 5.23  reg 9.943  idm 0.4285  (0 s)
+2026-12-16 18:09:47        step 10: rankme 19.19, total_std 0.517
+2026-12-16 18:09:47        step 20/20  loss 1.659  pred 0.02961  rollout 0.4368  reg 8.495  idm 0.3436  (1 s)
+2026-12-16 18:09:47        step 20: rankme 16.44, total_std 0.497
+2026-12-16 18:09:47        training took 1 s; evaluating
+2026-12-16 18:09:47  [16/27] moving-idm seed 0: done in 0.0 min | rankme 14.3; total_std 0.466; plan_success 0; sens[agent] 1.06; sens[distractor] 0.00; R2[agent] 0.99; R2[distractor] -0.06

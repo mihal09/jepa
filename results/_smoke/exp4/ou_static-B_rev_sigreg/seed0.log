@@ -1,0 +1,8 @@
+2026-12-16 18:11:41  [8/10] ou_static-B_rev_sigreg seed 0: started
+2026-12-16 18:11:41        step 0: rankme h0_L1_k10 55.06, h1_L2_k5 56.49, h2_L3_k1 57.47
+2026-12-16 18:11:41        step 10/20  loss 3.023  pred0 0.9778  reg0 5.683  pred1 0.3781  reg1 4.037  pred2 0.284  reg2 4.107  (0 s)
+2026-12-16 18:11:42        step 10: rankme h0_L1_k10 46.17, h1_L2_k5 48.87, h2_L3_k1 36.33
+2026-12-16 18:11:42        step 20/20  loss 1.247  pred0 0.219  reg0 2.526  pred1 0.1283  reg1 2.854  pred2 0.04586  reg2 3.158  (0 s)
+2026-12-16 18:11:42        step 20: rankme h0_L1_k10 45.15, h1_L2_k5 44.66, h2_L3_k1 27.91
+2026-12-16 18:11:42        training took 0 s; evaluating
+2026-12-16 18:11:44  [8/10] ou_static-B_rev_sigreg seed 0: done in 0.0 min | h0_L1_k10: rankme 32.1, R2 ou0 -0.04, ou1 -0.16, ou2 -0.22; h1_L2_k5: rankme 32.7, R2 ou0 -0.03, ou1 -0.36, ou2 -0.13; h2_L3_k1: rankme 21.3, R2 ou0 -0.15, ou1 -0.39, ou2 -0.13

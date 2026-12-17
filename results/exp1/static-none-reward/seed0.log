@@ -1,0 +1,46 @@
+2026-12-16 19:23:52  [16/26] static-none-reward seed 0: started
+2026-12-16 19:23:52        step 0: rankme 54.96, total_std 0.268
+2026-12-16 19:23:59        step 200/6000  loss 1.02  pred 0.01772  rollout 0.6279  reward 0.3747  (7 s)
+2026-12-16 19:24:07        step 400/6000  loss 0.03218  pred 0.001772  rollout 0.01255  reward 0.01786  (15 s)
+2026-12-16 19:24:10        step 500: rankme 12.05, total_std 0.0344
+2026-12-16 19:24:14        step 600/6000  loss 0.004286  pred 0.0003214  rollout 0.001406  reward 0.002559  (22 s)
+2026-12-16 19:24:21        step 800/6000  loss 0.001846  pred 0.000132  rollout 0.000612  reward 0.001102  (29 s)
+2026-12-16 19:24:28        step 1000/6000  loss 0.001319  pred 8.958e-05  rollout 0.0004339  reward 0.0007957  (36 s)
+2026-12-16 19:24:28        step 1000: rankme 11.44, total_std 0.0229
+2026-12-16 19:24:35        step 1200/6000  loss 0.001165  pred 7.196e-05  rollout 0.0003916  reward 0.0007016  (43 s)
+2026-12-16 19:24:42        step 1400/6000  loss 0.001656  pred 9.248e-05  rollout 0.0004601  reward 0.001103  (50 s)
+2026-12-16 19:24:46        step 1500: rankme 10.70, total_std 0.0209
+2026-12-16 19:24:49        step 1600/6000  loss 0.0008993  pred 5.403e-05  rollout 0.0003289  reward 0.0005164  (58 s)
+2026-12-16 19:24:57        step 1800/6000  loss 0.0006954  pred 4.042e-05  rollout 0.0002377  reward 0.0004172  (65 s)
+2026-12-16 19:25:04        step 2000/6000  loss 0.001464  pred 8.308e-05  rollout 0.000458  reward 0.0009227  (72 s)
+2026-12-16 19:25:04        step 2000: rankme 11.17, total_std 0.022
+2026-12-16 19:25:11        step 2200/6000  loss 0.0005299  pred 4.792e-05  rollout 0.0002355  reward 0.0002465  (79 s)
+2026-12-16 19:25:18        step 2400/6000  loss 0.0003679  pred 2.725e-05  rollout 0.0001624  reward 0.0001782  (87 s)
+2026-12-16 19:25:22        step 2500: rankme 10.51, total_std 0.0212
+2026-12-16 19:25:26        step 2600/6000  loss 0.000841  pred 3.946e-05  rollout 0.0002401  reward 0.0005614  (94 s)
+2026-12-16 19:25:33        step 2800/6000  loss 0.0002825  pred 1.688e-05  rollout 0.0001439  reward 0.0001217  (101 s)
+2026-12-16 19:25:40        step 3000/6000  loss 0.000185  pred 1.207e-05  rollout 9.465e-05  reward 7.829e-05  (108 s)
+2026-12-16 19:25:40        step 3000: rankme 9.47, total_std 0.0156
+2026-12-16 19:25:47        step 3200/6000  loss 0.0001928  pred 9.941e-06  rollout 8.585e-05  reward 9.705e-05  (116 s)
+2026-12-16 19:25:55        step 3400/6000  loss 0.0002225  pred 7.43e-06  rollout 5.642e-05  reward 0.0001587  (123 s)
+2026-12-16 19:25:58        step 3500: rankme 8.77, total_std 0.0179
+2026-12-16 19:26:02        step 3600/6000  loss 0.0001208  pred 7.792e-06  rollout 5.601e-05  reward 5.703e-05  (130 s)
+2026-12-16 19:26:09        step 3800/6000  loss 6.099e-05  pred 5.712e-06  rollout 3.626e-05  reward 1.901e-05  (137 s)
+2026-12-16 19:26:16        step 4000/6000  loss 5.68e-05  pred 4.833e-06  rollout 3.033e-05  reward 2.164e-05  (144 s)
+2026-12-16 19:26:16        step 4000: rankme 8.40, total_std 0.0158
+2026-12-16 19:26:23        step 4200/6000  loss 6.981e-05  pred 4.517e-06  rollout 2.791e-05  reward 3.738e-05  (152 s)
+2026-12-16 19:26:31        step 4400/6000  loss 6.415e-05  pred 4.359e-06  rollout 2.46e-05  reward 3.519e-05  (159 s)
+2026-12-16 19:26:34        step 4500: rankme 8.32, total_std 0.0152
+2026-12-16 19:26:38        step 4600/6000  loss 3.98e-05  pred 3.851e-06  rollout 2.264e-05  reward 1.33e-05  (166 s)
+2026-12-16 19:26:45        step 4800/6000  loss 3.51e-05  pred 3.464e-06  rollout 1.872e-05  reward 1.292e-05  (173 s)
+2026-12-16 19:26:52        step 5000/6000  loss 3.337e-05  pred 3.231e-06  rollout 1.873e-05  reward 1.141e-05  (180 s)
+2026-12-16 19:26:52        step 5000: rankme 8.19, total_std 0.0143
+2026-12-16 19:26:59        step 5200/6000  loss 2.908e-05  pred 2.932e-06  rollout 1.51e-05  reward 1.105e-05  (188 s)
+2026-12-16 19:27:07        step 5400/6000  loss 3.102e-05  pred 2.809e-06  rollout 1.658e-05  reward 1.163e-05  (195 s)
+2026-12-16 19:27:10        step 5500: rankme 8.18, total_std 0.0135
+2026-12-16 19:27:14        step 5600/6000  loss 2.661e-05  pred 2.631e-06  rollout 1.44e-05  reward 9.579e-06  (202 s)
+2026-12-16 19:27:21        step 5800/6000  loss 2.714e-05  pred 2.482e-06  rollout 1.363e-05  reward 1.103e-05  (209 s)
+2026-12-16 19:27:28        step 6000/6000  loss 2.976e-05  pred 2.413e-06  rollout 1.345e-05  reward 1.39e-05  (216 s)
+2026-12-16 19:27:28        step 6000: rankme 8.16, total_std 0.013
+2026-12-16 19:27:28        training took 216 s; evaluating
+2026-12-16 19:27:31  [16/26] static-none-reward seed 0: done in 3.7 min | rankme 8.3; total_std 0.0129; plan_success 0.984; sens[agent] 0.96; sens[background] 0.00; R2[agent] 1.00

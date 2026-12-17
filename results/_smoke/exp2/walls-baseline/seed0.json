@@ -1,0 +1,161 @@
+{
+ "kind": "flat",
+ "config": {
+  "world": {
+   "size": 32,
+   "T": 16,
+   "agent": true,
+   "agent_step": 0.08,
+   "background": "none",
+   "bg_strength": 0.5,
+   "bg_res": 8,
+   "distractor": false,
+   "distractor_speed": 0.06,
+   "stochastic": false,
+   "stoch_sigma": 0.06,
+   "walls": true,
+   "door_half": 0.12,
+   "ou_taus": [],
+   "ou_std": 0.2,
+   "reward": "goal",
+   "margin": 0.08
+  },
+  "objective": "jepa",
+  "dim": 64,
+  "width": 32,
+  "pred_kind": "det",
+  "pred_hidden": 512,
+  "pred_residual": true,
+  "latent_dim": 8,
+  "use_actions": true,
+  "onestep_w": 1.0,
+  "rollout_w": 1.0,
+  "nll_beta": 0.0,
+  "kl_w": 0.01,
+  "reg_kind": "sigreg",
+  "reg_mode": "batch",
+  "reg_w": 0.1,
+  "var_w": 16.0,
+  "cov_w": 8.0,
+  "adapt_repr": false,
+  "target": "online",
+  "ema_start": 0.99,
+  "idm_w": 0.0,
+  "reward_w": 0.0,
+  "receptor_w": 0.0,
+  "tdisc_w": 0.0,
+  "tdisc_gap": 4,
+  "reward_scale": 5.0,
+  "posthoc": false,
+  "posthoc_steps": 10,
+  "steps": 20,
+  "batch": 8,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "warmup": 2,
+  "grad_clip": 1.0,
+  "probe_train_eps": 25,
+  "probe_test_eps": 15,
+  "mlp_probe_steps": 20,
+  "plan": true,
+  "plan_episodes": 4,
+  "log_every": 10,
+  "track_every": 10,
+  "seed": 0
+ },
+ "device": "cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32",
+ "train_seconds": 0.45504140853881836,
+ "diverged": false,
+ "metrics": {
+  "total_std": 0.6281505882445712,
+  "rankme": 8.20388951913564,
+  "part_ratio": 1.2653703068467153,
+  "static_frac": 1.0295117265674616,
+  "static_frac_truth": {
+   "agent": 0.9811095696900567
+  },
+  "sens": {
+   "agent": 0.3086126906642654,
+   "wall": 0.6220980295688553
+  },
+  "lin_r2": {
+   "agent": 0.15964332895894318,
+   "wall": 0.5115654097020628
+  },
+  "within_r2": {
+   "agent": 0.0657505534135987
+  },
+  "mlp_r2": {
+   "agent": 0.005061973820284282,
+   "wall": 0.14062841465420428
+  },
+  "rollout_r2": {
+   "agent@1": -0.36397443483266634,
+   "agent@4": -5.528026409099935,
+   "agent@15": -36.82246996333458
+  },
+  "copy_r2": {
+   "agent@1": 0.276366003356726,
+   "agent@4": 0.1772473773002915,
+   "agent@15": -8.922084744678038e-05
+  },
+  "rollout_skill": {
+   "agent@1": -0.8848954598039118,
+   "agent@4": -6.934373259947128,
+   "agent@15": -36.81909571156552
+  },
+  "plan_success": 0.0,
+  "plan_final_dist": 0.6477046012878418,
+  "plan_start_dist": 0.22064685821533203
+ },
+ "track": [
+  {
+   "step": 0,
+   "total_std": 0.2731826272415484,
+   "rankme": 56.54145932995056,
+   "part_ratio": 22.953763758087927
+  },
+  {
+   "step": 10,
+   "total_std": 0.5134215655546918,
+   "rankme": 13.892694024642923,
+   "part_ratio": 1.8144775376489959
+  },
+  {
+   "step": 20,
+   "total_std": 0.5341929417851234,
+   "rankme": 12.544898669631003,
+   "part_ratio": 1.473447270596929
+  }
+ ],
+ "history": [
+  {
+   "step": 10,
+   "loss": 6.712694549560547,
+   "pred": 0.09231767654418946,
+   "rollout": 5.4477699279785154,
+   "reg": 11.726071166992188
+  },
+  {
+   "step": 20,
+   "loss": 1.2890679359436035,
+   "pred": 0.016898003220558167,
+   "rollout": 0.3245896100997925,
+   "reg": 9.475804138183594
+  }
+ ],
+ "posthoc_history": [],
+ "experiment": "exp2",
+ "condition": "walls-baseline",
+ "order": 20,
+ "seed": 0,
+ "smoke": true,
+ "meta": {
+  "started": "2026-12-16T18:09:50+01:00",
+  "finished": "2026-12-16T18:09:51+01:00",
+  "command": "python -m jepalab.run exp2 --smoke --quiet",
+  "torch": "2.15.0+cu132",
+  "python": "3.12.12",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+ }
+}

@@ -1,0 +1,8 @@
+2026-12-16 18:10:09  [22/27] high-hetero-reward seed 0: started
+2026-12-16 18:10:09        step 0: rankme 58.03, total_std 0.29
+2026-12-16 18:10:09        step 10/20  loss 2.252  pred -0.1955  reg 5.864  reward 1.861  (0 s)
+2026-12-16 18:10:09        step 10: rankme 13.77, total_std 0.495
+2026-12-16 18:10:09        step 20/20  loss 0.8643  pred -0.6941  reg 3.769  reward 1.181  (0 s)
+2026-12-16 18:10:09        step 20: rankme 13.99, total_std 0.349
+2026-12-16 18:10:09        training took 0 s; evaluating
+2026-12-16 18:10:09  [22/27] high-hetero-reward seed 0: done in 0.0 min | rankme 13.7; total_std 0.349; sens[agent] 0.00; sens[stoch] 0.96; R2[agent] -0.04; R2[stoch] 1.00

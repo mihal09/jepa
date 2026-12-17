@@ -1,0 +1,8 @@
+2026-12-16 18:09:40  [7/27] static-tdisc seed 0: started
+2026-12-16 18:09:40        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:40        step 10/20  loss 8.085  pred 0.08345  rollout 5.894  reg 14.01  tdisc 0.7073  (0 s)
+2026-12-16 18:09:40        step 10: rankme 15.95, total_std 0.147
+2026-12-16 18:09:41        step 20/20  loss 1.956  pred 0.009868  rollout 0.3007  reg 9.51  tdisc 0.6946  (1 s)
+2026-12-16 18:09:41        step 20: rankme 15.98, total_std 0.241
+2026-12-16 18:09:41        training took 1 s; evaluating
+2026-12-16 18:09:41  [7/27] static-tdisc seed 0: done in 0.0 min | rankme 8.39; total_std 0.229; plan_success 0.25; sens[agent] 0.03; sens[background] 1.15; R2[agent] -2.93

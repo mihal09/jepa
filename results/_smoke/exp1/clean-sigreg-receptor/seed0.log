@@ -1,0 +1,8 @@
+2026-12-16 18:09:12  [8/26] clean-sigreg-receptor seed 0: started
+2026-12-16 18:09:12        step 0: rankme 56.94, total_std 0.285
+2026-12-16 18:09:12        step 10/20  loss 7.948  pred 0.1357  rollout 6.097  reg 6.926  receptor 1.022  (0 s)
+2026-12-16 18:09:12        step 10: rankme 15.05, total_std 0.75
+2026-12-16 18:09:13        step 20/20  loss 2.31  pred 0.03893  rollout 0.588  reg 7.26  receptor 0.9566  (1 s)
+2026-12-16 18:09:13        step 20: rankme 15.73, total_std 0.578
+2026-12-16 18:09:13        training took 1 s; evaluating
+2026-12-16 18:09:13  [8/26] clean-sigreg-receptor seed 0: done in 0.0 min | rankme 13; total_std 0.545; plan_success 0.25; sens[agent] 1.10; R2[agent] 1.00

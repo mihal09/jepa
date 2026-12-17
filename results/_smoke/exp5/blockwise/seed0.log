@@ -1,0 +1,4 @@
+2026-12-16 18:33:07  [3/3] blockwise seed 0: started
+2026-12-16 18:33:09        epoch 1/1  loss 1.42  inv1 0.1423  sigreg1 9.638  inv2 0.1364  sigreg2 10.87  inv3 0.1301  sigreg3 11.44  inv4 0.1124  sigreg4 13.53  (1 s)
+2026-12-16 18:33:09        training took 1 s; evaluating
+2026-12-16 18:33:10  [3/3] blockwise seed 0: done in 0.0 min | acc[stage1] 0.258; acc[stage2] 0.293; acc[stage3] 0.281; acc[stage4] 0.246; acc[concat] 0.312

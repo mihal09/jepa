@@ -1,0 +1,95 @@
+==== python -m jepalab.run exp1 --seeds 0 --quiet
+exp1 (anchors versus the regulariser): 26 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+results and logs in /home/michal/jepa/results/exp1
+[1/26] clean-none-none seed 0: result exists, skipped (--force reruns it)
+[2/26] clean-none-idm seed 0: result exists, skipped (--force reruns it)
+[3/26] clean-none-reward seed 0: result exists, skipped (--force reruns it)
+[4/26] clean-none-receptor seed 0: result exists, skipped (--force reruns it)
+[5/26] clean-sigreg-none seed 0: result exists, skipped (--force reruns it)
+[6/26] clean-sigreg-idm seed 0: result exists, skipped (--force reruns it)
+[7/26] clean-sigreg-reward seed 0: result exists, skipped (--force reruns it)
+[8/26] clean-sigreg-receptor seed 0: result exists, skipped (--force reruns it)
+[9/26] clean-ema seed 0: result exists, skipped (--force reruns it)
+[10/26] clean-posthoc seed 0: result exists, skipped (--force reruns it)
+[11/26] clean-ctrl_random seed 0: result exists, skipped (--force reruns it)
+[12/26] clean-ctrl_supervised seed 0: result exists, skipped (--force reruns it)
+[13/26] clean-ctrl_autoenc seed 0: result exists, skipped (--force reruns it)
+[14/26] static-none-none seed 0: result exists, skipped (--force reruns it)
+[15/26] static-none-idm seed 0: result exists, skipped (--force reruns it)
+[16/26] static-none-reward seed 0: result exists, skipped (--force reruns it)
+[17/26] static-none-receptor seed 0: result exists, skipped (--force reruns it)
+[18/26] static-sigreg-none seed 0: result exists, skipped (--force reruns it)
+[19/26] static-sigreg-idm seed 0: result exists, skipped (--force reruns it)
+[20/26] static-sigreg-reward seed 0: result exists, skipped (--force reruns it)
+[21/26] static-sigreg-receptor seed 0: result exists, skipped (--force reruns it)
+[22/26] static-ema seed 0: result exists, skipped (--force reruns it)
+[23/26] static-posthoc seed 0: result exists, skipped (--force reruns it)
+[24/26] static-ctrl_random seed 0: result exists, skipped (--force reruns it)
+[25/26] static-ctrl_supervised seed 0: result exists, skipped (--force reruns it)
+[26/26] static-ctrl_autoenc seed 0: result exists, skipped (--force reruns it)
+finished: 0 done, 26 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/exp1/run.log
+==== python -m jepalab.run exp2 --seeds 0 --quiet
+exp2 (adaptation: regularising what changes within a trajectory): 27 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+results and logs in /home/michal/jepa/results/exp2
+[1/27] static-baseline seed 0: result exists, skipped (--force reruns it)
+[2/27] static-time seed 0: result exists, skipped (--force reruns it)
+[3/27] static-flat seed 0: result exists, skipped (--force reruns it)
+[4/27] static-centered seed 0: result exists, skipped (--force reruns it)
+[5/27] static-adapt seed 0: result exists, skipped (--force reruns it)
+[6/27] static-idm seed 0: result exists, skipped (--force reruns it)
+[7/27] static-tdisc seed 0: result exists, skipped (--force reruns it)
+[8/27] static-ctrl_random seed 0: result exists, skipped (--force reruns it)
+[9/27] static-ctrl_supervised seed 0: result exists, skipped (--force reruns it)
+[10/27] static-ctrl_autoenc seed 0: result exists, skipped (--force reruns it)
+[11/27] moving-baseline seed 0: result exists, skipped (--force reruns it)
+[12/27] moving-time seed 0: result exists, skipped (--force reruns it)
+[13/27] moving-flat seed 0: result exists, skipped (--force reruns it)
+[14/27] moving-centered seed 0: result exists, skipped (--force reruns it)
+[15/27] moving-adapt seed 0: result exists, skipped (--force reruns it)
+[16/27] moving-idm seed 0: result exists, skipped (--force reruns it)
+[17/27] moving-tdisc seed 0: result exists, skipped (--force reruns it)
+[18/27] moving-ctrl_random seed 0: result exists, skipped (--force reruns it)
+[19/27] moving-ctrl_supervised seed 0: result exists, skipped (--force reruns it)
+[20/27] moving-ctrl_autoenc seed 0: result exists, skipped (--force reruns it)
+[21/27] walls-baseline seed 0: result exists, skipped (--force reruns it)
+[22/27] walls-centered seed 0: result exists, skipped (--force reruns it)
+[23/27] walls-adapt seed 0: result exists, skipped (--force reruns it)
+[24/27] walls-idm seed 0: result exists, skipped (--force reruns it)
+[25/27] walls-ctrl_random seed 0: result exists, skipped (--force reruns it)
+[26/27] walls-ctrl_supervised seed 0: result exists, skipped (--force reruns it)
+[27/27] walls-ctrl_autoenc seed 0: result exists, skipped (--force reruns it)
+finished: 0 done, 27 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/exp2/run.log
+==== python -m jepalab.run exp3 --seeds 0 --quiet
+exp3 (uncertainty: deterministic, heteroscedastic and latent-variable predictors): 27 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+results and logs in /home/michal/jepa/results/exp3
+[1/27] low-det seed 0: result exists, skipped (--force reruns it)
+[2/27] low-det-reward seed 0: result exists, skipped (--force reruns it)
+[3/27] low-hetero seed 0: result exists, skipped (--force reruns it)
+[4/27] low-hetero-reward seed 0: result exists, skipped (--force reruns it)
+[5/27] low-latent seed 0: result exists, skipped (--force reruns it)
+[6/27] low-latent-reward seed 0: result exists, skipped (--force reruns it)
+[7/27] low-ctrl_random seed 0: result exists, skipped (--force reruns it)
+[8/27] low-ctrl_supervised seed 0: result exists, skipped (--force reruns it)
+[9/27] low-ctrl_autoenc seed 0: result exists, skipped (--force reruns it)
+[10/27] mid-det seed 0: result exists, skipped (--force reruns it)
+[11/27] mid-det-reward seed 0: result exists, skipped (--force reruns it)
+[12/27] mid-hetero seed 0: result exists, skipped (--force reruns it)
+[13/27] mid-hetero-reward seed 0: result exists, skipped (--force reruns it)
+[14/27] mid-latent seed 0: result exists, skipped (--force reruns it)
+[15/27] mid-latent-reward seed 0: result exists, skipped (--force reruns it)
+[16/27] mid-ctrl_random seed 0: result exists, skipped (--force reruns it)
+[17/27] mid-ctrl_supervised seed 0: result exists, skipped (--force reruns it)
+[18/27] mid-ctrl_autoenc seed 0: result exists, skipped (--force reruns it)
+[19/27] high-det seed 0: result exists, skipped (--force reruns it)
+[20/27] high-det-reward seed 0: started
+[20/27] high-det-reward seed 0: done in 3.6 min | rankme 41.8; total_std 0.972; sens[agent] 1.00; sens[stoch] 0.00; R2[agent] 1.00; R2[stoch] 0.74
+[21/27] high-hetero seed 0: started
+[21/27] high-hetero seed 0: done in 3.3 min | rankme 6.87; total_std 1.27; sens[agent] 1.01; sens[stoch] 0.00; R2[agent] 1.00; R2[stoch] -0.00
+[22/27] high-hetero-reward seed 0: started
+[22/27] high-hetero-reward seed 0: done in 3.3 min | rankme 6.12; total_std 1.14; sens[agent] 1.01; sens[stoch] 0.40; R2[agent] 1.00; R2[stoch] 0.40
+[23/27] high-latent seed 0: started
+[23/27] high-latent seed 0: done in 3.4 min | rankme 41.7; total_std 0.968; sens[agent] 1.00; sens[stoch] 0.00; R2[agent] 1.00; R2[stoch] -0.00
+[24/27] high-latent-reward seed 0: started

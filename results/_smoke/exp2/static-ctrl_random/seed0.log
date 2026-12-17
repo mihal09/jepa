@@ -1,0 +1,8 @@
+2026-12-16 18:09:41  [8/27] static-ctrl_random seed 0: started
+2026-12-16 18:09:41        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:41        step 10/20  loss 4.971  pred 0.1856  rollout 4.785  (0 s)
+2026-12-16 18:09:41        step 10: rankme 54.96, total_std 0.268
+2026-12-16 18:09:41        step 20/20  loss 1.024  pred 0.1666  rollout 0.857  (0 s)
+2026-12-16 18:09:41        step 20: rankme 54.96, total_std 0.268
+2026-12-16 18:09:41        training took 0 s; evaluating
+2026-12-16 18:09:41  [8/27] static-ctrl_random seed 0: done in 0.0 min | rankme 34.1; total_std 0.256; plan_success 0; sens[agent] 0.12; sens[background] 1.06; R2[agent] -0.10

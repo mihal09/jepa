@@ -1,0 +1,4 @@
+2026-12-16 18:33:05  [2/3] per_block seed 0: started
+2026-12-16 18:33:07        epoch 1/1  loss 1.448  inv1 0.1388  sigreg1 10.22  inv2 0.1387  sigreg2 11.01  inv3 0.1289  sigreg3 11.85  inv4 0.1065  sigreg4 14.18  (1 s)
+2026-12-16 18:33:07        training took 1 s; evaluating
+2026-12-16 18:33:07  [2/3] per_block seed 0: done in 0.0 min | acc[stage1] 0.281; acc[stage2] 0.312; acc[stage3] 0.289; acc[stage4] 0.242; acc[concat] 0.285

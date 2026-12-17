@@ -1,0 +1,8 @@
+2026-12-16 18:09:48  [18/27] moving-ctrl_random seed 0: started
+2026-12-16 18:09:48        step 0: rankme 58.89, total_std 0.28
+2026-12-16 18:09:48        step 10/20  loss 5.317  pred 0.2322  rollout 5.085  (0 s)
+2026-12-16 18:09:48        step 10: rankme 58.89, total_std 0.28
+2026-12-16 18:09:48        step 20/20  loss 1.207  pred 0.215  rollout 0.9924  (0 s)
+2026-12-16 18:09:48        step 20: rankme 58.89, total_std 0.28
+2026-12-16 18:09:48        training took 0 s; evaluating
+2026-12-16 18:09:48  [18/27] moving-ctrl_random seed 0: done in 0.0 min | rankme 56; total_std 0.278; plan_success 0; sens[agent] 0.65; sens[distractor] 0.65; R2[agent] 0.13; R2[distractor] 0.14

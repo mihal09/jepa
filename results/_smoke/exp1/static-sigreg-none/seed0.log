@@ -1,0 +1,8 @@
+2026-12-16 18:09:20  [18/26] static-sigreg-none seed 0: started
+2026-12-16 18:09:20        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:21        step 10/20  loss 7.374  pred 0.08364  rollout 5.894  reg 13.97  (0 s)
+2026-12-16 18:09:21        step 10: rankme 16.11, total_std 0.149
+2026-12-16 18:09:21        step 20/20  loss 1.278  pred 0.009685  rollout 0.2929  reg 9.751  (1 s)
+2026-12-16 18:09:21        step 20: rankme 15.70, total_std 0.263
+2026-12-16 18:09:21        training took 1 s; evaluating
+2026-12-16 18:09:21  [18/26] static-sigreg-none seed 0: done in 0.0 min | rankme 8.05; total_std 0.259; plan_success 0; sens[agent] 0.02; sens[background] 1.17; R2[agent] -3.08

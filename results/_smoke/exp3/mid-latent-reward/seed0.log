@@ -1,0 +1,8 @@
+2026-12-16 18:10:06  [15/27] mid-latent-reward seed 0: started
+2026-12-16 18:10:06        step 0: rankme 57.54, total_std 0.292
+2026-12-16 18:10:06        step 10/20  loss 2.46  pred 0.1405  kl 0.5764  reg 4.166  reward 1.897  (0 s)
+2026-12-16 18:10:06        step 10: rankme 14.60, total_std 0.843
+2026-12-16 18:10:06        step 20/20  loss 1.689  pred 0.1076  kl 0.4799  reg 3.605  reward 1.216  (0 s)
+2026-12-16 18:10:06        step 20: rankme 15.16, total_std 0.841
+2026-12-16 18:10:06        training took 0 s; evaluating
+2026-12-16 18:10:06  [15/27] mid-latent-reward seed 0: done in 0.0 min | rankme 13.7; total_std 0.839; sens[agent] 0.11; sens[stoch] 1.00; R2[agent] 0.17; R2[stoch] 0.95

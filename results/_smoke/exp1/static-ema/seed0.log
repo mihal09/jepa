@@ -1,0 +1,8 @@
+2026-12-16 18:09:23  [22/26] static-ema seed 0: started
+2026-12-16 18:09:23        step 0: rankme 54.24, total_std 0.681
+2026-12-16 18:09:23        step 10/20  loss 8.763  pred 1.18  rollout 7.583  (0 s)
+2026-12-16 18:09:23        step 10: rankme 21.58, total_std 0.0193
+2026-12-16 18:09:24        step 20/20  loss 1.485  pred 0.4143  rollout 1.071  (1 s)
+2026-12-16 18:09:24        step 20: rankme 19.12, total_std 0.0179
+2026-12-16 18:09:24        training took 1 s; evaluating
+2026-12-16 18:09:24  [22/26] static-ema seed 0: done in 0.0 min | rankme 10.6; total_std 0.0164; plan_success 0; sens[agent] 0.04; sens[background] 1.03; R2[agent] -0.10

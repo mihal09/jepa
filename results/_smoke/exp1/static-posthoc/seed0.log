@@ -1,0 +1,10 @@
+2026-12-16 18:09:24  [23/26] static-posthoc seed 0: started
+2026-12-16 18:09:24        step 0: rankme 54.96, total_std 0.268
+2026-12-16 18:09:24        step 10/20  loss 6.817  pred 0.08554  rollout 5.446  reg 12.85  (0 s)
+2026-12-16 18:09:24        step 10: rankme 19.26, total_std 0.125
+2026-12-16 18:09:24        step 20/20  loss 1.232  pred 0.008856  rollout 0.2693  reg 9.534  (1 s)
+2026-12-16 18:09:24        step 20: rankme 17.57, total_std 0.227
+2026-12-16 18:09:24        encoder frozen; fitting the action-conditioned predictor
+2026-12-16 18:09:25        step 10/10  loss 5.725  pred 0.2217  rollout 5.503  (0 s)
+2026-12-16 18:09:25        training took 1 s; evaluating
+2026-12-16 18:09:25  [23/26] static-posthoc seed 0: done in 0.0 min | rankme 9.81; total_std 0.212; plan_success 0; sens[agent] 0.06; sens[background] 1.18; R2[agent] -0.09

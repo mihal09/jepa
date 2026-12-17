@@ -1,0 +1,242 @@
+2026-12-16 18:10:13  ==== python -m jepalab.run exp4 --smoke --quiet
+2026-12-16 18:10:13  exp4 (hierarchical prediction: levels and horizons): 20 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-16 18:10:13  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-16 18:10:13  results and logs in /home/michal/jepa/results/_smoke/exp4
+2026-12-16 18:10:13  [1/20] ou-base_final seed 0: started
+2026-12-16 18:10:15        step 0: rankme h0_L3_k1 59.94
+2026-12-16 18:10:16        step 10/20  loss 0.5273  pred0 0.5273  (2 s)
+2026-12-16 18:10:16        step 10: rankme h0_L3_k1 11.62
+2026-12-16 18:10:16        step 20/20  loss 0.1201  pred0 0.1201  (2 s)
+2026-12-16 18:10:16        step 20: rankme h0_L3_k1 10.61
+2026-12-16 18:10:16        training took 3 s; evaluating
+2026-12-16 18:10:19  [1/20] ou-base_final seed 0: done in 0.1 min | h0_L3_k1: rankme 10.3, R2 ou0 0.02, ou1 -0.39, ou2 0.34
+2026-12-16 18:10:19  [2/20] ou-A_k1 seed 0: started
+2026-12-16 18:10:19        step 0: rankme h0_L1_k1 58.01, h1_L2_k1 58.62, h2_L3_k1 59.85
+2026-12-16 18:10:19        step 10/20  loss 1.724  pred0 0.5824  pred1 0.5894  pred2 0.5524  (0 s)
+2026-12-16 18:10:20        step 10: rankme h0_L1_k1 27.60, h1_L2_k1 18.15, h2_L3_k1 11.95
+2026-12-16 18:10:20        step 20/20  loss 0.4535  pred0 0.1191  pred1 0.1924  pred2 0.142  (0 s)
+2026-12-16 18:10:20        step 20: rankme h0_L1_k1 25.41, h1_L2_k1 17.11, h2_L3_k1 11.14
+2026-12-16 18:10:20        training took 0 s; evaluating
+2026-12-16 18:10:22  [2/20] ou-A_k1 seed 0: done in 0.0 min | h0_L1_k1: rankme 24.8, R2 ou0 0.46, ou1 0.54, ou2 0.17; h1_L2_k1: rankme 17.2, R2 ou0 0.08, ou1 0.25, ou2 0.23; h2_L3_k1: rankme 11.1, R2 ou0 -0.08, ou1 -0.00, ou2 0.26
+2026-12-16 18:10:22  [3/20] ou-B seed 0: started
+2026-12-16 18:10:22        step 0: rankme h0_L1_k1 58.01, h1_L2_k5 58.62, h2_L3_k10 59.85
+2026-12-16 18:10:22        step 10/20  loss 1.723  pred0 0.5806  pred1 0.5913  pred2 0.5513  (0 s)
+2026-12-16 18:10:22        step 10: rankme h0_L1_k1 27.15, h1_L2_k5 21.20, h2_L3_k10 11.56
+2026-12-16 18:10:23        step 20/20  loss 0.4285  pred0 0.1117  pred1 0.183  pred2 0.1338  (0 s)
+2026-12-16 18:10:23        step 20: rankme h0_L1_k1 23.30, h1_L2_k5 17.46, h2_L3_k10 10.34
+2026-12-16 18:10:23        training took 1 s; evaluating
+2026-12-16 18:10:25  [3/20] ou-B seed 0: done in 0.0 min | h0_L1_k1: rankme 22.5, R2 ou0 -0.02, ou1 0.38, ou2 0.56; h1_L2_k5: rankme 17.4, R2 ou0 -0.26, ou1 0.12, ou2 0.77; h2_L3_k10: rankme 10.0, R2 ou0 -0.13, ou1 0.15, ou2 0.80
+2026-12-16 18:10:25  [4/20] ou-B_rev seed 0: started
+2026-12-16 18:10:25        step 0: rankme h0_L1_k10 58.01, h1_L2_k5 58.62, h2_L3_k1 59.85
+2026-12-16 18:10:25        step 10/20  loss 1.71  pred0 0.5733  pred1 0.5884  pred2 0.5487  (0 s)
+2026-12-16 18:10:25        step 10: rankme h0_L1_k10 31.25, h1_L2_k5 20.33, h2_L3_k1 10.70
+2026-12-16 18:10:25        step 20/20  loss 0.4084  pred0 0.102  pred1 0.1763  pred2 0.1301  (0 s)
+2026-12-16 18:10:25        step 20: rankme h0_L1_k10 28.06, h1_L2_k5 17.15, h2_L3_k1 9.79
+2026-12-16 18:10:25        training took 0 s; evaluating
+2026-12-16 18:10:28  [4/20] ou-B_rev seed 0: done in 0.0 min | h0_L1_k10: rankme 26.9, R2 ou0 0.18, ou1 0.29, ou2 0.40; h1_L2_k5: rankme 17.5, R2 ou0 -0.10, ou1 0.05, ou2 0.58; h2_L3_k1: rankme 9.7, R2 ou0 -0.12, ou1 0.07, ou2 0.41
+2026-12-16 18:10:28  [5/20] ou-final_multi seed 0: started
+2026-12-16 18:10:28        step 0: rankme h0_L3_k1 59.94, h1_L3_k5 59.92, h2_L3_k10 60.04
+2026-12-16 18:10:28        step 10/20  loss 1.791  pred0 0.6092  pred1 0.5767  pred2 0.6051  (0 s)
+2026-12-16 18:10:28        step 10: rankme h0_L3_k1 10.92, h1_L3_k5 11.96, h2_L3_k10 12.82
+2026-12-16 18:10:28        step 20/20  loss 0.6768  pred0 0.2496  pred1 0.2105  pred2 0.2167  (0 s)
+2026-12-16 18:10:28        step 20: rankme h0_L3_k1 9.79, h1_L3_k5 11.23, h2_L3_k10 11.77
+2026-12-16 18:10:28        training took 0 s; evaluating
+2026-12-16 18:10:31  [5/20] ou-final_multi seed 0: done in 0.0 min | h0_L3_k1: rankme 9.8, R2 ou0 -0.34, ou1 -0.19, ou2 0.43; h1_L3_k5: rankme 11.0, R2 ou0 -0.27, ou1 -0.06, ou2 0.53; h2_L3_k10: rankme 11.6, R2 ou0 -0.23, ou1 -0.24, ou2 0.53
+2026-12-16 18:10:31  [6/20] ou-B_ctx seed 0: started
+2026-12-16 18:10:31        step 0: rankme h0_L1_k1 58.01, h1_L2_k5 58.62, h2_L3_k10 61.67
+2026-12-16 18:10:31        step 10/20  loss 1.629  pred0 0.5595  pred1 0.6101  pred2 0.4599  (0 s)
+2026-12-16 18:10:31        step 10: rankme h0_L1_k1 28.98, h1_L2_k5 23.33, h2_L3_k10 12.58
+2026-12-16 18:10:31        step 20/20  loss 0.3213  pred0 0.087  pred1 0.1917  pred2 0.04267  (0 s)
+2026-12-16 18:10:31        step 20: rankme h0_L1_k1 25.44, h1_L2_k5 20.19, h2_L3_k10 9.71
+2026-12-16 18:10:31        training took 0 s; evaluating
+2026-12-16 18:10:34  [6/20] ou-B_ctx seed 0: done in 0.1 min | h0_L1_k1: rankme 25.2, R2 ou0 0.45, ou1 0.41, ou2 0.36; h1_L2_k5: rankme 19.7, R2 ou0 0.16, ou1 0.12, ou2 0.41; h2_L3_k10: rankme 8.7, R2 ou0 -0.15, ou1 -0.04, ou2 0.26
+2026-12-16 18:10:34  [7/20] ou-B_sigreg seed 0: started
+2026-12-16 18:10:34        step 0: rankme h0_L1_k1 58.01, h1_L2_k5 58.62, h2_L3_k10 59.85
+2026-12-16 18:10:34        step 10/20  loss 2.699  pred0 0.7311  reg0 4.776  pred1 0.3718  reg1 3.828  pred2 0.3125  reg2 4.228  (0 s)
+2026-12-16 18:10:34        step 10: rankme h0_L1_k1 43.73, h1_L2_k5 40.66, h2_L3_k10 27.71
+2026-12-16 18:10:34        step 20/20  loss 1.136  pred0 0.1048  reg0 2.887  pred1 0.07084  reg1 3.029  pred2 0.05439  reg2 3.142  (1 s)
+2026-12-16 18:10:34        step 20: rankme h0_L1_k1 38.53, h1_L2_k5 41.40, h2_L3_k10 24.66
+2026-12-16 18:10:34        training took 1 s; evaluating
+2026-12-16 18:10:37  [7/20] ou-B_sigreg seed 0: done in 0.1 min | h0_L1_k1: rankme 37.5, R2 ou0 0.84, ou1 0.27, ou2 -0.01; h1_L2_k5: rankme 39.4, R2 ou0 0.92, ou1 -0.26, ou2 0.35; h2_L3_k10: rankme 22.6, R2 ou0 0.98, ou1 -0.21, ou2 0.53
+2026-12-16 18:10:37  [8/20] ou-random seed 0: started
+2026-12-16 18:10:37        step 0: rankme h0_L1_k1 58.01, h1_L2_k5 58.62, h2_L3_k10 59.85
+2026-12-16 18:10:37        training took 0 s; evaluating
+2026-12-16 18:10:40  [8/20] ou-random seed 0: done in 0.0 min | h0_L1_k1: rankme 56.0, R2 ou0 0.43, ou1 0.19, ou2 0.14; h1_L2_k5: rankme 57.1, R2 ou0 0.34, ou1 0.08, ou2 0.07; h2_L3_k10: rankme 58.1, R2 ou0 0.42, ou1 0.09, ou2 0.00
+2026-12-16 18:10:40  [9/20] ou_static-base_final seed 0: started
+2026-12-16 18:10:40        step 0: rankme h0_L3_k1 57.72
+2026-12-16 18:10:40        step 10/20  loss 0.5603  pred0 0.5603  (0 s)
+2026-12-16 18:10:40        step 10: rankme h0_L3_k1 17.51
+2026-12-16 18:10:40        step 20/20  loss 0.1551  pred0 0.1551  (0 s)
+2026-12-16 18:10:40        step 20: rankme h0_L3_k1 14.40
+2026-12-16 18:10:40        training took 0 s; evaluating
+2026-12-16 18:10:42  [9/20] ou_static-base_final seed 0: done in 0.0 min | h0_L3_k1: rankme 11.6, R2 ou0 0.00, ou1 -0.42, ou2 -0.13
+2026-12-16 18:10:42  [10/20] ou_static-A_k1 seed 0: started
+2026-12-16 18:10:42        step 0: rankme h0_L1_k1 55.06, h1_L2_k1 56.49, h2_L3_k1 57.47
+2026-12-16 18:10:43        step 10/20  loss 1.81  pred0 0.6131  pred1 0.6271  pred2 0.5701  (0 s)
+2026-12-16 18:10:43        step 10: rankme h0_L1_k1 43.14, h1_L2_k1 35.02, h2_L3_k1 18.16
+2026-12-16 18:10:43        step 20/20  loss 0.5245  pred0 0.151  pred1 0.2117  pred2 0.1617  (1 s)
+2026-12-16 18:10:43        step 20: rankme h0_L1_k1 41.30, h1_L2_k1 30.22, h2_L3_k1 14.49
+2026-12-16 18:10:43        training took 1 s; evaluating
+2026-12-16 18:10:45  [10/20] ou_static-A_k1 seed 0: done in 0.1 min | h0_L1_k1: rankme 27.3, R2 ou0 -0.04, ou1 -0.47, ou2 -0.24; h1_L2_k1: rankme 21.3, R2 ou0 -0.10, ou1 -0.53, ou2 -0.13; h2_L3_k1: rankme 11.1, R2 ou0 -0.03, ou1 -0.48, ou2 -0.13
+2026-12-16 18:10:45  [11/20] ou_static-B seed 0: started
+2026-12-16 18:10:45        step 0: rankme h0_L1_k1 55.06, h1_L2_k5 56.49, h2_L3_k10 57.47
+2026-12-16 18:10:46        step 10/20  loss 1.81  pred0 0.6129  pred1 0.6272  pred2 0.5696  (0 s)
+2026-12-16 18:10:46        step 10: rankme h0_L1_k1 42.75, h1_L2_k5 34.43, h2_L3_k10 17.63
+2026-12-16 18:10:46        step 20/20  loss 0.5212  pred0 0.1503  pred1 0.211  pred2 0.1598  (1 s)
+2026-12-16 18:10:46        step 20: rankme h0_L1_k1 40.94, h1_L2_k5 29.66, h2_L3_k10 14.12
+2026-12-16 18:10:46        training took 1 s; evaluating
+2026-12-16 18:10:48  [11/20] ou_static-B seed 0: done in 0.0 min | h0_L1_k1: rankme 27.1, R2 ou0 -0.04, ou1 -0.52, ou2 -0.24; h1_L2_k5: rankme 21.1, R2 ou0 -0.04, ou1 -0.47, ou2 -0.13; h2_L3_k10: rankme 10.8, R2 ou0 -0.03, ou1 -0.26, ou2 -0.13
+2026-12-16 18:10:48  [12/20] ou_static-B_rev seed 0: started
+2026-12-16 18:10:48        step 0: rankme h0_L1_k10 55.06, h1_L2_k5 56.49, h2_L3_k1 57.47
+2026-12-16 18:10:49        step 10/20  loss 1.812  pred0 0.6148  pred1 0.6272  pred2 0.57  (0 s)
+2026-12-16 18:10:49        step 10: rankme h0_L1_k10 43.06, h1_L2_k5 34.85, h2_L3_k1 18.01
+2026-12-16 18:10:49        step 20/20  loss 0.5232  pred0 0.151  pred1 0.2114  pred2 0.1609  (1 s)
+2026-12-16 18:10:49        step 20: rankme h0_L1_k10 41.29, h1_L2_k5 30.04, h2_L3_k1 14.43
+2026-12-16 18:10:49        training took 1 s; evaluating
+2026-12-16 18:10:51  [12/20] ou_static-B_rev seed 0: done in 0.1 min | h0_L1_k10: rankme 27.4, R2 ou0 -0.04, ou1 -0.48, ou2 -0.31; h1_L2_k5: rankme 21.0, R2 ou0 -0.06, ou1 -0.53, ou2 -0.13; h2_L3_k1: rankme 10.8, R2 ou0 -0.03, ou1 -0.47, ou2 -0.13
+2026-12-16 18:10:51  [13/20] ou_static-final_multi seed 0: started
+2026-12-16 18:10:51        step 0: rankme h0_L3_k1 57.72, h1_L3_k5 57.41, h2_L3_k10 57.45
+2026-12-16 18:10:52        step 10/20  loss 1.916  pred0 0.6034  pred1 0.6572  pred2 0.6553  (0 s)
+2026-12-16 18:10:52        step 10: rankme h0_L3_k1 17.61, h1_L3_k5 18.51, h2_L3_k10 18.44
+2026-12-16 18:10:52        step 20/20  loss 0.7617  pred0 0.2665  pred1 0.2571  pred2 0.2381  (1 s)
+2026-12-16 18:10:52        step 20: rankme h0_L3_k1 13.89, h1_L3_k5 14.72, h2_L3_k10 14.41
+2026-12-16 18:10:52        training took 1 s; evaluating
+2026-12-16 18:10:54  [13/20] ou_static-final_multi seed 0: done in 0.0 min | h0_L3_k1: rankme 10.9, R2 ou0 -0.02, ou1 -0.51, ou2 -0.10; h1_L3_k5: rankme 11.3, R2 ou0 -0.02, ou1 -0.69, ou2 -0.08; h2_L3_k10: rankme 11.1, R2 ou0 -0.01, ou1 -0.57, ou2 -0.10
+2026-12-16 18:10:54  [14/20] ou_static-B_ctx seed 0: started
+2026-12-16 18:10:54        step 0: rankme h0_L1_k1 55.06, h1_L2_k5 56.49, h2_L3_k10 57.58
+2026-12-16 18:10:54        step 10/20  loss 1.851  pred0 0.6252  pred1 0.7608  pred2 0.4652  (0 s)
+2026-12-16 18:10:54        step 10: rankme h0_L1_k1 41.91, h1_L2_k5 32.82, h2_L3_k10 15.33
+2026-12-16 18:10:54        step 20/20  loss 0.5532  pred0 0.165  pred1 0.3344  pred2 0.05382  (0 s)
+2026-12-16 18:10:54        step 20: rankme h0_L1_k1 40.35, h1_L2_k5 28.19, h2_L3_k10 13.11
+2026-12-16 18:10:54        training took 0 s; evaluating
+2026-12-16 18:10:57  [14/20] ou_static-B_ctx seed 0: done in 0.0 min | h0_L1_k1: rankme 27.2, R2 ou0 -0.00, ou1 -0.58, ou2 -0.23; h1_L2_k5: rankme 20.8, R2 ou0 -0.03, ou1 -1.35, ou2 -0.24; h2_L3_k10: rankme 11.2, R2 ou0 -0.10, ou1 -0.23, ou2 -0.13
+2026-12-16 18:10:57  [15/20] ou_static-B_sigreg seed 0: started
+2026-12-16 18:10:57        step 0: rankme h0_L1_k1 55.06, h1_L2_k5 56.49, h2_L3_k10 57.47
+2026-12-16 18:10:57        step 10/20  loss 3.021  pred0 0.983  reg0 5.698  pred1 0.3784  reg1 4.034  pred2 0.2756  reg2 4.11  (0 s)
+2026-12-16 18:10:57        step 10: rankme h0_L1_k1 46.01, h1_L2_k5 48.48, h2_L3_k10 37.70
+2026-12-16 18:10:57        step 20/20  loss 1.242  pred0 0.2195  reg0 2.484  pred1 0.1274  reg1 2.836  pred2 0.0452  reg2 3.182  (0 s)
+2026-12-16 18:10:57        step 20: rankme h0_L1_k1 44.56, h1_L2_k5 44.13, h2_L3_k10 29.17
+2026-12-16 18:10:57        training took 1 s; evaluating
+2026-12-16 18:10:59  [15/20] ou_static-B_sigreg seed 0: done in 0.0 min | h0_L1_k1: rankme 30.8, R2 ou0 -0.04, ou1 -0.15, ou2 -0.21; h1_L2_k5: rankme 32.0, R2 ou0 -0.03, ou1 -0.32, ou2 -0.13; h2_L3_k10: rankme 21.7, R2 ou0 -0.01, ou1 -0.71, ou2 -0.14
+2026-12-16 18:10:59  [16/20] ou_static-random seed 0: started
+2026-12-16 18:11:00        step 0: rankme h0_L1_k1 55.06, h1_L2_k5 56.49, h2_L3_k10 57.47
+2026-12-16 18:11:00        training took 0 s; evaluating
+2026-12-16 18:11:02  [16/20] ou_static-random seed 0: done in 0.0 min | h0_L1_k1: rankme 39.1, R2 ou0 -0.03, ou1 -0.12, ou2 -0.13; h1_L2_k5: rankme 43.7, R2 ou0 -0.11, ou1 -0.16, ou2 -0.21; h2_L3_k10: rankme 45.9, R2 ou0 -0.71, ou1 -0.81, ou2 -0.12
+2026-12-16 18:11:02  [17/20] agent-B seed 0: started
+2026-12-16 18:11:02        step 0: rankme h0_L1_k1 59.30, h1_L2_k5 59.58, h2_L3_k10 60.59
+2026-12-16 18:11:02        step 10/20  loss 1.768  pred0 0.5894  pred1 0.6192  pred2 0.5591  (0 s)
+2026-12-16 18:11:02        step 10: rankme h0_L1_k1 30.26, h1_L2_k5 22.26, h2_L3_k10 12.81
+2026-12-16 18:11:02        step 20/20  loss 0.5008  pred0 0.1286  pred1 0.219  pred2 0.1532  (0 s)
+2026-12-16 18:11:02        step 20: rankme h0_L1_k1 28.25, h1_L2_k5 19.69, h2_L3_k10 11.21
+2026-12-16 18:11:02        training took 0 s; evaluating
+2026-12-16 18:11:05  [17/20] agent-B seed 0: done in 0.1 min | h0_L1_k1: rankme 27.4, R2 agent 0.31, ou0 0.06, ou1 -0.08, ou2 0.13; h1_L2_k5: rankme 19.4, R2 agent 0.27, ou0 -0.02, ou1 -0.27, ou2 0.16; h2_L3_k10: rankme 10.7, R2 agent 0.13, ou0 -0.03, ou1 -0.51, ou2 0.22
+2026-12-16 18:11:05  [18/20] agent-B_act seed 0: started
+2026-12-16 18:11:05        step 0: rankme h0_L1_k1 59.30, h1_L2_k5 59.58, h2_L3_k10 60.59
+2026-12-16 18:11:06        step 10/20  loss 1.779  pred0 0.575  pred1 0.6519  pred2 0.5518  (0 s)
+2026-12-16 18:11:06        step 10: rankme h0_L1_k1 30.42, h1_L2_k5 24.13, h2_L3_k10 12.61
+2026-12-16 18:11:06        step 20/20  loss 0.5382  pred0 0.1331  pred1 0.239  pred2 0.1661  (1 s)
+2026-12-16 18:11:06        step 20: rankme h0_L1_k1 29.92, h1_L2_k5 20.60, h2_L3_k10 10.76
+2026-12-16 18:11:06        training took 1 s; evaluating
+2026-12-16 18:11:08  [18/20] agent-B_act seed 0: done in 0.1 min | h0_L1_k1: rankme 29.1, R2 agent 0.33, ou0 -0.01, ou1 -0.14, ou2 0.12; h1_L2_k5: rankme 20.8, R2 agent 0.30, ou0 -0.25, ou1 -0.30, ou2 0.14; h2_L3_k10: rankme 10.8, R2 agent 0.27, ou0 -0.05, ou1 -0.28, ou2 -0.12
+2026-12-16 18:11:08  [19/20] agent-B_rev seed 0: started
+2026-12-16 18:11:09        step 0: rankme h0_L1_k10 59.30, h1_L2_k5 59.58, h2_L3_k1 60.59
+2026-12-16 18:11:09        step 10/20  loss 1.769  pred0 0.6093  pred1 0.6154  pred2 0.5439  (0 s)
+2026-12-16 18:11:09        step 10: rankme h0_L1_k10 32.98, h1_L2_k5 20.16, h2_L3_k1 11.60
+2026-12-16 18:11:09        step 20/20  loss 0.4676  pred0 0.1314  pred1 0.2025  pred2 0.1336  (0 s)
+2026-12-16 18:11:09        step 20: rankme h0_L1_k10 30.28, h1_L2_k5 18.30, h2_L3_k1 10.64
+2026-12-16 18:11:09        training took 1 s; evaluating
+2026-12-16 18:11:12  [19/20] agent-B_rev seed 0: done in 0.1 min | h0_L1_k10: rankme 29.8, R2 agent 0.28, ou0 0.20, ou1 -0.16, ou2 0.10; h1_L2_k5: rankme 18.3, R2 agent 0.26, ou0 -0.03, ou1 -0.12, ou2 0.12; h2_L3_k1: rankme 10.1, R2 agent 0.05, ou0 -0.01, ou1 -0.36, ou2 -0.24
+2026-12-16 18:11:12  [20/20] agent-B_rev_act seed 0: started
+2026-12-16 18:11:12        step 0: rankme h0_L1_k10 59.30, h1_L2_k5 59.58, h2_L3_k1 60.59
+2026-12-16 18:11:12        step 10/20  loss 1.838  pred0 0.5969  pred1 0.7131  pred2 0.5281  (0 s)
+2026-12-16 18:11:12        step 10: rankme h0_L1_k10 32.22, h1_L2_k5 21.60, h2_L3_k1 12.80
+2026-12-16 18:11:12        step 20/20  loss 0.5937  pred0 0.1433  pred1 0.308  pred2 0.1424  (0 s)
+2026-12-16 18:11:13        step 20: rankme h0_L1_k10 29.95, h1_L2_k5 18.80, h2_L3_k1 11.50
+2026-12-16 18:11:13        training took 0 s; evaluating
+2026-12-16 18:11:15  [20/20] agent-B_rev_act seed 0: done in 0.1 min | h0_L1_k10: rankme 29.2, R2 agent 0.43, ou0 -0.01, ou1 -0.10, ou2 0.04; h1_L2_k5: rankme 18.8, R2 agent 0.37, ou0 -0.03, ou1 -0.16, ou2 -0.16; h2_L3_k1: rankme 11.0, R2 agent 0.40, ou0 -0.03, ou1 -0.34, ou2 -0.34
+2026-12-16 18:11:15  finished: 20 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/_smoke/exp4/run.log
+2026-12-16 18:11:17  ==== python -m jepalab.run exp4 --smoke --quiet --extras --only '*A_k5' '*_sigreg' '*B_local'
+2026-12-16 18:11:17  exp4 (hierarchical prediction: levels and horizons): 10 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-16 18:11:17  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-16 18:11:17  results and logs in /home/michal/jepa/results/_smoke/exp4
+2026-12-16 18:11:17  [1/10] ou-B_sigreg seed 0: started
+2026-12-16 18:11:19        step 0: rankme h0_L1_k1 58.01, h1_L2_k5 58.62, h2_L3_k10 59.85
+2026-12-16 18:11:20        step 10/20  loss 2.699  pred0 0.7311  reg0 4.776  pred1 0.3718  reg1 3.828  pred2 0.3125  reg2 4.228  (2 s)
+2026-12-16 18:11:20        step 10: rankme h0_L1_k1 43.73, h1_L2_k5 40.66, h2_L3_k10 27.71
+2026-12-16 18:11:20        step 20/20  loss 1.136  pred0 0.1048  reg0 2.887  pred1 0.07084  reg1 3.029  pred2 0.05439  reg2 3.142  (2 s)
+2026-12-16 18:11:20        step 20: rankme h0_L1_k1 38.53, h1_L2_k5 41.40, h2_L3_k10 24.66
+2026-12-16 18:11:20        training took 3 s; evaluating
+2026-12-16 18:11:23  [1/10] ou-B_sigreg seed 0: done in 0.1 min | h0_L1_k1: rankme 37.5, R2 ou0 0.84, ou1 0.27, ou2 -0.01; h1_L2_k5: rankme 39.4, R2 ou0 0.92, ou1 -0.26, ou2 0.35; h2_L3_k10: rankme 22.6, R2 ou0 0.98, ou1 -0.21, ou2 0.53
+2026-12-16 18:11:23  [2/10] ou-A_k5 seed 0: started
+2026-12-16 18:11:23        step 0: rankme h0_L1_k5 58.01, h1_L2_k5 58.62, h2_L3_k5 59.85
+2026-12-16 18:11:24        step 10/20  loss 1.712  pred0 0.5784  pred1 0.5888  pred2 0.5446  (0 s)
+2026-12-16 18:11:24        step 10: rankme h0_L1_k5 31.19, h1_L2_k5 20.59, h2_L3_k5 11.32
+2026-12-16 18:11:24        step 20/20  loss 0.4077  pred0 0.1054  pred1 0.175  pred2 0.1274  (0 s)
+2026-12-16 18:11:24        step 20: rankme h0_L1_k5 26.52, h1_L2_k5 16.75, h2_L3_k5 9.93
+2026-12-16 18:11:24        training took 0 s; evaluating
+2026-12-16 18:11:26  [2/10] ou-A_k5 seed 0: done in 0.0 min | h0_L1_k5: rankme 25.7, R2 ou0 -0.09, ou1 0.35, ou2 0.58; h1_L2_k5: rankme 16.8, R2 ou0 -0.09, ou1 -0.15, ou2 0.62; h2_L3_k5: rankme 9.6, R2 ou0 -0.15, ou1 0.31, ou2 0.77
+2026-12-16 18:11:26  [3/10] ou-B_rev_sigreg seed 0: started
+2026-12-16 18:11:26        step 0: rankme h0_L1_k10 58.01, h1_L2_k5 58.62, h2_L3_k1 59.85
+2026-12-16 18:11:27        step 10/20  loss 2.706  pred0 0.7595  reg0 4.723  pred1 0.3777  reg1 3.862  pred2 0.2984  reg2 4.123  (0 s)
+2026-12-16 18:11:27        step 10: rankme h0_L1_k10 47.42, h1_L2_k5 41.52, h2_L3_k1 23.55
+2026-12-16 18:11:27        step 20/20  loss 1.146  pred0 0.09879  reg0 3.158  pred1 0.07524  reg1 3.025  pred2 0.06955  reg2 2.843  (1 s)
+2026-12-16 18:11:27        step 20: rankme h0_L1_k10 47.81, h1_L2_k5 42.76, h2_L3_k1 17.34
+2026-12-16 18:11:27        training took 1 s; evaluating
+2026-12-16 18:11:29  [3/10] ou-B_rev_sigreg seed 0: done in 0.1 min | h0_L1_k10: rankme 46.5, R2 ou0 0.85, ou1 0.19, ou2 0.06; h1_L2_k5: rankme 40.7, R2 ou0 0.92, ou1 -0.16, ou2 0.24; h2_L3_k1: rankme 15.8, R2 ou0 0.98, ou1 -0.23, ou2 0.34
+2026-12-16 18:11:29  [4/10] ou-base_final_sigreg seed 0: started
+2026-12-16 18:11:29        step 0: rankme h0_L3_k1 59.94
+2026-12-16 18:11:30        step 10/20  loss 0.6727  pred0 0.3059  reg0 3.668  (0 s)
+2026-12-16 18:11:30        step 10: rankme h0_L3_k1 15.81
+2026-12-16 18:11:30        step 20/20  loss 0.3283  pred0 0.07616  reg0 2.522  (0 s)
+2026-12-16 18:11:30        step 20: rankme h0_L3_k1 12.65
+2026-12-16 18:11:30        training took 0 s; evaluating
+2026-12-16 18:11:32  [4/10] ou-base_final_sigreg seed 0: done in 0.0 min | h0_L3_k1: rankme 11.8, R2 ou0 1.00, ou1 -0.18, ou2 -0.16
+2026-12-16 18:11:32  [5/10] ou-B_local seed 0: started
+2026-12-16 18:11:32        step 0: rankme h0_L1_k1 58.01, h1_L2_k5 58.62, h2_L3_k10 59.85
+2026-12-16 18:11:32        step 10/20  loss 1.734  pred0 0.5823  pred1 0.5937  pred2 0.5576  (0 s)
+2026-12-16 18:11:32        step 10: rankme h0_L1_k1 25.41, h1_L2_k5 20.89, h2_L3_k10 11.83
+2026-12-16 18:11:32        step 20/20  loss 0.4588  pred0 0.1154  pred1 0.1897  pred2 0.1537  (0 s)
+2026-12-16 18:11:32        step 20: rankme h0_L1_k1 22.59, h1_L2_k5 17.39, h2_L3_k10 10.54
+2026-12-16 18:11:32        training took 0 s; evaluating
+2026-12-16 18:11:35  [5/10] ou-B_local seed 0: done in 0.0 min | h0_L1_k1: rankme 21.9, R2 ou0 0.06, ou1 0.26, ou2 0.50; h1_L2_k5: rankme 17.3, R2 ou0 -0.18, ou1 0.20, ou2 0.64; h2_L3_k10: rankme 10.2, R2 ou0 -0.14, ou1 -0.02, ou2 0.67
+2026-12-16 18:11:35  [6/10] ou_static-B_sigreg seed 0: started
+2026-12-16 18:11:35        step 0: rankme h0_L1_k1 55.06, h1_L2_k5 56.49, h2_L3_k10 57.47
+2026-12-16 18:11:35        step 10/20  loss 3.021  pred0 0.983  reg0 5.698  pred1 0.3784  reg1 4.034  pred2 0.2756  reg2 4.11  (0 s)
+2026-12-16 18:11:35        step 10: rankme h0_L1_k1 46.01, h1_L2_k5 48.48, h2_L3_k10 37.70
+2026-12-16 18:11:36        step 20/20  loss 1.242  pred0 0.2195  reg0 2.484  pred1 0.1274  reg1 2.836  pred2 0.0452  reg2 3.182  (1 s)
+2026-12-16 18:11:36        step 20: rankme h0_L1_k1 44.56, h1_L2_k5 44.13, h2_L3_k10 29.17
+2026-12-16 18:11:36        training took 1 s; evaluating
+2026-12-16 18:11:38  [6/10] ou_static-B_sigreg seed 0: done in 0.1 min | h0_L1_k1: rankme 30.8, R2 ou0 -0.04, ou1 -0.15, ou2 -0.21; h1_L2_k5: rankme 32.0, R2 ou0 -0.03, ou1 -0.32, ou2 -0.13; h2_L3_k10: rankme 21.7, R2 ou0 -0.01, ou1 -0.71, ou2 -0.14
+2026-12-16 18:11:38  [7/10] ou_static-A_k5 seed 0: started
+2026-12-16 18:11:38        step 0: rankme h0_L1_k5 55.06, h1_L2_k5 56.49, h2_L3_k5 57.47
+2026-12-16 18:11:38        step 10/20  loss 1.812  pred0 0.6149  pred1 0.6268  pred2 0.5699  (0 s)
+2026-12-16 18:11:38        step 10: rankme h0_L1_k5 42.93, h1_L2_k5 34.41, h2_L3_k5 17.76
+2026-12-16 18:11:39        step 20/20  loss 0.5214  pred0 0.1511  pred1 0.2106  pred2 0.1598  (0 s)
+2026-12-16 18:11:39        step 20: rankme h0_L1_k5 41.15, h1_L2_k5 29.64, h2_L3_k5 14.26
+2026-12-16 18:11:39        training took 1 s; evaluating
+2026-12-16 18:11:41  [7/10] ou_static-A_k5 seed 0: done in 0.1 min | h0_L1_k5: rankme 27.2, R2 ou0 -0.04, ou1 -0.48, ou2 -0.24; h1_L2_k5: rankme 20.7, R2 ou0 -0.06, ou1 -0.48, ou2 -0.72; h2_L3_k5: rankme 10.6, R2 ou0 -0.03, ou1 -0.47, ou2 -0.13
+2026-12-16 18:11:41  [8/10] ou_static-B_rev_sigreg seed 0: started
+2026-12-16 18:11:41        step 0: rankme h0_L1_k10 55.06, h1_L2_k5 56.49, h2_L3_k1 57.47
+2026-12-16 18:11:41        step 10/20  loss 3.023  pred0 0.9778  reg0 5.683  pred1 0.3781  reg1 4.037  pred2 0.284  reg2 4.107  (0 s)
+2026-12-16 18:11:42        step 10: rankme h0_L1_k10 46.17, h1_L2_k5 48.87, h2_L3_k1 36.33
+2026-12-16 18:11:42        step 20/20  loss 1.247  pred0 0.219  reg0 2.526  pred1 0.1283  reg1 2.854  pred2 0.04586  reg2 3.158  (0 s)
+2026-12-16 18:11:42        step 20: rankme h0_L1_k10 45.15, h1_L2_k5 44.66, h2_L3_k1 27.91
+2026-12-16 18:11:42        training took 0 s; evaluating
+2026-12-16 18:11:44  [8/10] ou_static-B_rev_sigreg seed 0: done in 0.0 min | h0_L1_k10: rankme 32.1, R2 ou0 -0.04, ou1 -0.16, ou2 -0.22; h1_L2_k5: rankme 32.7, R2 ou0 -0.03, ou1 -0.36, ou2 -0.13; h2_L3_k1: rankme 21.3, R2 ou0 -0.15, ou1 -0.39, ou2 -0.13
+2026-12-16 18:11:44  [9/10] ou_static-base_final_sigreg seed 0: started
+2026-12-16 18:11:44        step 0: rankme h0_L3_k1 57.72
+2026-12-16 18:11:44        step 10/20  loss 0.7221  pred0 0.3065  reg0 4.156  (0 s)
+2026-12-16 18:11:44        step 10: rankme h0_L3_k1 26.42
+2026-12-16 18:11:44        step 20/20  loss 0.357  pred0 0.04357  reg0 3.134  (0 s)
+2026-12-16 18:11:44        step 20: rankme h0_L3_k1 20.22
+2026-12-16 18:11:44        training took 0 s; evaluating
+2026-12-16 18:11:46  [9/10] ou_static-base_final_sigreg seed 0: done in 0.0 min | h0_L3_k1: rankme 17.2, R2 ou0 -0.22, ou1 -0.70, ou2 -0.11
+2026-12-16 18:11:46  [10/10] ou_static-B_local seed 0: started
+2026-12-16 18:11:47        step 0: rankme h0_L1_k1 55.06, h1_L2_k5 56.49, h2_L3_k10 57.47
+2026-12-16 18:11:47        step 10/20  loss 1.806  pred0 0.6106  pred1 0.6226  pred2 0.5731  (0 s)
+2026-12-16 18:11:47        step 10: rankme h0_L1_k1 42.36, h1_L2_k5 37.39, h2_L3_k10 19.02
+2026-12-16 18:11:47        step 20/20  loss 0.5246  pred0 0.1473  pred1 0.2058  pred2 0.1715  (0 s)
+2026-12-16 18:11:47        step 20: rankme h0_L1_k1 41.17, h1_L2_k5 33.34, h2_L3_k10 15.48
+2026-12-16 18:11:47        training took 0 s; evaluating
+2026-12-16 18:11:49  [10/10] ou_static-B_local seed 0: done in 0.0 min | h0_L1_k1: rankme 27.3, R2 ou0 -0.04, ou1 -0.63, ou2 -0.13; h1_L2_k5: rankme 22.2, R2 ou0 -0.04, ou1 -1.18, ou2 -0.13; h2_L3_k10: rankme 11.1, R2 ou0 -0.03, ou1 -0.51, ou2 -0.12
+2026-12-16 18:11:49  finished: 10 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/_smoke/exp4/run.log
