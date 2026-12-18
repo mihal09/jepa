@@ -1,0 +1,70 @@
+2026-12-18 15:31:31  ==== python -m jepalab.run exp6 --smoke
+2026-12-18 15:37:56  ==== python -m jepalab.run exp6 --smoke
+2026-12-18 15:37:56  exp6 (the early race: initial weights, episode order or the regulariser's directions): 8 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-18 15:37:56  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-18 15:37:56  results and logs in /home/michal/jepa/results/_smoke/exp6
+2026-12-18 15:37:56  [1/8] moving-repeat seed 0: started
+2026-12-18 15:38:00        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-18 15:38:01        step 10/20  loss 6.615  pred 0.1117  rollout 5.535  reg 9.686  (3 s)
+2026-12-18 15:38:01        step 10: rankme 19.31, total_std 0.514, sens[agent] 0.74, sens[distractor] 0.37
+2026-12-18 15:38:01        step 20/20  loss 1.252  pred 0.03008  rollout 0.4482  reg 7.737  (3 s)
+2026-12-18 15:38:01        step 20: rankme 16.44, total_std 0.485, sens[agent] 1.05, sens[distractor] 0.00
+2026-12-18 15:38:01        training took 4 s; evaluating
+2026-12-18 15:38:02  [1/8] moving-repeat seed 0: done in 0.1 min | rankme 14.4; total_std 0.447; plan_success 0; sens[agent] 1.05; sens[distractor] 0.00; R2[agent] 0.99; R2[distractor] -0.06
+2026-12-18 15:38:02  [2/8] moving-data0 seed 0: started
+2026-12-18 15:38:02        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-18 15:38:02        step 10/20  loss 6.584  pred 0.1112  rollout 5.512  reg 9.606  (0 s)
+2026-12-18 15:38:02        step 10: rankme 19.44, total_std 0.503, sens[agent] 0.73, sens[distractor] 0.37
+2026-12-18 15:38:03        step 20/20  loss 1.287  pred 0.02964  rollout 0.4635  reg 7.938  (1 s)
+2026-12-18 15:38:03        step 20: rankme 16.57, total_std 0.486, sens[agent] 1.04, sens[distractor] 0.00
+2026-12-18 15:38:03        training took 1 s; evaluating
+2026-12-18 15:38:03  [2/8] moving-data0 seed 0: done in 0.0 min | rankme 14.8; total_std 0.439; plan_success 0; sens[agent] 1.05; sens[distractor] 0.00; R2[agent] 0.99; R2[distractor] -0.06
+2026-12-18 15:38:03  [3/8] moving-data1 seed 0: started
+2026-12-18 15:38:03        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-18 15:38:03        step 10/20  loss 6.72  pred 0.1095  rollout 5.654  reg 9.569  (0 s)
+2026-12-18 15:38:03        step 10: rankme 19.61, total_std 0.501, sens[agent] 0.49, sens[distractor] 0.64
+2026-12-18 15:38:04        step 20/20  loss 1.473  pred 0.02562  rollout 0.4682  reg 9.788  (1 s)
+2026-12-18 15:38:04        step 20: rankme 22.86, total_std 0.374, sens[agent] 0.60, sens[distractor] 0.53
+2026-12-18 15:38:04        training took 1 s; evaluating
+2026-12-18 15:38:04  [3/8] moving-data1 seed 0: done in 0.0 min | rankme 20.8; total_std 0.377; plan_success 0; sens[agent] 0.76; sens[distractor] 0.55; R2[agent] 0.27; R2[distractor] 0.02
+2026-12-18 15:38:04  [4/8] moving-data2 seed 0: started
+2026-12-18 15:38:04        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-18 15:38:04        step 10/20  loss 6.938  pred 0.1191  rollout 5.906  reg 9.129  (0 s)
+2026-12-18 15:38:04        step 10: rankme 20.49, total_std 0.502, sens[agent] 0.28, sens[distractor] 0.80
+2026-12-18 15:38:05        step 20/20  loss 1.402  pred 0.02471  rollout 0.5372  reg 8.405  (1 s)
+2026-12-18 15:38:05        step 20: rankme 24.16, total_std 0.335, sens[agent] 0.31, sens[distractor] 0.77
+2026-12-18 15:38:05        training took 1 s; evaluating
+2026-12-18 15:38:05  [4/8] moving-data2 seed 0: done in 0.0 min | rankme 22.7; total_std 0.33; plan_success 0; sens[agent] 0.37; sens[distractor] 0.89; R2[agent] 0.14; R2[distractor] 0.75
+2026-12-18 15:38:05  [5/8] moving-data3 seed 0: started
+2026-12-18 15:38:05        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-18 15:38:05        step 10/20  loss 6.683  pred 0.1076  rollout 5.613  reg 9.62  (0 s)
+2026-12-18 15:38:05        step 10: rankme 18.81, total_std 0.466, sens[agent] 0.37, sens[distractor] 0.75
+2026-12-18 15:38:05        step 20/20  loss 1.304  pred 0.02131  rollout 0.4284  reg 8.542  (0 s)
+2026-12-18 15:38:05        step 20: rankme 23.36, total_std 0.31, sens[agent] 0.41, sens[distractor] 0.70
+2026-12-18 15:38:05        training took 1 s; evaluating
+2026-12-18 15:38:06  [5/8] moving-data3 seed 0: done in 0.0 min | rankme 20.8; total_std 0.322; plan_success 0; sens[agent] 0.45; sens[distractor] 0.83; R2[agent] 0.02; R2[distractor] 0.65
+2026-12-18 15:38:06  [6/8] moving-noise1 seed 0: started
+2026-12-18 15:38:06        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-18 15:38:06        step 10/20  loss 6.572  pred 0.1106  rollout 5.506  reg 9.553  (0 s)
+2026-12-18 15:38:06        step 10: rankme 19.14, total_std 0.516, sens[agent] 0.73, sens[distractor] 0.38
+2026-12-18 15:38:06        step 20/20  loss 1.255  pred 0.02877  rollout 0.4282  reg 7.983  (0 s)
+2026-12-18 15:38:06        step 20: rankme 16.46, total_std 0.479, sens[agent] 1.04, sens[distractor] 0.00
+2026-12-18 15:38:06        training took 1 s; evaluating
+2026-12-18 15:38:06  [6/8] moving-noise1 seed 0: done in 0.0 min | rankme 14.3; total_std 0.441; plan_success 0.25; sens[agent] 1.05; sens[distractor] 0.00; R2[agent] 0.99; R2[distractor] -0.06
+2026-12-18 15:38:06  [7/8] moving-noise2 seed 0: started
+2026-12-18 15:38:06        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-18 15:38:07        step 10/20  loss 6.573  pred 0.1107  rollout 5.503  reg 9.588  (0 s)
+2026-12-18 15:38:07        step 10: rankme 19.23, total_std 0.504, sens[agent] 0.73, sens[distractor] 0.38
+2026-12-18 15:38:07        step 20/20  loss 1.289  pred 0.02833  rollout 0.4294  reg 8.316  (1 s)
+2026-12-18 15:38:07        step 20: rankme 16.75, total_std 0.47, sens[agent] 1.04, sens[distractor] 0.00
+2026-12-18 15:38:07        training took 1 s; evaluating
+2026-12-18 15:38:07  [7/8] moving-noise2 seed 0: done in 0.0 min | rankme 14.8; total_std 0.431; plan_success 0; sens[agent] 1.06; sens[distractor] 0.00; R2[agent] 0.99; R2[distractor] -0.06
+2026-12-18 15:38:07  [8/8] moving-noise3 seed 0: started
+2026-12-18 15:38:07        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-18 15:38:07        step 10/20  loss 6.613  pred 0.1108  rollout 5.524  reg 9.783  (0 s)
+2026-12-18 15:38:07        step 10: rankme 19.34, total_std 0.515, sens[agent] 0.74, sens[distractor] 0.37
+2026-12-18 15:38:08        step 20/20  loss 1.267  pred 0.02969  rollout 0.4495  reg 7.875  (1 s)
+2026-12-18 15:38:08        step 20: rankme 16.39, total_std 0.481, sens[agent] 1.04, sens[distractor] 0.00
+2026-12-18 15:38:08        training took 1 s; evaluating
+2026-12-18 15:38:08  [8/8] moving-noise3 seed 0: done in 0.0 min | rankme 14.4; total_std 0.44; plan_success 0; sens[agent] 1.05; sens[distractor] 0.00; R2[agent] 0.99; R2[distractor] -0.06
+2026-12-18 15:38:08  finished: 8 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/_smoke/exp6/run.log

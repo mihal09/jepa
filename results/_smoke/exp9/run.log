@@ -1,0 +1,101 @@
+2026-12-18 15:38:31  ==== python -m jepalab.run exp9 --smoke
+2026-12-18 15:38:31  exp9 (the horizon as a filter: one head, one horizon per run): 12 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-18 15:38:31  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-18 15:38:31  results and logs in /home/michal/jepa/results/_smoke/exp9
+2026-12-18 15:38:31  [1/12] full-k1 seed 0: started
+2026-12-18 15:38:33        step 0: rankme h0_L3_k1 60.40
+2026-12-18 15:38:34        step 10/20  loss 0.529  pred0 0.529  (2 s)
+2026-12-18 15:38:34        step 10: rankme h0_L3_k1 11.81
+2026-12-18 15:38:34        step 20/20  loss 0.1255  pred0 0.1255  (2 s)
+2026-12-18 15:38:34        step 20: rankme h0_L3_k1 10.81
+2026-12-18 15:38:34        training took 3 s; evaluating
+2026-12-18 15:38:38  [1/12] full-k1 seed 0: done in 0.1 min | h0_L3_k1: rankme 9.3, R2 ou0 0.17, ou1 -0.11, ou2 -0.24, ou3 0.51
+2026-12-18 15:38:38  [2/12] full-k2 seed 0: started
+2026-12-18 15:38:38        step 0: rankme h0_L3_k2 60.40
+2026-12-18 15:38:38        step 10/20  loss 0.5285  pred0 0.5285  (0 s)
+2026-12-18 15:38:38        step 10: rankme h0_L3_k2 11.47
+2026-12-18 15:38:38        step 20/20  loss 0.1246  pred0 0.1246  (0 s)
+2026-12-18 15:38:38        step 20: rankme h0_L3_k2 10.29
+2026-12-18 15:38:38        training took 0 s; evaluating
+2026-12-18 15:38:41  [2/12] full-k2 seed 0: done in 0.0 min | h0_L3_k2: rankme 8.6, R2 ou0 0.07, ou1 -0.11, ou2 -0.23, ou3 0.61
+2026-12-18 15:38:41  [3/12] full-k3 seed 0: started
+2026-12-18 15:38:41        step 0: rankme h0_L3_k3 60.40
+2026-12-18 15:38:41        step 10/20  loss 0.5287  pred0 0.5287  (0 s)
+2026-12-18 15:38:41        step 10: rankme h0_L3_k3 11.54
+2026-12-18 15:38:41        step 20/20  loss 0.1258  pred0 0.1258  (0 s)
+2026-12-18 15:38:41        step 20: rankme h0_L3_k3 10.21
+2026-12-18 15:38:41        training took 0 s; evaluating
+2026-12-18 15:38:43  [3/12] full-k3 seed 0: done in 0.0 min | h0_L3_k3: rankme 8.6, R2 ou0 -0.02, ou1 -0.11, ou2 -0.21, ou3 0.63
+2026-12-18 15:38:43  [4/12] full-k4 seed 0: started
+2026-12-18 15:38:43        step 0: rankme h0_L3_k4 60.40
+2026-12-18 15:38:44        step 10/20  loss 0.5262  pred0 0.5262  (0 s)
+2026-12-18 15:38:44        step 10: rankme h0_L3_k4 11.32
+2026-12-18 15:38:44        step 20/20  loss 0.1224  pred0 0.1224  (0 s)
+2026-12-18 15:38:44        step 20: rankme h0_L3_k4 10.01
+2026-12-18 15:38:44        training took 1 s; evaluating
+2026-12-18 15:38:46  [4/12] full-k4 seed 0: done in 0.1 min | h0_L3_k4: rankme 8.5, R2 ou0 -0.05, ou1 -0.10, ou2 -0.29, ou3 0.53
+2026-12-18 15:38:46  [5/12] full-k6 seed 0: started
+2026-12-18 15:38:47        step 0: rankme h0_L3_k6 60.40
+2026-12-18 15:38:47        step 10/20  loss 0.5263  pred0 0.5263  (0 s)
+2026-12-18 15:38:47        step 10: rankme h0_L3_k6 11.41
+2026-12-18 15:38:47        step 20/20  loss 0.121  pred0 0.121  (0 s)
+2026-12-18 15:38:47        step 20: rankme h0_L3_k6 10.12
+2026-12-18 15:38:47        training took 1 s; evaluating
+2026-12-18 15:38:50  [5/12] full-k6 seed 0: done in 0.1 min | h0_L3_k6: rankme 9.0, R2 ou0 -0.09, ou1 -0.17, ou2 -0.18, ou3 0.47
+2026-12-18 15:38:50  [6/12] full-k8 seed 0: started
+2026-12-18 15:38:50        step 0: rankme h0_L3_k8 60.40
+2026-12-18 15:38:50        step 10/20  loss 0.5304  pred0 0.5304  (0 s)
+2026-12-18 15:38:50        step 10: rankme h0_L3_k8 12.08
+2026-12-18 15:38:50        step 20/20  loss 0.1238  pred0 0.1238  (0 s)
+2026-12-18 15:38:50        step 20: rankme h0_L3_k8 10.56
+2026-12-18 15:38:50        training took 0 s; evaluating
+2026-12-18 15:38:53  [6/12] full-k8 seed 0: done in 0.1 min | h0_L3_k8: rankme 9.5, R2 ou0 -0.28, ou1 -0.12, ou2 -0.15, ou3 0.34
+2026-12-18 15:38:53  [7/12] full-k12 seed 0: started
+2026-12-18 15:38:53        step 0: rankme h0_L3_k12 60.40
+2026-12-18 15:38:53        step 10/20  loss 0.5338  pred0 0.5338  (0 s)
+2026-12-18 15:38:53        step 10: rankme h0_L3_k12 13.24
+2026-12-18 15:38:53        step 20/20  loss 0.1291  pred0 0.1291  (0 s)
+2026-12-18 15:38:53        step 20: rankme h0_L3_k12 11.24
+2026-12-18 15:38:53        training took 1 s; evaluating
+2026-12-18 15:38:56  [7/12] full-k12 seed 0: done in 0.1 min | h0_L3_k12: rankme 10.4, R2 ou0 -0.04, ou1 -0.03, ou2 -0.10, ou3 0.45
+2026-12-18 15:38:56  [8/12] full-k16 seed 0: started
+2026-12-18 15:38:56        step 0: rankme h0_L3_k16 60.40
+2026-12-18 15:38:56        step 10/20  loss 0.5387  pred0 0.5387  (0 s)
+2026-12-18 15:38:56        step 10: rankme h0_L3_k16 13.09
+2026-12-18 15:38:56        step 20/20  loss 0.1362  pred0 0.1362  (0 s)
+2026-12-18 15:38:56        step 20: rankme h0_L3_k16 11.37
+2026-12-18 15:38:56        training took 0 s; evaluating
+2026-12-18 15:38:59  [8/12] full-k16 seed 0: done in 0.0 min | h0_L3_k16: rankme 10.3, R2 ou0 -0.04, ou1 -0.12, ou2 0.01, ou3 0.42
+2026-12-18 15:38:59  [9/12] full-k20 seed 0: started
+2026-12-18 15:38:59        step 0: rankme h0_L3_k20 60.40
+2026-12-18 15:38:59        step 10/20  loss 0.5542  pred0 0.5542  (0 s)
+2026-12-18 15:38:59        step 10: rankme h0_L3_k20 12.89
+2026-12-18 15:38:59        step 20/20  loss 0.1516  pred0 0.1516  (0 s)
+2026-12-18 15:38:59        step 20: rankme h0_L3_k20 11.22
+2026-12-18 15:38:59        training took 0 s; evaluating
+2026-12-18 15:39:02  [9/12] full-k20 seed 0: done in 0.0 min | h0_L3_k20: rankme 10.6, R2 ou0 -0.18, ou1 -0.11, ou2 0.18, ou3 0.20
+2026-12-18 15:39:02  [10/12] noslow-k8 seed 0: started
+2026-12-18 15:39:02        step 0: rankme h0_L3_k8 59.97
+2026-12-18 15:39:02        step 10/20  loss 0.5318  pred0 0.5318  (0 s)
+2026-12-18 15:39:02        step 10: rankme h0_L3_k8 12.39
+2026-12-18 15:39:02        step 20/20  loss 0.131  pred0 0.131  (0 s)
+2026-12-18 15:39:02        step 20: rankme h0_L3_k8 10.87
+2026-12-18 15:39:02        training took 0 s; evaluating
+2026-12-18 15:39:05  [10/12] noslow-k8 seed 0: done in 0.1 min | h0_L3_k8: rankme 10.4, R2 ou0 -0.08, ou1 -0.23, ou2 0.59
+2026-12-18 15:39:05  [11/12] noslow-k12 seed 0: started
+2026-12-18 15:39:05        step 0: rankme h0_L3_k12 59.97
+2026-12-18 15:39:05        step 10/20  loss 0.5372  pred0 0.5372  (0 s)
+2026-12-18 15:39:05        step 10: rankme h0_L3_k12 12.22
+2026-12-18 15:39:05        step 20/20  loss 0.1292  pred0 0.1292  (0 s)
+2026-12-18 15:39:05        step 20: rankme h0_L3_k12 10.42
+2026-12-18 15:39:05        training took 0 s; evaluating
+2026-12-18 15:39:08  [11/12] noslow-k12 seed 0: done in 0.0 min | h0_L3_k12: rankme 10.0, R2 ou0 -0.06, ou1 -0.14, ou2 0.84
+2026-12-18 15:39:08  [12/12] noslow-k16 seed 0: started
+2026-12-18 15:39:08        step 0: rankme h0_L3_k16 59.97
+2026-12-18 15:39:08        step 10/20  loss 0.5511  pred0 0.5511  (0 s)
+2026-12-18 15:39:08        step 10: rankme h0_L3_k16 12.65
+2026-12-18 15:39:08        step 20/20  loss 0.1385  pred0 0.1385  (0 s)
+2026-12-18 15:39:08        step 20: rankme h0_L3_k16 10.92
+2026-12-18 15:39:08        training took 0 s; evaluating
+2026-12-18 15:39:11  [12/12] noslow-k16 seed 0: done in 0.0 min | h0_L3_k16: rankme 10.3, R2 ou0 0.13, ou1 -0.15, ou2 0.61
+2026-12-18 15:39:11  finished: 12 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/_smoke/exp9/run.log

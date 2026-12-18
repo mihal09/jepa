@@ -1,0 +1,245 @@
+2026-12-18 16:04:57  [5/10] static-restart-at1000 seed 0: started
+2026-12-18 16:04:57        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-18 16:04:59        step 50/6000  loss 5.522  pred 0.09333  rollout 2.84  reg 25.89  (2 s)
+2026-12-18 16:04:59        step 50: rankme 53.21, total_std 0.308, sens[agent] 0.09, sens[background] 0.99
+2026-12-18 16:05:01        step 100/6000  loss 1.036  pred 0.04137  rollout 0.3216  reg 6.734  (4 s)
+2026-12-18 16:05:01        step 100: rankme 23.78, total_std 0.975, sens[agent] 0.00, sens[background] 0.99
+2026-12-18 16:05:03        step 150/6000  loss 0.4377  pred 0.007468  rollout 0.0996  reg 3.306  (6 s)
+2026-12-18 16:05:03        step 150: rankme 23.08, total_std 0.938, sens[agent] 0.00, sens[background] 0.97
+2026-12-18 16:05:05        step 200/6000  loss 0.3662  pred 0.003931  rollout 0.05523  reg 3.071  (8 s)
+2026-12-18 16:05:05        step 200: rankme 23.54, total_std 0.999, sens[agent] 0.00, sens[background] 0.95
+2026-12-18 16:05:07        step 250/6000  loss 0.2959  pred 0.001997  rollout 0.03425  reg 2.596  (10 s)
+2026-12-18 16:05:08        step 250: rankme 26.73, total_std 0.966, sens[agent] 0.00, sens[background] 1.05
+2026-12-18 16:05:10        step 300/6000  loss 0.2532  pred 0.001398  rollout 0.02351  reg 2.283  (12 s)
+2026-12-18 16:05:10        step 300: rankme 27.07, total_std 1, sens[agent] 0.00, sens[background] 1.03
+2026-12-18 16:05:12        step 350/6000  loss 0.2477  pred 0.0008479  rollout 0.01464  reg 2.322  (15 s)
+2026-12-18 16:05:12        step 350: rankme 28.31, total_std 0.99, sens[agent] 0.00, sens[background] 1.05
+2026-12-18 16:05:14        step 400/6000  loss 0.2063  pred 0.0007077  rollout 0.01051  reg 1.951  (17 s)
+2026-12-18 16:05:14        step 400: rankme 30.07, total_std 0.895, sens[agent] 0.00, sens[background] 0.99
+2026-12-18 16:05:16        step 450/6000  loss 0.1859  pred 0.0002519  rollout 0.005961  reg 1.797  (19 s)
+2026-12-18 16:05:16        step 450: rankme 30.78, total_std 0.976, sens[agent] 0.00, sens[background] 0.99
+2026-12-18 16:05:18        step 500/6000  loss 0.1802  pred 0.0001922  rollout 0.00455  reg 1.755  (21 s)
+2026-12-18 16:05:18        step 500: rankme 31.66, total_std 0.971, sens[agent] 0.00, sens[background] 0.97
+2026-12-18 16:05:20        step 550/6000  loss 0.1695  pred 0.0001692  rollout 0.003688  reg 1.657  (23 s)
+2026-12-18 16:05:20        step 550: rankme 32.42, total_std 0.97, sens[agent] 0.00, sens[background] 0.98
+2026-12-18 16:05:22        step 600/6000  loss 0.1639  pred 0.0001369  rollout 0.00301  reg 1.608  (25 s)
+2026-12-18 16:05:22        step 600: rankme 33.99, total_std 0.998, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:05:24        step 650/6000  loss 0.1589  pred 0.0001011  rollout 0.00256  reg 1.563  (27 s)
+2026-12-18 16:05:24        step 650: rankme 34.70, total_std 0.956, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:05:26        step 700/6000  loss 0.1597  pred 0.0001754  rollout 0.002469  reg 1.571  (29 s)
+2026-12-18 16:05:26        step 700: rankme 35.54, total_std 0.978, sens[agent] 0.00, sens[background] 0.99
+2026-12-18 16:05:28        step 750/6000  loss 0.1493  pred 9.617e-05  rollout 0.002001  reg 1.472  (31 s)
+2026-12-18 16:05:28        step 750: rankme 36.28, total_std 0.985, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:05:30        step 800/6000  loss 0.1468  pred 0.0001009  rollout 0.001697  reg 1.45  (33 s)
+2026-12-18 16:05:30        step 800: rankme 37.22, total_std 0.981, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:05:32        step 850/6000  loss 0.1492  pred 7.758e-05  rollout 0.001437  reg 1.477  (35 s)
+2026-12-18 16:05:32        step 850: rankme 37.75, total_std 0.961, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:05:34        step 900/6000  loss 0.1445  pred 8.548e-05  rollout 0.001303  reg 1.431  (37 s)
+2026-12-18 16:05:34        step 900: rankme 37.91, total_std 1, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:05:36        step 950/6000  loss 0.1427  pred 4.157e-05  rollout 0.001031  reg 1.417  (39 s)
+2026-12-18 16:05:36        step 950: rankme 38.95, total_std 1, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:05:38        step 1000/6000  loss 0.1439  pred 0.0001008  rollout 0.001058  reg 1.427  (41 s)
+2026-12-18 16:05:38        step 1000: rankme 39.87, total_std 0.965, sens[agent] 0.00, sens[background] 0.98
+2026-12-18 16:05:38        step 1000: the optimiser starts afresh
+2026-12-18 16:05:40        step 1050/6000  loss 0.1342  pred 5.442e-05  rollout 0.0006577  reg 1.335  (43 s)
+2026-12-18 16:05:40        step 1050: rankme 40.02, total_std 0.975, sens[agent] 0.00, sens[background] 0.98
+2026-12-18 16:05:42        step 1100/6000  loss 0.1277  pred 3.938e-05  rollout 0.000566  reg 1.271  (45 s)
+2026-12-18 16:05:42        step 1100: rankme 40.77, total_std 0.971, sens[agent] 0.00, sens[background] 0.99
+2026-12-18 16:05:44        step 1150/6000  loss 0.1331  pred 5.218e-05  rollout 0.0006576  reg 1.324  (47 s)
+2026-12-18 16:05:44        step 1150: rankme 41.12, total_std 1.01, sens[agent] 0.00, sens[background] 0.99
+2026-12-18 16:05:46        step 1200/6000  loss 0.1329  pred 5.438e-05  rollout 0.0007742  reg 1.321  (49 s)
+2026-12-18 16:05:46        step 1200: rankme 41.15, total_std 1.02, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:05:48        step 1250/6000  loss 0.1351  pred 5.747e-05  rollout 0.0008342  reg 1.342  (51 s)
+2026-12-18 16:05:48        step 1250: rankme 40.89, total_std 1.02, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:05:50        step 1300/6000  loss 0.1427  pred 6.971e-05  rollout 0.001133  reg 1.415  (53 s)
+2026-12-18 16:05:50        step 1300: rankme 41.25, total_std 1.04, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:05:52        step 1350/6000  loss 0.1363  pred 4.806e-05  rollout 0.0005983  reg 1.357  (55 s)
+2026-12-18 16:05:52        step 1350: rankme 41.51, total_std 0.98, sens[agent] 0.00, sens[background] 0.99
+2026-12-18 16:05:54        step 1400/6000  loss 0.1361  pred 7.242e-05  rollout 0.0004881  reg 1.355  (57 s)
+2026-12-18 16:05:54        step 1400: rankme 42.16, total_std 1.01, sens[agent] 0.00, sens[background] 0.98
+2026-12-18 16:05:56        step 1450/6000  loss 0.1337  pred 4.956e-05  rollout 0.0003211  reg 1.333  (59 s)
+2026-12-18 16:05:56        step 1450: rankme 43.30, total_std 1, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:05:58        step 1500/6000  loss 0.1361  pred 4.054e-05  rollout 0.0003044  reg 1.358  (61 s)
+2026-12-18 16:05:58        step 1500: rankme 43.79, total_std 1.03, sens[agent] 0.00, sens[background] 1.02
+2026-12-18 16:06:00        step 1550/6000  loss 0.1353  pred 3.378e-05  rollout 0.0002077  reg 1.351  (63 s)
+2026-12-18 16:06:00        step 1550: rankme 43.53, total_std 1.02, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:06:02        step 1600/6000  loss 0.1347  pred 6.043e-05  rollout 0.0003313  reg 1.343  (65 s)
+2026-12-18 16:06:02        step 1600: rankme 43.54, total_std 0.963, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:04        step 1650/6000  loss 0.1307  pred 5.659e-05  rollout 0.0003106  reg 1.303  (67 s)
+2026-12-18 16:06:04        step 1650: rankme 43.97, total_std 1.04, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:06        step 1700/6000  loss 0.1323  pred 4.37e-05  rollout 0.0002963  reg 1.32  (69 s)
+2026-12-18 16:06:06        step 1700: rankme 44.34, total_std 0.992, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:08        step 1750/6000  loss 0.1306  pred 4.215e-05  rollout 0.0002532  reg 1.303  (71 s)
+2026-12-18 16:06:08        step 1750: rankme 44.85, total_std 0.95, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:10        step 1800/6000  loss 0.1323  pred 6.496e-05  rollout 0.000399  reg 1.318  (73 s)
+2026-12-18 16:06:10        step 1800: rankme 44.78, total_std 0.953, sens[agent] 0.00, sens[background] 1.02
+2026-12-18 16:06:12        step 1850/6000  loss 0.1303  pred 4.595e-05  rollout 0.0002189  reg 1.301  (75 s)
+2026-12-18 16:06:12        step 1850: rankme 44.80, total_std 1.02, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:14        step 1900/6000  loss 0.1287  pred 4.935e-05  rollout 0.000238  reg 1.284  (77 s)
+2026-12-18 16:06:14        step 1900: rankme 45.33, total_std 0.975, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:16        step 1950/6000  loss 0.1236  pred 4.712e-05  rollout 0.0002181  reg 1.234  (79 s)
+2026-12-18 16:06:16        step 1950: rankme 45.60, total_std 0.977, sens[agent] 0.00, sens[background] 1.02
+2026-12-18 16:06:18        step 2000/6000  loss 0.1281  pred 1.953e-05  rollout 0.0001093  reg 1.28  (81 s)
+2026-12-18 16:06:18        step 2000: rankme 46.22, total_std 0.968, sens[agent] 0.00, sens[background] 1.02
+2026-12-18 16:06:20        step 2050/6000  loss 0.1212  pred 3.584e-05  rollout 0.0001837  reg 1.21  (83 s)
+2026-12-18 16:06:20        step 2050: rankme 46.31, total_std 0.946, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:23        step 2100/6000  loss 0.1233  pred 3.431e-05  rollout 0.0001769  reg 1.231  (85 s)
+2026-12-18 16:06:23        step 2100: rankme 46.49, total_std 1, sens[agent] 0.00, sens[background] 1.02
+2026-12-18 16:06:25        step 2150/6000  loss 0.1228  pred 0.0001201  rollout 0.0004988  reg 1.221  (87 s)
+2026-12-18 16:06:25        step 2150: rankme 46.21, total_std 0.967, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:27        step 2200/6000  loss 0.1241  pred 4.378e-05  rollout 0.0002272  reg 1.239  (90 s)
+2026-12-18 16:06:27        step 2200: rankme 46.82, total_std 1.01, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:29        step 2250/6000  loss 0.123  pred 2.551e-05  rollout 0.0001417  reg 1.228  (92 s)
+2026-12-18 16:06:29        step 2250: rankme 46.71, total_std 0.98, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:31        step 2300/6000  loss 0.1283  pred 3.197e-05  rollout 0.0001497  reg 1.281  (94 s)
+2026-12-18 16:06:31        step 2300: rankme 46.90, total_std 0.983, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:06:33        step 2350/6000  loss 0.1256  pred 5.505e-05  rollout 0.0002578  reg 1.252  (96 s)
+2026-12-18 16:06:33        step 2350: rankme 47.15, total_std 0.956, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:35        step 2400/6000  loss 0.1241  pred 2.554e-05  rollout 0.0001364  reg 1.239  (98 s)
+2026-12-18 16:06:35        step 2400: rankme 47.23, total_std 0.97, sens[agent] 0.00, sens[background] 1.02
+2026-12-18 16:06:37        step 2450/6000  loss 0.1212  pred 6.793e-05  rollout 0.0002532  reg 1.209  (100 s)
+2026-12-18 16:06:37        step 2450: rankme 47.14, total_std 1, sens[agent] 0.00, sens[background] 1.02
+2026-12-18 16:06:39        step 2500/6000  loss 0.1204  pred 2.979e-05  rollout 0.0001382  reg 1.202  (102 s)
+2026-12-18 16:06:39        step 2500: rankme 46.71, total_std 0.991, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:41        step 2550/6000  loss 0.1187  pred 1.312e-05  rollout 7.325e-05  reg 1.187  (104 s)
+2026-12-18 16:06:41        step 2550: rankme 47.05, total_std 0.981, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:43        step 2600/6000  loss 0.1219  pred 2.349e-05  rollout 9.007e-05  reg 1.218  (106 s)
+2026-12-18 16:06:43        step 2600: rankme 47.34, total_std 0.978, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:45        step 2650/6000  loss 0.1193  pred 4.59e-05  rollout 0.0001934  reg 1.191  (108 s)
+2026-12-18 16:06:45        step 2650: rankme 47.46, total_std 0.989, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:06:47        step 2700/6000  loss 0.117  pred 1.024e-05  rollout 5.235e-05  reg 1.17  (110 s)
+2026-12-18 16:06:47        step 2700: rankme 47.61, total_std 0.985, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:49        step 2750/6000  loss 0.1191  pred 1.263e-05  rollout 5.076e-05  reg 1.19  (112 s)
+2026-12-18 16:06:49        step 2750: rankme 47.78, total_std 1.01, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:06:51        step 2800/6000  loss 0.1188  pred 2.886e-05  rollout 0.0001128  reg 1.187  (114 s)
+2026-12-18 16:06:51        step 2800: rankme 47.75, total_std 0.983, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:06:53        step 2850/6000  loss 0.116  pred 1.342e-05  rollout 5.459e-05  reg 1.159  (116 s)
+2026-12-18 16:06:53        step 2850: rankme 48.11, total_std 0.97, sens[agent] 0.00, sens[background] 0.99
+2026-12-18 16:06:55        step 2900/6000  loss 0.1157  pred 1.767e-05  rollout 6.368e-05  reg 1.156  (118 s)
+2026-12-18 16:06:55        step 2900: rankme 48.20, total_std 0.975, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:06:57        step 2950/6000  loss 0.117  pred 1.793e-05  rollout 7.357e-05  reg 1.169  (120 s)
+2026-12-18 16:06:57        step 2950: rankme 48.14, total_std 0.979, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:06:59        step 3000/6000  loss 0.1152  pred 3.698e-05  rollout 0.0001629  reg 1.15  (122 s)
+2026-12-18 16:06:59        step 3000: rankme 48.28, total_std 0.974, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:07:01        step 3050/6000  loss 0.1164  pred 2.018e-05  rollout 9.612e-05  reg 1.163  (124 s)
+2026-12-18 16:07:01        step 3050: rankme 48.18, total_std 0.987, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:07:03        step 3100/6000  loss 0.1219  pred 1.495e-05  rollout 5.429e-05  reg 1.218  (126 s)
+2026-12-18 16:07:03        step 3100: rankme 48.37, total_std 0.986, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:07:05        step 3150/6000  loss 0.1151  pred 1.228e-05  rollout 4.007e-05  reg 1.15  (128 s)
+2026-12-18 16:07:05        step 3150: rankme 48.40, total_std 0.994, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:07:07        step 3200/6000  loss 0.1198  pred 1.464e-05  rollout 4.967e-05  reg 1.197  (130 s)
+2026-12-18 16:07:07        step 3200: rankme 48.66, total_std 0.966, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:07:09        step 3250/6000  loss 0.1131  pred 2.82e-05  rollout 0.0001175  reg 1.13  (132 s)
+2026-12-18 16:07:09        step 3250: rankme 48.82, total_std 0.988, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:07:11        step 3300/6000  loss 0.1158  pred 1.078e-05  rollout 4.423e-05  reg 1.158  (134 s)
+2026-12-18 16:07:11        step 3300: rankme 49.01, total_std 0.984, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:07:13        step 3350/6000  loss 0.1175  pred 5.131e-05  rollout 0.0001653  reg 1.173  (136 s)
+2026-12-18 16:07:13        step 3350: rankme 49.12, total_std 0.995, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:07:15        step 3400/6000  loss 0.1186  pred 3.714e-05  rollout 0.0001477  reg 1.184  (138 s)
+2026-12-18 16:07:15        step 3400: rankme 49.17, total_std 0.983, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:07:17        step 3450/6000  loss 0.1108  pred 1.104e-05  rollout 4.43e-05  reg 1.108  (140 s)
+2026-12-18 16:07:17        step 3450: rankme 49.29, total_std 0.98, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:07:19        step 3500/6000  loss 0.1169  pred 2.259e-05  rollout 7.278e-05  reg 1.168  (142 s)
+2026-12-18 16:07:19        step 3500: rankme 49.43, total_std 0.986, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:07:21        step 3550/6000  loss 0.1136  pred 2.127e-05  rollout 8.126e-05  reg 1.135  (144 s)
+2026-12-18 16:07:21        step 3550: rankme 49.56, total_std 0.98, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:07:23        step 3600/6000  loss 0.1136  pred 1.284e-05  rollout 4.692e-05  reg 1.135  (146 s)
+2026-12-18 16:07:23        step 3600: rankme 49.71, total_std 0.987, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:07:25        step 3650/6000  loss 0.114  pred 1.675e-05  rollout 6.387e-05  reg 1.14  (148 s)
+2026-12-18 16:07:25        step 3650: rankme 49.65, total_std 0.991, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:07:28        step 3700/6000  loss 0.117  pred 1.112e-05  rollout 3.816e-05  reg 1.17  (150 s)
+2026-12-18 16:07:28        step 3700: rankme 49.63, total_std 0.98, sens[agent] 0.00, sens[background] 1.02
+2026-12-18 16:07:30        step 3750/6000  loss 0.1097  pred 1.259e-05  rollout 3.712e-05  reg 1.096  (153 s)
+2026-12-18 16:07:30        step 3750: rankme 49.58, total_std 0.99, sens[agent] 0.00, sens[background] 1.02
+2026-12-18 16:07:32        step 3800/6000  loss 0.1136  pred 1.319e-05  rollout 4.757e-05  reg 1.135  (155 s)
+2026-12-18 16:07:32        step 3800: rankme 49.62, total_std 0.992, sens[agent] 0.00, sens[background] 1.02
+2026-12-18 16:07:34        step 3850/6000  loss 0.1127  pred 1.53e-05  rollout 5.506e-05  reg 1.126  (157 s)
+2026-12-18 16:07:34        step 3850: rankme 49.67, total_std 0.99, sens[agent] 0.00, sens[background] 1.02
+2026-12-18 16:07:36        step 3900/6000  loss 0.1143  pred 2.637e-05  rollout 8.153e-05  reg 1.142  (159 s)
+2026-12-18 16:07:36        step 3900: rankme 49.85, total_std 0.98, sens[agent] 0.00, sens[background] 1.02
+2026-12-18 16:07:38        step 3950/6000  loss 0.111  pred 1.558e-05  rollout 6.15e-05  reg 1.11  (161 s)
+2026-12-18 16:07:38        step 3950: rankme 49.74, total_std 0.987, sens[agent] 0.00, sens[background] 1.02
+2026-12-18 16:07:40        step 4000/6000  loss 0.1116  pred 1.866e-05  rollout 5.74e-05  reg 1.115  (163 s)
+2026-12-18 16:07:40        step 4000: rankme 49.71, total_std 0.98, sens[agent] 0.00, sens[background] 1.02
+2026-12-18 16:07:42        step 4050/6000  loss 0.1128  pred 8.992e-06  rollout 3.055e-05  reg 1.128  (165 s)
+2026-12-18 16:07:42        step 4050: rankme 49.69, total_std 0.992, sens[agent] 0.00, sens[background] 1.02
+2026-12-18 16:07:44        step 4100/6000  loss 0.1119  pred 8.2e-06  rollout 2.497e-05  reg 1.119  (167 s)
+2026-12-18 16:07:44        step 4100: rankme 49.72, total_std 0.98, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:07:46        step 4150/6000  loss 0.1149  pred 1.284e-05  rollout 3.793e-05  reg 1.149  (169 s)
+2026-12-18 16:07:46        step 4150: rankme 49.78, total_std 0.981, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:07:48        step 4200/6000  loss 0.1119  pred 5.993e-06  rollout 2.03e-05  reg 1.119  (171 s)
+2026-12-18 16:07:48        step 4200: rankme 49.85, total_std 0.987, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:07:50        step 4250/6000  loss 0.1137  pred 6.74e-06  rollout 1.878e-05  reg 1.137  (173 s)
+2026-12-18 16:07:50        step 4250: rankme 50.01, total_std 0.982, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:07:52        step 4300/6000  loss 0.1154  pred 1.274e-05  rollout 3.502e-05  reg 1.154  (175 s)
+2026-12-18 16:07:52        step 4300: rankme 49.97, total_std 0.973, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:07:54        step 4350/6000  loss 0.1114  pred 9.255e-06  rollout 2.85e-05  reg 1.114  (177 s)
+2026-12-18 16:07:54        step 4350: rankme 49.93, total_std 0.983, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:07:56        step 4400/6000  loss 0.1137  pred 1.904e-05  rollout 5.967e-05  reg 1.137  (179 s)
+2026-12-18 16:07:56        step 4400: rankme 49.80, total_std 0.97, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:07:58        step 4450/6000  loss 0.1115  pred 8.229e-06  rollout 2.734e-05  reg 1.115  (181 s)
+2026-12-18 16:07:58        step 4450: rankme 50.03, total_std 0.979, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:08:00        step 4500/6000  loss 0.1137  pred 1.056e-05  rollout 3.194e-05  reg 1.137  (183 s)
+2026-12-18 16:08:00        step 4500: rankme 50.19, total_std 0.972, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:02        step 4550/6000  loss 0.1125  pred 1.059e-05  rollout 2.782e-05  reg 1.125  (185 s)
+2026-12-18 16:08:02        step 4550: rankme 50.04, total_std 0.984, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:04        step 4600/6000  loss 0.1106  pred 7.022e-06  rollout 1.799e-05  reg 1.106  (187 s)
+2026-12-18 16:08:04        step 4600: rankme 49.97, total_std 0.988, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:06        step 4650/6000  loss 0.1085  pred 5.044e-06  rollout 1.339e-05  reg 1.085  (189 s)
+2026-12-18 16:08:06        step 4650: rankme 49.93, total_std 0.97, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:08        step 4700/6000  loss 0.1121  pred 5.441e-06  rollout 1.302e-05  reg 1.121  (191 s)
+2026-12-18 16:08:08        step 4700: rankme 49.95, total_std 0.996, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:10        step 4750/6000  loss 0.1094  pred 6.348e-06  rollout 1.509e-05  reg 1.094  (193 s)
+2026-12-18 16:08:10        step 4750: rankme 50.05, total_std 0.998, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:12        step 4800/6000  loss 0.1101  pred 7.603e-06  rollout 1.74e-05  reg 1.101  (195 s)
+2026-12-18 16:08:12        step 4800: rankme 49.98, total_std 0.978, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:14        step 4850/6000  loss 0.1109  pred 7.935e-06  rollout 2.164e-05  reg 1.109  (197 s)
+2026-12-18 16:08:14        step 4850: rankme 50.07, total_std 0.983, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:16        step 4900/6000  loss 0.1112  pred 5.914e-06  rollout 1.549e-05  reg 1.112  (199 s)
+2026-12-18 16:08:16        step 4900: rankme 50.08, total_std 0.984, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:18        step 4950/6000  loss 0.1109  pred 5.325e-06  rollout 1.312e-05  reg 1.109  (201 s)
+2026-12-18 16:08:18        step 4950: rankme 50.06, total_std 0.99, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:20        step 5000/6000  loss 0.1085  pred 1.048e-05  rollout 2.521e-05  reg 1.084  (203 s)
+2026-12-18 16:08:20        step 5000: rankme 50.13, total_std 0.994, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:22        step 5050/6000  loss 0.1103  pred 9.396e-06  rollout 2.526e-05  reg 1.102  (205 s)
+2026-12-18 16:08:22        step 5050: rankme 50.13, total_std 0.984, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:08:24        step 5100/6000  loss 0.1107  pred 4.817e-06  rollout 1.134e-05  reg 1.106  (207 s)
+2026-12-18 16:08:24        step 5100: rankme 50.09, total_std 0.985, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:26        step 5150/6000  loss 0.1111  pred 5.727e-06  rollout 1.388e-05  reg 1.111  (209 s)
+2026-12-18 16:08:26        step 5150: rankme 50.14, total_std 0.986, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:08:28        step 5200/6000  loss 0.1088  pred 4.977e-06  rollout 1.167e-05  reg 1.088  (211 s)
+2026-12-18 16:08:28        step 5200: rankme 50.10, total_std 0.98, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:08:30        step 5250/6000  loss 0.1104  pred 4.618e-06  rollout 1.082e-05  reg 1.104  (213 s)
+2026-12-18 16:08:30        step 5250: rankme 50.10, total_std 0.993, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:08:32        step 5300/6000  loss 0.1113  pred 6.197e-06  rollout 1.497e-05  reg 1.112  (215 s)
+2026-12-18 16:08:32        step 5300: rankme 50.14, total_std 0.978, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:08:34        step 5350/6000  loss 0.1097  pred 7.514e-06  rollout 1.781e-05  reg 1.096  (217 s)
+2026-12-18 16:08:34        step 5350: rankme 50.13, total_std 0.973, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:08:36        step 5400/6000  loss 0.1099  pred 1.042e-05  rollout 2.557e-05  reg 1.098  (219 s)
+2026-12-18 16:08:36        step 5400: rankme 50.11, total_std 0.986, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:08:38        step 5450/6000  loss 0.1076  pred 5.306e-06  rollout 1.145e-05  reg 1.076  (221 s)
+2026-12-18 16:08:38        step 5450: rankme 50.16, total_std 0.984, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:08:40        step 5500/6000  loss 0.1092  pred 4.674e-06  rollout 1.019e-05  reg 1.092  (223 s)
+2026-12-18 16:08:40        step 5500: rankme 50.12, total_std 0.983, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:42        step 5550/6000  loss 0.1091  pred 4.508e-06  rollout 9.957e-06  reg 1.09  (225 s)
+2026-12-18 16:08:42        step 5550: rankme 50.22, total_std 0.987, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:44        step 5600/6000  loss 0.109  pred 4.089e-06  rollout 9.168e-06  reg 1.09  (227 s)
+2026-12-18 16:08:44        step 5600: rankme 50.19, total_std 0.983, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:08:46        step 5650/6000  loss 0.1075  pred 4.39e-06  rollout 1.011e-05  reg 1.074  (229 s)
+2026-12-18 16:08:46        step 5650: rankme 50.22, total_std 0.993, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:08:48        step 5700/6000  loss 0.1109  pred 4.276e-06  rollout 9.404e-06  reg 1.109  (231 s)
+2026-12-18 16:08:48        step 5700: rankme 50.23, total_std 0.985, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:50        step 5750/6000  loss 0.1087  pred 4.958e-06  rollout 1.124e-05  reg 1.087  (233 s)
+2026-12-18 16:08:50        step 5750: rankme 50.22, total_std 0.984, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:52        step 5800/6000  loss 0.1106  pred 7.894e-06  rollout 1.851e-05  reg 1.105  (235 s)
+2026-12-18 16:08:52        step 5800: rankme 50.30, total_std 0.982, sens[agent] 0.00, sens[background] 1.01
+2026-12-18 16:08:54        step 5850/6000  loss 0.1065  pred 9.089e-06  rollout 2.258e-05  reg 1.064  (237 s)
+2026-12-18 16:08:54        step 5850: rankme 50.23, total_std 0.984, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:08:57        step 5900/6000  loss 0.1085  pred 6.09e-06  rollout 1.458e-05  reg 1.085  (239 s)
+2026-12-18 16:08:57        step 5900: rankme 50.21, total_std 0.982, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:08:59        step 5950/6000  loss 0.1063  pred 8.808e-06  rollout 2.31e-05  reg 1.063  (241 s)
+2026-12-18 16:08:59        step 5950: rankme 50.16, total_std 0.989, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:09:01        step 6000/6000  loss 0.1098  pred 1.309e-05  rollout 3.522e-05  reg 1.097  (244 s)
+2026-12-18 16:09:01        step 6000: rankme 50.17, total_std 0.983, sens[agent] 0.00, sens[background] 1.00
+2026-12-18 16:09:01        training took 244 s; evaluating
+2026-12-18 16:09:03  [5/10] static-restart-at1000 seed 0: done in 4.1 min | rankme 62.2; total_std 0.984; plan_success 0.0781; sens[agent] 0.00; sens[background] 0.99; R2[agent] -0.01

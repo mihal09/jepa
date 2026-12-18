@@ -1,0 +1,8 @@
+2026-12-18 15:38:43  [4/12] full-k4 seed 0: started
+2026-12-18 15:38:43        step 0: rankme h0_L3_k4 60.40
+2026-12-18 15:38:44        step 10/20  loss 0.5262  pred0 0.5262  (0 s)
+2026-12-18 15:38:44        step 10: rankme h0_L3_k4 11.32
+2026-12-18 15:38:44        step 20/20  loss 0.1224  pred0 0.1224  (0 s)
+2026-12-18 15:38:44        step 20: rankme h0_L3_k4 10.01
+2026-12-18 15:38:44        training took 1 s; evaluating
+2026-12-18 15:38:46  [4/12] full-k4 seed 0: done in 0.1 min | h0_L3_k4: rankme 8.5, R2 ou0 -0.05, ou1 -0.10, ou2 -0.29, ou3 0.53

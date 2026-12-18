@@ -1,0 +1,11 @@
+2026-12-18 15:38:17  [7/10] moving-idm-first seed 0: started
+2026-12-18 15:38:17        priming: 8 steps on the anchors alone
+2026-12-18 15:38:17        step 8/8  loss 0.4941  idm 0.4941  (0 s)
+2026-12-18 15:38:17        primed; the run proper starts with a fresh optimiser
+2026-12-18 15:38:17        step 0: rankme 23.10, total_std 0.519, sens[agent] 0.31, sens[distractor] 0.78
+2026-12-18 15:38:18        step 10/20  loss 6.272  pred 0.09941  rollout 4.794  reg 10.21  idm 0.3581  (0 s)
+2026-12-18 15:38:18        step 10: rankme 14.30, total_std 0.623, sens[agent] 1.03, sens[distractor] 0.00
+2026-12-18 15:38:18        step 20/20  loss 1.396  pred 0.02774  rollout 0.4206  reg 6.117  idm 0.3357  (0 s)
+2026-12-18 15:38:18        step 20: rankme 15.33, total_std 0.431, sens[agent] 0.97, sens[distractor] 0.00
+2026-12-18 15:38:18        training took 1 s; evaluating
+2026-12-18 15:38:18  [7/10] moving-idm-first seed 0: done in 0.0 min | rankme 12.7; total_std 0.404; plan_success 0; sens[agent] 1.06; sens[distractor] 0.00; R2[agent] 1.00; R2[distractor] -0.07

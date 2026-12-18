@@ -1,0 +1,9 @@
+2026-12-18 15:38:15  [4/10] static-idm100-at1000 seed 0: started
+2026-12-18 15:38:15        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-18 15:38:15        step 8: the optimiser starts afresh
+2026-12-18 15:38:15        step 10/20  loss 18.3  pred 0.08402  rollout 5.959  reg 13.93  idm 0.4451  (0 s)
+2026-12-18 15:38:15        step 10: rankme 15.54, total_std 0.18, sens[agent] 0.02, sens[background] 1.06
+2026-12-18 15:38:15        step 20/20  loss 43.34  pred 0.01016  rollout 0.628  reg 18.73  idm 0.4083  (1 s)
+2026-12-18 15:38:16        step 20: rankme 12.84, total_std 0.363, sens[agent] 0.01, sens[background] 1.07
+2026-12-18 15:38:16        training took 1 s; evaluating
+2026-12-18 15:38:16  [4/10] static-idm100-at1000 seed 0: done in 0.0 min | rankme 7.67; total_std 0.287; plan_success 0; sens[agent] 0.01; sens[background] 1.07; R2[agent] -0.10

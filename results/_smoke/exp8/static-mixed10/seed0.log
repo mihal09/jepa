@@ -1,0 +1,8 @@
+2026-12-18 15:38:22  [1/6] static-mixed10 seed 0: started
+2026-12-18 15:38:24        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-18 15:38:25        step 10/20  loss 7.216  pred 0.08242  rollout 5.843  reg 12.91  (2 s)
+2026-12-18 15:38:25        step 10: rankme 15.72, total_std 0.15, sens[agent] 0.03, sens[background] 1.03
+2026-12-18 15:38:25        step 20/20  loss 1.264  pred 0.006515  rollout 0.2202  reg 10.38  (2 s)
+2026-12-18 15:38:25        step 20: rankme 14.65, total_std 0.302, sens[agent] 0.02, sens[background] 1.07
+2026-12-18 15:38:25        training took 3 s; evaluating
+2026-12-18 15:38:26  [1/6] static-mixed10 seed 0: done in 0.1 min | rankme 7.57; total_std 0.297; plan_success 0.25; sens[agent] 0.02; sens[background] 1.17; R2[agent] -0.10

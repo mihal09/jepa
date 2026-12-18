@@ -1,0 +1,8 @@
+2026-12-18 15:38:53  [7/12] full-k12 seed 0: started
+2026-12-18 15:38:53        step 0: rankme h0_L3_k12 60.40
+2026-12-18 15:38:53        step 10/20  loss 0.5338  pred0 0.5338  (0 s)
+2026-12-18 15:38:53        step 10: rankme h0_L3_k12 13.24
+2026-12-18 15:38:53        step 20/20  loss 0.1291  pred0 0.1291  (0 s)
+2026-12-18 15:38:53        step 20: rankme h0_L3_k12 11.24
+2026-12-18 15:38:53        training took 1 s; evaluating
+2026-12-18 15:38:56  [7/12] full-k12 seed 0: done in 0.1 min | h0_L3_k12: rankme 10.4, R2 ou0 -0.04, ou1 -0.03, ou2 -0.10, ou3 0.45

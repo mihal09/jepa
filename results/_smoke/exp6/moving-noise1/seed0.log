@@ -1,0 +1,8 @@
+2026-12-18 15:38:06  [6/8] moving-noise1 seed 0: started
+2026-12-18 15:38:06        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-18 15:38:06        step 10/20  loss 6.572  pred 0.1106  rollout 5.506  reg 9.553  (0 s)
+2026-12-18 15:38:06        step 10: rankme 19.14, total_std 0.516, sens[agent] 0.73, sens[distractor] 0.38
+2026-12-18 15:38:06        step 20/20  loss 1.255  pred 0.02877  rollout 0.4282  reg 7.983  (0 s)
+2026-12-18 15:38:06        step 20: rankme 16.46, total_std 0.479, sens[agent] 1.04, sens[distractor] 0.00
+2026-12-18 15:38:06        training took 1 s; evaluating
+2026-12-18 15:38:06  [6/8] moving-noise1 seed 0: done in 0.0 min | rankme 14.3; total_std 0.441; plan_success 0.25; sens[agent] 1.05; sens[distractor] 0.00; R2[agent] 0.99; R2[distractor] -0.06

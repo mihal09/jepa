@@ -1,0 +1,8 @@
+2026-12-18 15:38:28  [5/6] walls-mixed50 seed 0: started
+2026-12-18 15:38:28        step 0: rankme 56.54, total_std 0.273, sens[agent] 0.51, sens[wall] 0.75
+2026-12-18 15:38:28        step 10/20  loss 6.191  pred 0.09031  rollout 5.311  reg 7.899  (0 s)
+2026-12-18 15:38:28        step 10: rankme 13.61, total_std 0.463, sens[agent] 0.32, sens[wall] 0.86
+2026-12-18 15:38:29        step 20/20  loss 1.048  pred 0.009938  rollout 0.2051  reg 8.334  (1 s)
+2026-12-18 15:38:29        step 20: rankme 9.37, total_std 0.655, sens[agent] 0.19, sens[wall] 0.93
+2026-12-18 15:38:29        training took 1 s; evaluating
+2026-12-18 15:38:29  [5/6] walls-mixed50 seed 0: done in 0.0 min | rankme 6.08; total_std 0.774; plan_success 0; sens[agent] 0.19; sens[wall] 0.66; R2[agent] 0.11; R2[wall] 0.30

@@ -1,0 +1,197 @@
+{
+ "kind": "flat",
+ "config": {
+  "world": {
+   "size": 32,
+   "T": 16,
+   "agent": true,
+   "agent_step": 0.08,
+   "background": "static",
+   "bg_strength": 0.5,
+   "bg_res": 8,
+   "distractor": false,
+   "distractor_speed": 0.06,
+   "stochastic": false,
+   "stoch_sigma": 0.06,
+   "walls": false,
+   "door_half": 0.12,
+   "ou_taus": [],
+   "ou_std": 0.2,
+   "reward": "goal",
+   "margin": 0.08
+  },
+  "objective": "jepa",
+  "dim": 64,
+  "width": 32,
+  "pred_kind": "det",
+  "pred_hidden": 512,
+  "pred_residual": true,
+  "latent_dim": 8,
+  "use_actions": true,
+  "onestep_w": 1.0,
+  "rollout_w": 1.0,
+  "nll_beta": 0.0,
+  "kl_w": 0.01,
+  "reg_kind": "sigreg",
+  "reg_mode": "batch",
+  "reg_mix": 0.5,
+  "reg_w": 0.1,
+  "var_w": 16.0,
+  "cov_w": 8.0,
+  "adapt_repr": false,
+  "target": "online",
+  "ema_start": 0.99,
+  "idm_w": 1.0,
+  "reward_w": 0.0,
+  "receptor_w": 0.0,
+  "tdisc_w": 0.0,
+  "tdisc_gap": 4,
+  "reward_scale": 5.0,
+  "prime_steps": 8,
+  "prime_only": false,
+  "anchor_start": 0,
+  "posthoc": false,
+  "posthoc_steps": 10,
+  "steps": 20,
+  "batch": 8,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "warmup": 2,
+  "grad_clip": 1.0,
+  "probe_train_eps": 25,
+  "probe_test_eps": 15,
+  "mlp_probe_steps": 20,
+  "plan": true,
+  "plan_episodes": 4,
+  "log_every": 10,
+  "track_every": 10,
+  "seed": 0,
+  "data_seed": -1,
+  "noise_seed": -1
+ },
+ "device": "cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32",
+ "train_seconds": 0.7604548931121826,
+ "diverged": false,
+ "metrics": {
+  "total_std": 0.4662153802905248,
+  "rankme": 10.49065051921854,
+  "part_ratio": 2.291198439072386,
+  "static_frac": 1.0010410444078892,
+  "static_frac_truth": {
+   "agent": 1.0064896978608222
+  },
+  "sens": {
+   "agent": 0.3978231914950966,
+   "background": 0.7663526062048144
+  },
+  "lin_r2": {
+   "agent": -1.1149412793122058
+  },
+  "within_r2": {
+   "agent": -0.015332911679780237
+  },
+  "mlp_r2": {
+   "agent": -0.5515059284895789
+  },
+  "bg_explains_z": -0.003813260243956229,
+  "rollout_r2": {
+   "agent@1": -2.4883843384783297,
+   "agent@4": -4.047823724433391,
+   "agent@15": -16.315124742400272
+  },
+  "copy_r2": {
+   "agent@1": -0.9393984105088629,
+   "agent@4": -1.0214846862303646,
+   "agent@15": -0.9714356201976695
+  },
+  "rollout_skill": {
+   "agent@1": -0.7986940277851631,
+   "agent@4": -1.4970872937190038,
+   "agent@15": -7.783002886325114
+  },
+  "plan_success": 0.0,
+  "plan_final_dist": 0.43718719482421875,
+  "plan_start_dist": 0.26843753457069397
+ },
+ "track": [
+  {
+   "step": -8,
+   "total_std": 0.26772934106116986,
+   "rankme": 54.961380743411425,
+   "part_ratio": 32.48077333345728,
+   "sens": {
+    "agent": 0.11463473498093217,
+    "background": 0.9900887352200136
+   }
+  },
+  {
+   "step": 0,
+   "total_std": 0.08794648426627653,
+   "rankme": 39.91912075833646,
+   "part_ratio": 5.627302080890391,
+   "sens": {
+    "agent": 0.1453675318566229,
+    "background": 0.9482453670341073
+   }
+  },
+  {
+   "step": 10,
+   "total_std": 0.5775937755482294,
+   "rankme": 13.691340558144635,
+   "part_ratio": 1.9926195790664292,
+   "sens": {
+    "agent": 0.2683318088035161,
+    "background": 0.969878227274283
+   }
+  },
+  {
+   "step": 20,
+   "total_std": 0.4622152073246747,
+   "rankme": 14.431580641359137,
+   "part_ratio": 2.6201535609606212,
+   "sens": {
+    "agent": 0.18227649003260013,
+    "background": 1.0179635074742133
+   }
+  }
+ ],
+ "history": [
+  {
+   "step": 10,
+   "loss": 5.734555053710937,
+   "pred": 0.0548744797706604,
+   "rollout": 3.8421695709228514,
+   "reg": 14.73984375,
+   "idm": 0.3635266780853271
+  },
+  {
+   "step": 20,
+   "loss": 1.4458683013916016,
+   "pred": 0.02213061898946762,
+   "rollout": 0.44234523773193357,
+   "reg": 6.277284240722656,
+   "idm": 0.3536639451980591
+  }
+ ],
+ "prime_history": [
+  {
+   "step": 8,
+   "loss": 0.5166123509407043,
+   "idm": 0.5166123509407043
+  }
+ ],
+ "posthoc_history": [],
+ "experiment": "exp7",
+ "condition": "static-idm-first",
+ "order": 1,
+ "seed": 0,
+ "smoke": true,
+ "meta": {
+  "started": "2026-12-18T15:38:13+01:00",
+  "finished": "2026-12-18T15:38:14+01:00",
+  "command": "python -m jepalab.run exp7 --smoke",
+  "torch": "2.15.0+cu132",
+  "python": "3.12.12",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+ }
+}

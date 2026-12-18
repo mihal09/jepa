@@ -1605,3 +1605,100 @@
 2026-12-18 14:57:58        training took 266 s; evaluating
 2026-12-18 14:58:13  [15/15] ou-B_sigreg seed 3: done in 4.7 min | h0_L1_k1: rankme 21.8, R2 ou0 0.00, ou1 -0.00, ou2 1.00; h1_L2_k5: rankme 35.9, R2 ou0 0.00, ou1 -0.00, ou2 1.00; h2_L3_k10: rankme 41.5, R2 ou0 0.00, ou1 -0.00, ou2 1.00
 2026-12-18 14:58:13  finished: 15 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/exp4/run.log
+2026-12-18 15:39:12  ==== python -m jepalab.run exp4 --seeds 0 --only ou-base_final_sigreg ou-B_rev_sigreg
+2026-12-18 15:39:12  exp4 (hierarchical prediction: levels and horizons): 2 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-18 15:39:12  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-18 15:39:12  results and logs in /home/michal/jepa/results/exp4
+2026-12-18 15:39:12  [1/2] ou-B_rev_sigreg seed 0: started
+2026-12-18 15:39:14        step 0: rankme h0_L1_k10 58.01, h1_L2_k5 58.62, h2_L3_k1 59.85
+2026-12-18 15:39:25        step 200/6000  loss 2.358  pred0 0.4455  reg0 4.39  pred1 0.3653  reg1 4.479  pred2 0.2258  reg2 4.349  (12 s)
+2026-12-18 15:39:34        step 400/6000  loss 1.841  pred0 0.414  reg0 3.387  pred1 0.3167  reg1 3.431  pred2 0.1549  reg2 2.732  (21 s)
+2026-12-18 15:39:38        step 500: rankme h0_L1_k10 38.22, h1_L2_k5 28.69, h2_L3_k1 19.51
+2026-12-18 15:39:43        step 600/6000  loss 1.777  pred0 0.4082  reg0 3.268  pred1 0.3083  reg1 3.301  pred2 0.1494  reg2 2.545  (30 s)
+2026-12-18 15:39:52        step 800/6000  loss 1.763  pred0 0.4117  reg0 3.168  pred1 0.3122  reg1 3.219  pred2 0.1497  reg2 2.506  (38 s)
+2026-12-18 15:40:00        step 1000/6000  loss 1.742  pred0 0.4061  reg0 3.17  pred1 0.307  reg1 3.204  pred2 0.1444  reg2 2.47  (47 s)
+2026-12-18 15:40:00        step 1000: rankme h0_L1_k10 43.04, h1_L2_k5 31.14, h2_L3_k1 19.54
+2026-12-18 15:40:09        step 1200/6000  loss 1.739  pred0 0.4078  reg0 3.134  pred1 0.3093  reg1 3.176  pred2 0.1463  reg2 2.449  (56 s)
+2026-12-18 15:40:18        step 1400/6000  loss 1.752  pred0 0.4102  reg0 3.143  pred1 0.3131  reg1 3.205  pred2 0.1468  reg2 2.467  (64 s)
+2026-12-18 15:40:22        step 1500: rankme h0_L1_k10 45.86, h1_L2_k5 32.97, h2_L3_k1 19.71
+2026-12-18 15:40:26        step 1600/6000  loss 1.729  pred0 0.4096  reg0 3.094  pred1 0.3102  reg1 3.124  pred2 0.1463  reg2 2.41  (73 s)
+2026-12-18 15:40:35        step 1800/6000  loss 1.73  pred0 0.4092  reg0 3.097  pred1 0.3096  reg1 3.15  pred2 0.144  reg2 2.423  (82 s)
+2026-12-18 15:40:44        step 2000/6000  loss 1.73  pred0 0.4087  reg0 3.091  pred1 0.3102  reg1 3.144  pred2 0.1452  reg2 2.426  (91 s)
+2026-12-18 15:40:44        step 2000: rankme h0_L1_k10 47.61, h1_L2_k5 35.39, h2_L3_k1 19.79
+2026-12-18 15:40:53        step 2200/6000  loss 1.719  pred0 0.4073  reg0 3.084  pred1 0.3086  reg1 3.118  pred2 0.1437  reg2 2.392  (99 s)
+2026-12-18 15:41:01        step 2400/6000  loss 1.718  pred0 0.4079  reg0 3.063  pred1 0.3071  reg1 3.116  pred2 0.1449  reg2 2.399  (108 s)
+2026-12-18 15:41:06        step 2500: rankme h0_L1_k10 49.11, h1_L2_k5 35.41, h2_L3_k1 19.84
+2026-12-18 15:41:10        step 2600/6000  loss 1.714  pred0 0.406  reg0 3.065  pred1 0.307  reg1 3.115  pred2 0.1433  reg2 2.394  (117 s)
+2026-12-18 15:41:19        step 2800/6000  loss 1.711  pred0 0.4048  reg0 3.074  pred1 0.3072  reg1 3.111  pred2 0.1424  reg2 2.387  (126 s)
+2026-12-18 15:41:27        step 3000/6000  loss 1.71  pred0 0.4083  reg0 3.036  pred1 0.3074  reg1 3.104  pred2 0.1427  reg2 2.377  (134 s)
+2026-12-18 15:41:27        step 3000: rankme h0_L1_k10 50.11, h1_L2_k5 36.11, h2_L3_k1 19.74
+2026-12-18 15:41:36        step 3200/6000  loss 1.704  pred0 0.4039  reg0 3.042  pred1 0.3067  reg1 3.095  pred2 0.1419  reg2 2.382  (143 s)
+2026-12-18 15:41:45        step 3400/6000  loss 1.695  pred0 0.4022  reg0 3.037  pred1 0.3041  reg1 3.076  pred2 0.1415  reg2 2.355  (152 s)
+2026-12-18 15:41:49        step 3500: rankme h0_L1_k10 50.15, h1_L2_k5 35.99, h2_L3_k1 19.48
+2026-12-18 15:41:54        step 3600/6000  loss 1.702  pred0 0.4053  reg0 3.048  pred1 0.3039  reg1 3.098  pred2 0.1428  reg2 2.359  (161 s)
+2026-12-18 15:42:02        step 3800/6000  loss 1.708  pred0 0.4097  reg0 3.023  pred1 0.3076  reg1 3.087  pred2 0.1434  reg2 2.363  (169 s)
+2026-12-18 15:42:11        step 4000/6000  loss 1.697  pred0 0.4042  reg0 3.016  pred1 0.305  reg1 3.068  pred2 0.142  reg2 2.377  (178 s)
+2026-12-18 15:42:11        step 4000: rankme h0_L1_k10 51.16, h1_L2_k5 37.34, h2_L3_k1 19.59
+2026-12-18 15:42:20        step 4200/6000  loss 1.703  pred0 0.4035  reg0 3.044  pred1 0.3042  reg1 3.105  pred2 0.1428  reg2 2.376  (187 s)
+2026-12-18 15:42:29        step 4400/6000  loss 1.706  pred0 0.4053  reg0 3.037  pred1 0.3056  reg1 3.109  pred2 0.1418  reg2 2.389  (196 s)
+2026-12-18 15:42:33        step 4500: rankme h0_L1_k10 52.16, h1_L2_k5 38.00, h2_L3_k1 19.69
+2026-12-18 15:42:37        step 4600/6000  loss 1.703  pred0 0.4062  reg0 3.031  pred1 0.3049  reg1 3.104  pred2 0.1414  reg2 2.375  (204 s)
+2026-12-18 15:42:46        step 4800/6000  loss 1.693  pred0 0.4049  reg0 3.001  pred1 0.306  reg1 3.059  pred2 0.1413  reg2 2.343  (213 s)
+2026-12-18 15:42:55        step 5000/6000  loss 1.694  pred0 0.4029  reg0 3.028  pred1 0.3042  reg1 3.078  pred2 0.1418  reg2 2.345  (222 s)
+2026-12-18 15:42:55        step 5000: rankme h0_L1_k10 52.10, h1_L2_k5 38.17, h2_L3_k1 19.63
+2026-12-18 15:43:03        step 5200/6000  loss 1.696  pred0 0.4035  reg0 3.036  pred1 0.3033  reg1 3.096  pred2 0.1409  reg2 2.355  (230 s)
+2026-12-18 15:43:12        step 5400/6000  loss 1.686  pred0 0.4039  reg0 2.982  pred1 0.306  reg1 3.03  pred2 0.142  reg2 2.335  (239 s)
+2026-12-18 15:43:17        step 5500: rankme h0_L1_k10 52.18, h1_L2_k5 38.07, h2_L3_k1 19.49
+2026-12-18 15:43:21        step 5600/6000  loss 1.691  pred0 0.4014  reg0 3.03  pred1 0.3009  reg1 3.089  pred2 0.1407  reg2 2.359  (248 s)
+2026-12-18 15:43:30        step 5800/6000  loss 1.693  pred0 0.4054  reg0 3.005  pred1 0.3058  reg1 3.049  pred2 0.142  reg2 2.341  (257 s)
+2026-12-18 15:43:38        step 6000/6000  loss 1.69  pred0 0.4025  reg0 3.02  pred1 0.3015  reg1 3.083  pred2 0.1404  reg2 2.353  (265 s)
+2026-12-18 15:43:38        step 6000: rankme h0_L1_k10 52.50, h1_L2_k5 37.86, h2_L3_k1 19.40
+2026-12-18 15:43:38        training took 266 s; evaluating
+2026-12-18 15:43:54  [1/2] ou-B_rev_sigreg seed 0: done in 4.7 min | h0_L1_k10: rankme 52.2, R2 ou0 -0.01, ou1 0.00, ou2 1.00; h1_L2_k5: rankme 37.0, R2 ou0 -0.01, ou1 -0.00, ou2 1.00; h2_L3_k1: rankme 19.9, R2 ou0 -0.01, ou1 0.00, ou2 1.00
+2026-12-18 15:43:54  [2/2] ou-base_final_sigreg seed 0: started
+2026-12-18 15:43:55        step 0: rankme h0_L3_k1 59.94
+2026-12-18 15:44:03        step 200/6000  loss 0.6669  pred0 0.232  reg0 4.349  (8 s)
+2026-12-18 15:44:11        step 400/6000  loss 0.4264  pred0 0.1538  reg0 2.727  (16 s)
+2026-12-18 15:44:15        step 500: rankme h0_L3_k1 19.14
+2026-12-18 15:44:19        step 600/6000  loss 0.3961  pred0 0.1453  reg0 2.508  (25 s)
+2026-12-18 15:44:27        step 800/6000  loss 0.3968  pred0 0.1469  reg0 2.499  (32 s)
+2026-12-18 15:44:35        step 1000/6000  loss 0.39  pred0 0.1436  reg0 2.464  (41 s)
+2026-12-18 15:44:35        step 1000: rankme h0_L3_k1 19.11
+2026-12-18 15:44:43        step 1200/6000  loss 0.3891  pred0 0.1443  reg0 2.448  (49 s)
+2026-12-18 15:44:51        step 1400/6000  loss 0.3924  pred0 0.1448  reg0 2.476  (57 s)
+2026-12-18 15:44:55        step 1500: rankme h0_L3_k1 18.90
+2026-12-18 15:44:59        step 1600/6000  loss 0.3881  pred0 0.1444  reg0 2.437  (65 s)
+2026-12-18 15:45:07        step 1800/6000  loss 0.3861  pred0 0.1435  reg0 2.426  (73 s)
+2026-12-18 15:45:15        step 2000/6000  loss 0.3869  pred0 0.1447  reg0 2.422  (81 s)
+2026-12-18 15:45:15        step 2000: rankme h0_L3_k1 18.84
+2026-12-18 15:45:23        step 2200/6000  loss 0.385  pred0 0.1443  reg0 2.407  (89 s)
+2026-12-18 15:45:32        step 2400/6000  loss 0.3839  pred0 0.1441  reg0 2.398  (97 s)
+2026-12-18 15:45:36        step 2500: rankme h0_L3_k1 18.78
+2026-12-18 15:45:39        step 2600/6000  loss 0.3823  pred0 0.1419  reg0 2.404  (105 s)
+2026-12-18 15:45:47        step 2800/6000  loss 0.3816  pred0 0.1421  reg0 2.395  (113 s)
+2026-12-18 15:45:56        step 3000/6000  loss 0.3803  pred0 0.1421  reg0 2.382  (121 s)
+2026-12-18 15:45:56        step 3000: rankme h0_L3_k1 18.77
+2026-12-18 15:46:04        step 3200/6000  loss 0.3815  pred0 0.1424  reg0 2.391  (129 s)
+2026-12-18 15:46:12        step 3400/6000  loss 0.3762  pred0 0.1411  reg0 2.351  (137 s)
+2026-12-18 15:46:16        step 3500: rankme h0_L3_k1 18.76
+2026-12-18 15:46:20        step 3600/6000  loss 0.3797  pred0 0.1427  reg0 2.37  (145 s)
+2026-12-18 15:46:28        step 3800/6000  loss 0.3812  pred0 0.1435  reg0 2.377  (153 s)
+2026-12-18 15:46:36        step 4000/6000  loss 0.3788  pred0 0.1407  reg0 2.381  (161 s)
+2026-12-18 15:46:36        step 4000: rankme h0_L3_k1 18.78
+2026-12-18 15:46:44        step 4200/6000  loss 0.3804  pred0 0.1418  reg0 2.387  (170 s)
+2026-12-18 15:46:52        step 4400/6000  loss 0.382  pred0 0.1417  reg0 2.403  (177 s)
+2026-12-18 15:46:56        step 4500: rankme h0_L3_k1 18.75
+2026-12-18 15:47:00        step 4600/6000  loss 0.38  pred0 0.1414  reg0 2.386  (186 s)
+2026-12-18 15:47:08        step 4800/6000  loss 0.3758  pred0 0.1407  reg0 2.351  (194 s)
+2026-12-18 15:47:16        step 5000/6000  loss 0.376  pred0 0.142  reg0 2.341  (201 s)
+2026-12-18 15:47:16        step 5000: rankme h0_L3_k1 18.71
+2026-12-18 15:47:24        step 5200/6000  loss 0.3767  pred0 0.1409  reg0 2.358  (210 s)
+2026-12-18 15:47:32        step 5400/6000  loss 0.3758  pred0 0.1412  reg0 2.346  (218 s)
+2026-12-18 15:47:36        step 5500: rankme h0_L3_k1 18.71
+2026-12-18 15:47:40        step 5600/6000  loss 0.3745  pred0 0.14  reg0 2.346  (226 s)
+2026-12-18 15:47:48        step 5800/6000  loss 0.3751  pred0 0.1408  reg0 2.344  (234 s)
+2026-12-18 15:47:56        step 6000/6000  loss 0.3754  pred0 0.1392  reg0 2.362  (242 s)
+2026-12-18 15:47:56        step 6000: rankme h0_L3_k1 18.60
+2026-12-18 15:47:56        training took 242 s; evaluating
+2026-12-18 15:48:04  [2/2] ou-base_final_sigreg seed 0: done in 4.2 min | h0_L3_k1: rankme 19.1, R2 ou0 -0.01, ou1 0.00, ou2 1.00
+2026-12-18 15:48:04  finished: 2 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/exp4/run.log

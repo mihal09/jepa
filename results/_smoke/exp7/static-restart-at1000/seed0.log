@@ -1,0 +1,9 @@
+2026-12-18 15:38:16  [5/10] static-restart-at1000 seed 0: started
+2026-12-18 15:38:16        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-18 15:38:16        step 8: the optimiser starts afresh
+2026-12-18 15:38:16        step 10/20  loss 7.444  pred 0.08447  rollout 5.986  reg 13.73  (0 s)
+2026-12-18 15:38:16        step 10: rankme 17.03, total_std 0.249, sens[agent] 0.04, sens[background] 1.03
+2026-12-18 15:38:16        step 20/20  loss 1.83  pred 0.01752  rollout 1.004  reg 8.089  (0 s)
+2026-12-18 15:38:16        step 20: rankme 14.99, total_std 0.384, sens[agent] 0.01, sens[background] 1.06
+2026-12-18 15:38:16        training took 1 s; evaluating
+2026-12-18 15:38:16  [5/10] static-restart-at1000 seed 0: done in 0.0 min | rankme 8.43; total_std 0.353; plan_success 0; sens[agent] 0.01; sens[background] 1.13; R2[agent] -0.09

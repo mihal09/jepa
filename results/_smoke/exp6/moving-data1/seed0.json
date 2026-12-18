@@ -1,0 +1,182 @@
+{
+ "kind": "flat",
+ "config": {
+  "world": {
+   "size": 32,
+   "T": 16,
+   "agent": true,
+   "agent_step": 0.08,
+   "background": "none",
+   "bg_strength": 0.5,
+   "bg_res": 8,
+   "distractor": true,
+   "distractor_speed": 0.06,
+   "stochastic": false,
+   "stoch_sigma": 0.06,
+   "walls": false,
+   "door_half": 0.12,
+   "ou_taus": [],
+   "ou_std": 0.2,
+   "reward": "goal",
+   "margin": 0.08
+  },
+  "objective": "jepa",
+  "dim": 64,
+  "width": 32,
+  "pred_kind": "det",
+  "pred_hidden": 512,
+  "pred_residual": true,
+  "latent_dim": 8,
+  "use_actions": true,
+  "onestep_w": 1.0,
+  "rollout_w": 1.0,
+  "nll_beta": 0.0,
+  "kl_w": 0.01,
+  "reg_kind": "sigreg",
+  "reg_mode": "batch",
+  "reg_mix": 0.5,
+  "reg_w": 0.1,
+  "var_w": 16.0,
+  "cov_w": 8.0,
+  "adapt_repr": false,
+  "target": "online",
+  "ema_start": 0.99,
+  "idm_w": 0.0,
+  "reward_w": 0.0,
+  "receptor_w": 0.0,
+  "tdisc_w": 0.0,
+  "tdisc_gap": 4,
+  "reward_scale": 5.0,
+  "prime_steps": 0,
+  "prime_only": false,
+  "anchor_start": 0,
+  "posthoc": false,
+  "posthoc_steps": 10,
+  "steps": 20,
+  "batch": 8,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "warmup": 2,
+  "grad_clip": 1.0,
+  "probe_train_eps": 25,
+  "probe_test_eps": 15,
+  "mlp_probe_steps": 20,
+  "plan": true,
+  "plan_episodes": 4,
+  "log_every": 10,
+  "track_every": 10,
+  "seed": 0,
+  "data_seed": 1,
+  "noise_seed": 0
+ },
+ "device": "cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32",
+ "train_seconds": 0.7372572422027588,
+ "diverged": false,
+ "metrics": {
+  "total_std": 0.37732432544042976,
+  "rankme": 20.811899352958427,
+  "part_ratio": 3.624620700273264,
+  "static_frac": 0.659540157485702,
+  "static_frac_truth": {
+   "agent": 1.0064896978608222,
+   "distractor": 0.6913408244341303
+  },
+  "sens": {
+   "agent": 0.7599515365753712,
+   "distractor": 0.5457070321508288
+  },
+  "lin_r2": {
+   "agent": 0.2691240382180977,
+   "distractor": 0.01575006817625102
+  },
+  "within_r2": {
+   "agent": -0.1934038841645871,
+   "distractor": 0.43017865671303424
+  },
+  "mlp_r2": {
+   "agent": 0.2697144502778418,
+   "distractor": 0.1630657100619175
+  },
+  "rollout_r2": {
+   "agent@1": 0.4127089695824411,
+   "agent@4": 0.015651685491591794,
+   "agent@15": -1.1469179822288185
+  },
+  "copy_r2": {
+   "agent@1": 0.4616343038984204,
+   "agent@4": 0.2773971341515069,
+   "agent@15": 0.10640928820448792
+  },
+  "rollout_skill": {
+   "agent@1": -0.09087751071485067,
+   "agent@4": -0.3622258657285686,
+   "agent@15": -1.4025741918411032
+  },
+  "plan_success": 0.0,
+  "plan_final_dist": 0.37077274918556213,
+  "plan_start_dist": 0.18213574588298798
+ },
+ "track": [
+  {
+   "step": 0,
+   "total_std": 0.28015133124958647,
+   "rankme": 58.894824767715875,
+   "part_ratio": 30.412012040607276,
+   "sens": {
+    "agent": 0.6044502474537764,
+    "distractor": 0.6167621757742582
+   }
+  },
+  {
+   "step": 10,
+   "total_std": 0.5009691239358532,
+   "rankme": 19.610829366228298,
+   "part_ratio": 3.573100311038073,
+   "sens": {
+    "agent": 0.49050701387727125,
+    "distractor": 0.6408979971799564
+   }
+  },
+  {
+   "step": 20,
+   "total_std": 0.3744907804556472,
+   "rankme": 22.862507723081848,
+   "part_ratio": 3.995184762166858,
+   "sens": {
+    "agent": 0.5972634879831553,
+    "distractor": 0.5276570879128345
+   }
+  }
+ ],
+ "history": [
+  {
+   "step": 10,
+   "loss": 6.719998931884765,
+   "pred": 0.10952948331832886,
+   "rollout": 5.653575897216797,
+   "reg": 9.568931579589844
+  },
+  {
+   "step": 20,
+   "loss": 1.4726414680480957,
+   "pred": 0.025622990727424622,
+   "rollout": 0.46820220947265623,
+   "reg": 9.788162231445312
+  }
+ ],
+ "prime_history": [],
+ "posthoc_history": [],
+ "experiment": "exp6",
+ "condition": "moving-data1",
+ "order": 2,
+ "seed": 0,
+ "smoke": true,
+ "meta": {
+  "started": "2026-12-18T15:38:03+01:00",
+  "finished": "2026-12-18T15:38:04+01:00",
+  "command": "python -m jepalab.run exp6 --smoke",
+  "torch": "2.15.0+cu132",
+  "python": "3.12.12",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+ }
+}

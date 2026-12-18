@@ -1,0 +1,8 @@
+2026-12-18 15:38:02  [2/8] moving-data0 seed 0: started
+2026-12-18 15:38:02        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-18 15:38:02        step 10/20  loss 6.584  pred 0.1112  rollout 5.512  reg 9.606  (0 s)
+2026-12-18 15:38:02        step 10: rankme 19.44, total_std 0.503, sens[agent] 0.73, sens[distractor] 0.37
+2026-12-18 15:38:03        step 20/20  loss 1.287  pred 0.02964  rollout 0.4635  reg 7.938  (1 s)
+2026-12-18 15:38:03        step 20: rankme 16.57, total_std 0.486, sens[agent] 1.04, sens[distractor] 0.00
+2026-12-18 15:38:03        training took 1 s; evaluating
+2026-12-18 15:38:03  [2/8] moving-data0 seed 0: done in 0.0 min | rankme 14.8; total_std 0.439; plan_success 0; sens[agent] 1.05; sens[distractor] 0.00; R2[agent] 0.99; R2[distractor] -0.06

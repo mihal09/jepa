@@ -1,0 +1,8 @@
+2026-12-18 15:39:08  [12/12] noslow-k16 seed 0: started
+2026-12-18 15:39:08        step 0: rankme h0_L3_k16 59.97
+2026-12-18 15:39:08        step 10/20  loss 0.5511  pred0 0.5511  (0 s)
+2026-12-18 15:39:08        step 10: rankme h0_L3_k16 12.65
+2026-12-18 15:39:08        step 20/20  loss 0.1385  pred0 0.1385  (0 s)
+2026-12-18 15:39:08        step 20: rankme h0_L3_k16 10.92
+2026-12-18 15:39:08        training took 0 s; evaluating
+2026-12-18 15:39:11  [12/12] noslow-k16 seed 0: done in 0.0 min | h0_L3_k16: rankme 10.3, R2 ou0 0.13, ou1 -0.15, ou2 0.61

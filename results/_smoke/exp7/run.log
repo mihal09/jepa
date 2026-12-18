@@ -1,0 +1,101 @@
+2026-12-18 15:38:09  ==== python -m jepalab.run exp7 --smoke
+2026-12-18 15:38:10  exp7 (anchor timing: priming, head start, strength, a late start and its control): 10 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-18 15:38:10  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-18 15:38:10  results and logs in /home/michal/jepa/results/_smoke/exp7
+2026-12-18 15:38:10  [1/10] static-idm-prime seed 0: started
+2026-12-18 15:38:10        priming: 8 steps on the anchors alone
+2026-12-18 15:38:12        step 8/8  loss 0.5166  idm 0.5166  (1 s)
+2026-12-18 15:38:12        primed; the run proper starts with a fresh optimiser
+2026-12-18 15:38:12        step 0: rankme 39.92, total_std 0.0879, sens[agent] 0.15, sens[background] 0.95
+2026-12-18 15:38:12        step 10/20  loss 5.374  pred 0.0553  rollout 3.847  reg 14.71  idm 0.3532  (0 s)
+2026-12-18 15:38:12        step 10: rankme 13.91, total_std 0.572, sens[agent] 0.29, sens[background] 0.97
+2026-12-18 15:38:12        step 20/20  loss 1.111  pred 0.02165  rollout 0.4265  reg 6.632  idm 0.3901  (1 s)
+2026-12-18 15:38:13        step 20: rankme 14.44, total_std 0.45, sens[agent] 0.18, sens[background] 1.03
+2026-12-18 15:38:13        training took 3 s; evaluating
+2026-12-18 15:38:13  [1/10] static-idm-prime seed 0: done in 0.1 min | rankme 10.4; total_std 0.464; plan_success 0; sens[agent] 0.38; sens[background] 0.77; R2[agent] -0.92
+2026-12-18 15:38:13  [2/10] static-idm-first seed 0: started
+2026-12-18 15:38:13        priming: 8 steps on the anchors alone
+2026-12-18 15:38:13        step 8/8  loss 0.5166  idm 0.5166  (0 s)
+2026-12-18 15:38:13        primed; the run proper starts with a fresh optimiser
+2026-12-18 15:38:13        step 0: rankme 39.92, total_std 0.0879, sens[agent] 0.15, sens[background] 0.95
+2026-12-18 15:38:14        step 10/20  loss 5.735  pred 0.05487  rollout 3.842  reg 14.74  idm 0.3635  (0 s)
+2026-12-18 15:38:14        step 10: rankme 13.69, total_std 0.578, sens[agent] 0.27, sens[background] 0.97
+2026-12-18 15:38:14        step 20/20  loss 1.446  pred 0.02213  rollout 0.4423  reg 6.277  idm 0.3537  (1 s)
+2026-12-18 15:38:14        step 20: rankme 14.43, total_std 0.462, sens[agent] 0.18, sens[background] 1.02
+2026-12-18 15:38:14        training took 1 s; evaluating
+2026-12-18 15:38:14  [2/10] static-idm-first seed 0: done in 0.0 min | rankme 10.5; total_std 0.466; plan_success 0; sens[agent] 0.40; sens[background] 0.77; R2[agent] -1.11
+2026-12-18 15:38:14  [3/10] static-idm100 seed 0: started
+2026-12-18 15:38:14        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-18 15:38:14        step 10/20  loss 53.28  pred 0.07553  rollout 4.941  reg 15.96  idm 0.4666  (0 s)
+2026-12-18 15:38:14        step 10: rankme 24.95, total_std 0.112, sens[agent] 0.15, sens[background] 0.94
+2026-12-18 15:38:15        step 20/20  loss 36.23  pred 0.007738  rollout 0.4256  reg 21.78  idm 0.3362  (1 s)
+2026-12-18 15:38:15        step 20: rankme 18.70, total_std 0.158, sens[agent] 0.15, sens[background] 0.96
+2026-12-18 15:38:15        training took 1 s; evaluating
+2026-12-18 15:38:15  [3/10] static-idm100 seed 0: done in 0.0 min | rankme 12.6; total_std 0.133; plan_success 0; sens[agent] 0.16; sens[background] 0.68; R2[agent] -0.10
+2026-12-18 15:38:15  [4/10] static-idm100-at1000 seed 0: started
+2026-12-18 15:38:15        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-18 15:38:15        step 8: the optimiser starts afresh
+2026-12-18 15:38:15        step 10/20  loss 18.3  pred 0.08402  rollout 5.959  reg 13.93  idm 0.4451  (0 s)
+2026-12-18 15:38:15        step 10: rankme 15.54, total_std 0.18, sens[agent] 0.02, sens[background] 1.06
+2026-12-18 15:38:15        step 20/20  loss 43.34  pred 0.01016  rollout 0.628  reg 18.73  idm 0.4083  (1 s)
+2026-12-18 15:38:16        step 20: rankme 12.84, total_std 0.363, sens[agent] 0.01, sens[background] 1.07
+2026-12-18 15:38:16        training took 1 s; evaluating
+2026-12-18 15:38:16  [4/10] static-idm100-at1000 seed 0: done in 0.0 min | rankme 7.67; total_std 0.287; plan_success 0; sens[agent] 0.01; sens[background] 1.07; R2[agent] -0.10
+2026-12-18 15:38:16  [5/10] static-restart-at1000 seed 0: started
+2026-12-18 15:38:16        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-18 15:38:16        step 8: the optimiser starts afresh
+2026-12-18 15:38:16        step 10/20  loss 7.444  pred 0.08447  rollout 5.986  reg 13.73  (0 s)
+2026-12-18 15:38:16        step 10: rankme 17.03, total_std 0.249, sens[agent] 0.04, sens[background] 1.03
+2026-12-18 15:38:16        step 20/20  loss 1.83  pred 0.01752  rollout 1.004  reg 8.089  (0 s)
+2026-12-18 15:38:16        step 20: rankme 14.99, total_std 0.384, sens[agent] 0.01, sens[background] 1.06
+2026-12-18 15:38:16        training took 1 s; evaluating
+2026-12-18 15:38:16  [5/10] static-restart-at1000 seed 0: done in 0.0 min | rankme 8.43; total_std 0.353; plan_success 0; sens[agent] 0.01; sens[background] 1.13; R2[agent] -0.09
+2026-12-18 15:38:16  [6/10] moving-idm-prime seed 0: started
+2026-12-18 15:38:16        priming: 8 steps on the anchors alone
+2026-12-18 15:38:17        step 8/8  loss 0.4941  idm 0.4941  (0 s)
+2026-12-18 15:38:17        primed; the run proper starts with a fresh optimiser
+2026-12-18 15:38:17        step 0: rankme 23.10, total_std 0.519, sens[agent] 0.31, sens[distractor] 0.78
+2026-12-18 15:38:17        step 10/20  loss 5.893  pred 0.09916  rollout 4.772  reg 10.22  idm 0.3376  (0 s)
+2026-12-18 15:38:17        step 10: rankme 14.30, total_std 0.619, sens[agent] 1.03, sens[distractor] 0.00
+2026-12-18 15:38:17        step 20/20  loss 1.058  pred 0.02754  rollout 0.4192  reg 6.11  idm 0.3609  (0 s)
+2026-12-18 15:38:17        step 20: rankme 15.39, total_std 0.422, sens[agent] 0.96, sens[distractor] 0.00
+2026-12-18 15:38:17        training took 1 s; evaluating
+2026-12-18 15:38:17  [6/10] moving-idm-prime seed 0: done in 0.0 min | rankme 12.7; total_std 0.396; plan_success 0; sens[agent] 1.06; sens[distractor] 0.00; R2[agent] 1.00; R2[distractor] -0.07
+2026-12-18 15:38:17  [7/10] moving-idm-first seed 0: started
+2026-12-18 15:38:17        priming: 8 steps on the anchors alone
+2026-12-18 15:38:17        step 8/8  loss 0.4941  idm 0.4941  (0 s)
+2026-12-18 15:38:17        primed; the run proper starts with a fresh optimiser
+2026-12-18 15:38:17        step 0: rankme 23.10, total_std 0.519, sens[agent] 0.31, sens[distractor] 0.78
+2026-12-18 15:38:18        step 10/20  loss 6.272  pred 0.09941  rollout 4.794  reg 10.21  idm 0.3581  (0 s)
+2026-12-18 15:38:18        step 10: rankme 14.30, total_std 0.623, sens[agent] 1.03, sens[distractor] 0.00
+2026-12-18 15:38:18        step 20/20  loss 1.396  pred 0.02774  rollout 0.4206  reg 6.117  idm 0.3357  (0 s)
+2026-12-18 15:38:18        step 20: rankme 15.33, total_std 0.431, sens[agent] 0.97, sens[distractor] 0.00
+2026-12-18 15:38:18        training took 1 s; evaluating
+2026-12-18 15:38:18  [7/10] moving-idm-first seed 0: done in 0.0 min | rankme 12.7; total_std 0.404; plan_success 0; sens[agent] 1.06; sens[distractor] 0.00; R2[agent] 1.00; R2[distractor] -0.07
+2026-12-18 15:38:18  [8/10] moving-idm100 seed 0: started
+2026-12-18 15:38:18        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-18 15:38:18        step 10/20  loss 59.66  pred 0.09719  rollout 5.04  reg 13.48  idm 0.5317  (0 s)
+2026-12-18 15:38:18        step 10: rankme 15.29, total_std 0.558, sens[agent] 0.39, sens[distractor] 0.75
+2026-12-18 15:38:19        step 20/20  loss 37  pred 0.03388  rollout 0.8247  reg 17.68  idm 0.3437  (1 s)
+2026-12-18 15:38:19        step 20: rankme 14.15, total_std 0.565, sens[agent] 0.46, sens[distractor] 0.70
+2026-12-18 15:38:19        training took 1 s; evaluating
+2026-12-18 15:38:19  [8/10] moving-idm100 seed 0: done in 0.0 min | rankme 13.3; total_std 0.557; plan_success 0; sens[agent] 0.52; sens[distractor] 0.75; R2[agent] -0.07; R2[distractor] 0.33
+2026-12-18 15:38:19  [9/10] moving-idm100-at1000 seed 0: started
+2026-12-18 15:38:19        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-18 15:38:19        step 8: the optimiser starts afresh
+2026-12-18 15:38:19        step 10/20  loss 18.13  pred 0.1123  rollout 5.631  reg 9.747  idm 0.457  (0 s)
+2026-12-18 15:38:19        step 10: rankme 20.53, total_std 0.523, sens[agent] 0.78, sens[distractor] 0.31
+2026-12-18 15:38:20        step 20/20  loss 39.72  pred 0.04446  rollout 0.8113  reg 11.87  idm 0.3767  (1 s)
+2026-12-18 15:38:20        step 20: rankme 15.45, total_std 0.695, sens[agent] 1.00, sens[distractor] 0.00
+2026-12-18 15:38:20        training took 1 s; evaluating
+2026-12-18 15:38:20  [9/10] moving-idm100-at1000 seed 0: done in 0.0 min | rankme 12.4; total_std 0.729; plan_success 0; sens[agent] 1.07; sens[distractor] 0.00; R2[agent] 1.00; R2[distractor] -0.07
+2026-12-18 15:38:20  [10/10] moving-restart-at1000 seed 0: started
+2026-12-18 15:38:20        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-18 15:38:20        step 8: the optimiser starts afresh
+2026-12-18 15:38:20        step 10/20  loss 6.842  pred 0.1131  rollout 5.773  reg 9.556  (0 s)
+2026-12-18 15:38:20        step 10: rankme 19.89, total_std 0.561, sens[agent] 0.92, sens[distractor] 0.16
+2026-12-18 15:38:20        step 20/20  loss 1.736  pred 0.04666  rollout 1.063  reg 6.261  (0 s)
+2026-12-18 15:38:20        step 20: rankme 16.41, total_std 0.529, sens[agent] 1.01, sens[distractor] 0.00
+2026-12-18 15:38:20        training took 0 s; evaluating
+2026-12-18 15:38:20  [10/10] moving-restart-at1000 seed 0: done in 0.0 min | rankme 14.1; total_std 0.488; plan_success 0; sens[agent] 1.04; sens[distractor] 0.00; R2[agent] 1.00; R2[distractor] -0.07
+2026-12-18 15:38:20  finished: 10 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/_smoke/exp7/run.log
