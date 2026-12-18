@@ -1,4 +1,4 @@
-"""Flat JEPA world model (experiments 1-3) and its controls.
+"""Flat JEPA world model (experiments 1-3 and 6-8) and its controls.
 
 One embedding per frame; a predictor maps the embedding of frame t (and, if given, the action)
 to the embedding of frame t+1.
@@ -15,6 +15,7 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
+from .compat import LATER_FIELDS
 from .device import DeviceInfo, seed_everything
 from .losses import Regularizer, gaussian_nll, temporal_discrimination
 from .metrics import RidgeProbe, centred, mlp_probe_r2, rank_stats, sensitivity, static_fraction
@@ -36,7 +37,8 @@ class FlatCfg:
     # shaped by its own loss and the predictor learns on top of it without sending gradients
     # back: "supervised" regresses the true positions (the ceiling), "autoencoder" reconstructs
     # the frame, "random" leaves the encoder untrained (the floor). Controls ignore the
-    # regulariser, the anchors, the target network, adapt_repr and the post-hoc phase.
+    # regulariser, the anchors and their timing, the target network, adapt_repr and the
+    # post-hoc phase.
     objective: str = "jepa"
     # model
     dim: int = 64
@@ -53,7 +55,8 @@ class FlatCfg:
     kl_w: float = 0.01  # weight of the KL term of the latent-variable predictor
     # anti-collapse
     reg_kind: str = "sigreg"  # none | sigreg | vicreg
-    reg_mode: str = "batch"  # batch | flat | time | centered
+    reg_mode: str = "batch"  # batch | flat | time | centered | mixed
+    reg_mix: float = 0.5  # mixed only: weight of the centered term; the batch term gets the rest
     reg_w: float = 0.1
     var_w: float = 16.0  # VICReg only
     cov_w: float = 8.0  # VICReg only
@@ -67,6 +70,12 @@ class FlatCfg:
     tdisc_w: float = 0.0  # temporal discrimination (adjacent or distant frames)
     tdisc_gap: int = 4
     reward_scale: float = 5.0
+    # when the anchors act. prime_steps > 0 puts a priming phase before the run proper, in which
+    # the anchors alone train the encoder. The run proper then starts from that encoder with a
+    # fresh optimiser and schedule, so it is an ordinary run from another starting point.
+    prime_steps: int = 0
+    prime_only: bool = False  # the anchors act in the priming phase and not in the run proper
+    anchor_start: int = 0  # step of the run proper at which the anchors join, rising over `warmup` steps
     # post-hoc arm: learn the encoder from passive video, freeze it, then fit an action predictor
     posthoc: bool = False
     posthoc_steps: int = 3000
@@ -85,7 +94,19 @@ class FlatCfg:
     plan_episodes: int = 64
     log_every: int = 200
     track_every: int = 500
+    # randomness. `seed` draws the initial weights and, unless the two below say otherwise,
+    # everything else that is random in a run. -1 leaves a stream tied to `seed`.
     seed: int = 0
+    data_seed: int = -1  # the stream of training episodes
+    # What training draws from the global generator once the network exists: SIGReg's directions
+    # above all, also a latent predictor's noise and a post-hoc predictor's initial weights.
+    noise_seed: int = -1
+
+
+# Results made before these fields existed are read as if they held the defaults (see compat.py).
+_drift = {name: value for name, value in LATER_FIELDS["flat"].items() if getattr(FlatCfg, name) != value}
+if _drift:
+    raise RuntimeError(f"compat.LATER_FIELDS and the defaults of FlatCfg disagree on {sorted(_drift)}")
 
 
 class FlatModel(nn.Module):
@@ -102,6 +123,17 @@ class FlatModel(nn.Module):
             raise ValueError("onestep_w and rollout_w cannot both be zero: the predictor would have no loss")
         self.cfg, self.dev = cfg, dev
         jepa = cfg.objective == "jepa"
+        if jepa:
+            if cfg.prime_steps < 0 or cfg.anchor_start < 0:
+                raise ValueError("prime_steps and anchor_start cannot be negative")
+            if cfg.prime_steps > 0 and max(cfg.idm_w, cfg.reward_w, cfg.receptor_w, cfg.tdisc_w) <= 0:
+                raise ValueError("a priming phase needs an anchor: nothing else trains in it")
+            if cfg.prime_only and cfg.prime_steps <= 0:
+                raise ValueError("prime_only needs a priming phase (prime_steps > 0)")
+            if 0 < cfg.steps <= cfg.anchor_start:
+                raise ValueError("anchor_start must be smaller than the number of training steps")
+        self.prime_steps = cfg.prime_steps if jepa else 0
+        self.step = 0  # the training step whose loss is being computed; `fit` keeps it current
         self.posthoc = jepa and cfg.posthoc
         self.adapt = jepa and cfg.adapt_repr
         self.normalise = jepa and cfg.target == "ema"
@@ -113,7 +145,7 @@ class FlatModel(nn.Module):
         if cfg.objective == "random":
             self.encoder.requires_grad_(False)
         self.predictor = self._new_predictor(cfg.pred_kind if jepa else "det")
-        self.reg = Regularizer(cfg.reg_kind if jepa else "none", cfg.reg_mode, cfg.var_w, cfg.cov_w)
+        self.reg = Regularizer(cfg.reg_kind if jepa else "none", cfg.reg_mode, cfg.var_w, cfg.cov_w, cfg.reg_mix)
         self.idm = MLP(2 * cfg.dim, 2, 256) if jepa and cfg.idm_w > 0 else None
         self.reward_head = MLP(cfg.dim, 1, 256) if jepa and cfg.reward_w > 0 else None
         self.receptor = Receptor(world.size) if jepa and cfg.receptor_w > 0 else None
@@ -160,6 +192,21 @@ class FlatModel(nn.Module):
     def step_latent(self, z: Tensor, actions: Tensor) -> Tensor:
         return self.predict(z, actions).mean
 
+    def set_step(self, step: int) -> None:
+        self.step = step
+
+    def _anchor_gate(self) -> float:
+        """Multiplier of the anchors at the current step of the run proper: 0 if they act in the
+        priming phase only, 0 before anchor_start, then a linear rise over cfg.warmup steps,
+        otherwise 1. The rise is there because anchors that joined at full weight would meet an
+        optimiser whose step sizes are tuned to the other losses alone."""
+        cfg = self.cfg
+        if cfg.prime_only or self.step < cfg.anchor_start:
+            return 0.0
+        if cfg.anchor_start <= 0:
+            return 1.0
+        return min(1.0, (self.step - cfg.anchor_start + 1) / max(1, cfg.warmup))
+
     # ------------------------------------------------------------------ losses
 
     def _rollout_loss(self, z0: Tensor, actions: Tensor | None, target: Tensor) -> Tensor:
@@ -202,21 +249,34 @@ class FlatModel(nn.Module):
         if self.reg.kind != "none":
             parts["reg"] = self.reg(z)
             total = total + cfg.reg_w * parts["reg"]
+        total = self._add_anchors(batch, z, total, parts, self._anchor_gate())
+        return total, parts
 
+    def _add_anchors(self, batch: Batch, z: Tensor, total: Tensor, parts: dict[str, Tensor], gate: float) -> Tensor:
+        """`total` plus every anchor times its weight and `gate`. The anchors' values go into
+        `parts` whatever the gate, so the history shows them for every step of a run."""
+        cfg = self.cfg
         if self.idm is not None:
             guess = self.idm(torch.cat([z[:, :-1], z[:, 1:]], dim=-1))
             parts["idm"] = F.mse_loss(guess, batch.actions / cfg.world.agent_step)
-            total = total + cfg.idm_w * parts["idm"]
+            total = total + gate * cfg.idm_w * parts["idm"]
         if self.reward_head is not None:
             parts["reward"] = F.mse_loss(self.reward_head(z).squeeze(-1), cfg.reward_scale * batch.reward)
-            total = total + cfg.reward_w * parts["reward"]
+            total = total + gate * cfg.reward_w * parts["reward"]
         if self.receptor is not None:
             seen = self.receptor(batch.obs.flatten(0, 1)).view(z.shape[0], z.shape[1], -1)
             parts["receptor"] = F.mse_loss(self.receptor_head(z), seen)
-            total = total + cfg.receptor_w * parts["receptor"]
+            total = total + gate * cfg.receptor_w * parts["receptor"]
         if self.tdisc is not None:
             parts["tdisc"] = temporal_discrimination(self.tdisc, z, cfg.tdisc_gap)
-            total = total + cfg.tdisc_w * parts["tdisc"]
+            total = total + gate * cfg.tdisc_w * parts["tdisc"]
+        return total
+
+    def prime_loss(self, batch: Batch) -> tuple[Tensor, dict[str, Tensor]]:
+        """The priming phase: the anchors alone, at their weights, shape the encoder."""
+        z = self.encode(batch.obs)
+        parts: dict[str, Tensor] = {}
+        total = self._add_anchors(batch, z, z.new_zeros(()), parts, 1.0)
         return total, parts
 
     def _predictor_loss(self, z: Tensor, actions: Tensor | None) -> tuple[Tensor, dict[str, Tensor]]:
@@ -268,6 +328,12 @@ class FlatModel(nn.Module):
             return
         for slow, fast in zip(self.target_encoder.parameters(), self.encoder.parameters()):
             slow.lerp_(fast, 1.0 - momentum)
+
+    @torch.no_grad()
+    def sync_target(self) -> None:
+        """Make the target network a copy of the encoder, which is what it is when a run starts."""
+        if self.target_encoder is not None:
+            self.target_encoder.load_state_dict(self.encoder.state_dict())
 
 
 # ---------------------------------------------------------------------- evaluation
@@ -392,25 +458,63 @@ def run_flat(cfg: FlatCfg, dev: DeviceInfo, log: Callable[[str], None] | None = 
     seed_everything(cfg.seed)
     # The data stream gets a seed of its own: seeded like the global generator, it would repeat
     # the random numbers that initialise the network.
-    world = DotWorld(cfg.world, dev.device, cfg.seed + 5_000_003)
+    data_seed = cfg.seed if cfg.data_seed < 0 else cfg.data_seed
+    world = DotWorld(cfg.world, dev.device, data_seed + 5_000_003)
     model = FlatModel(cfg, dev).to(dev.device)
     if model.receptor is not None:
         model.receptor.calibrate(world.sample(64).obs.flatten(0, 1))
 
-    track_batch = DotWorld(cfg.world, dev.device, cfg.seed + 7_000_003).sample(64)
+    # One fixed set of episodes is embedded again and again during training, as it is and with
+    # one ingredient at a time exchanged between episodes: which ingredient the embedding holds,
+    # step by step. None of this draws from the generators that training uses.
+    track_world = DotWorld(cfg.world, dev.device, cfg.seed + 7_000_003)
+    track_batch = track_world.sample(64)
+    track_swapped = {name: track_world.swapped(track_batch, name) for name in ingredient_names(cfg.world)}
     track: list[dict] = []
 
     def tracker(step: int) -> None:
         with torch.no_grad():
             z = model.encode(track_batch.obs)
+            sens = {name: sensitivity(z, model.encode(obs)) for name, obs in track_swapped.items()}
         stats = rank_stats(z.flatten(0, 1))
-        track.append({"step": step, **stats})
-        if log is not None:
-            log(f"step {step}: rankme {stats['rankme']:.2f}, total_std {stats['total_std']:.3g}")
+        track.append({"step": step, **stats, "sens": sens})
+        # The result file keeps every row. The log shows one at most as often as it shows the
+        # losses, so that dense tracking does not drown everything else.
+        if log is not None and (step % max(cfg.log_every, cfg.track_every, 1) == 0 or step == cfg.steps):
+            shares = "".join(f", sens[{name}] {value:.2f}" for name, value in sens.items())
+            log(f"step {step}: rankme {stats['rankme']:.2f}, total_std {stats['total_std']:.3g}{shares}")
 
+    def prime_tracker(step: int) -> None:
+        # Priming steps are numbered up to 0, where the run proper begins. The network after the
+        # last priming step is the one the run proper tracks as its step 0, so it is left out here.
+        if step < model.prime_steps:
+            tracker(step - model.prime_steps)
+
+    if cfg.noise_seed >= 0:
+        # The initial weights are drawn; from here on the global generator follows its own seed.
+        seed_everything(cfg.noise_seed + 9_000_003)
     started = time.time()
     params = [p for p in model.parameters() if p.requires_grad]
-    history, diverged = fit(model, world, params, cfg.steps, cfg, model.loss, tracker, log)
+    prime_history: list[dict] = []
+    history: list[dict] = []
+    diverged = False
+    if model.prime_steps > 0:
+        if log is not None:
+            log(f"priming: {model.prime_steps} steps on the anchors alone")
+        # Priming draws its episodes from a stream of its own and leaves the training stream
+        # untouched. The run proper therefore sees the episodes that a run of the same seed
+        # without priming sees. The anchors draw no random numbers (temporal discrimination
+        # apart), so the regulariser's directions are the same too, and the two runs differ in
+        # the encoder they start from.
+        prime_world = DotWorld(cfg.world, dev.device, data_seed + 6_000_003)
+        prime_history, diverged = fit(
+            model, prime_world, params, model.prime_steps, cfg, model.prime_loss, prime_tracker, log
+        )
+        model.sync_target()  # an EMA target starts the run proper as a copy of the primed encoder
+        if log is not None and not diverged:
+            log("primed; the run proper starts with a fresh optimiser")
+    if not diverged:
+        history, diverged = fit(model, world, params, cfg.steps, cfg, model.loss, tracker, log)
     posthoc_history: list[dict] = []
     if model.posthoc and not diverged:
         if log is not None:
@@ -424,6 +528,11 @@ def run_flat(cfg: FlatCfg, dev: DeviceInfo, log: Callable[[str], None] | None = 
     if not diverged:
         if log is not None:
             log(f"training took {train_seconds:.0f} s; evaluating")
+        if cfg.noise_seed >= 0:
+            # The measurements draw random numbers too (the goals and samples of planning, the
+            # MLP probes). They return to the run's own seed, so that runs which differ in
+            # noise_seed alone are measured with the same draws.
+            seed_everything(cfg.seed + 8_000_003)
         with dev.exact() as exact:  # measurements never use reduced precision
             model.dev = exact
             metrics = evaluate_flat(model, cfg, exact)
@@ -437,5 +546,6 @@ def run_flat(cfg: FlatCfg, dev: DeviceInfo, log: Callable[[str], None] | None = 
         "metrics": metrics,
         "track": track,
         "history": history,
+        "prime_history": prime_history,
         "posthoc_history": posthoc_history,
     }

@@ -72,6 +72,8 @@ class Regularizer(nn.Module):
       time      the T steps inside each episode, separately
       centered  all B*T embeddings pooled, after subtracting each episode's temporal mean, so
                 that features which never change within an episode earn no variance
+      mixed     the `batch` term and the `centered` term together, weighted (1 - mix) and mix:
+                what differs between episodes and what changes within them both earn variance
 
     With SIGReg, every mode is scaled by the number of episodes B, which is the sample count of
     the `batch` mode, and not by its own sample count (T in `time`, B*T in the pooled modes).
@@ -79,31 +81,40 @@ class Regularizer(nn.Module):
     every mode, and the modes differ only in which set of samples has to look Gaussian.
     """
 
-    def __init__(self, kind: str = "sigreg", mode: str = "batch", var_w: float = 16.0, cov_w: float = 8.0):
+    def __init__(self, kind: str = "sigreg", mode: str = "batch", var_w: float = 16.0, cov_w: float = 8.0,
+                 mix: float = 0.5):
         super().__init__()
         if kind not in ("none", "sigreg", "vicreg"):
             raise ValueError(f"unknown regulariser {kind!r}")
-        if mode not in ("batch", "flat", "time", "centered"):
+        if mode not in ("batch", "flat", "time", "centered", "mixed"):
             raise ValueError(f"unknown regulariser mode {mode!r}")
-        self.kind, self.mode, self.var_w, self.cov_w = kind, mode, var_w, cov_w
+        if not 0.0 <= mix <= 1.0:
+            raise ValueError("the mix of the mixed regulariser must lie between 0 and 1")
+        self.kind, self.mode, self.var_w, self.cov_w, self.mix = kind, mode, var_w, cov_w, mix
         self.sigreg = SIGReg() if kind == "sigreg" else None
 
     def forward(self, z: Tensor) -> Tensor:
         if self.kind == "none":
             return z.new_zeros(())
-        x = self._samples(z)
+        if self.mode != "mixed":
+            return self._term(z, self.mode)
+        return (1.0 - self.mix) * self._term(z, "batch") + self.mix * self._term(z, "centered")
+
+    def _term(self, z: Tensor, mode: str) -> Tensor:
+        x = self._samples(z, mode)
         if self.kind == "sigreg":
             return self.sigreg(x, z.shape[0])
         var_loss, cov_loss = vicreg_terms(x)
         return self.var_w * var_loss + self.cov_w * cov_loss
 
-    def _samples(self, z: Tensor) -> Tensor:
+    @staticmethod
+    def _samples(z: Tensor, mode: str) -> Tensor:
         b, t, d = z.shape
-        if self.mode == "batch":
+        if mode == "batch":
             return z.transpose(0, 1)
-        if self.mode == "time":
+        if mode == "time":
             return z
-        if self.mode == "flat":
+        if mode == "flat":
             return z.reshape(1, b * t, d)
         centred = z - z.mean(dim=1, keepdim=True)
         # Centring over T samples removes 1/T of the variance; undo that so the target scale is 1.

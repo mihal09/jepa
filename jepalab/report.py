@@ -4,14 +4,17 @@
     python -m jepalab.report exp1 --names                      # which metrics exist
     python -m jepalab.report exp4 --metrics 'future_r2/*' copy_skill
     python -m jepalab.report exp2 --only 'static-*' --csv exp2.csv
+    python -m jepalab.report exp6 --per-seed                   # every run in a row of its own
 
 Cells show the mean over seeds, followed by the half-width of the 95 % confidence interval
 (Student t) when there are at least two seeds. For the hierarchical experiment every
 prediction head is a row of its own, named <condition>:<head>, and so is every level of the
-backbone, named <condition>:raw_L<level>.
+backbone, named <condition>:raw_L<level>. Where seeds end in different places, a mean
+describes none of them: --per-seed prints one row per run, named "<row> [seed k]".
 
 Besides printing, every invocation stores the printed table in results/<experiment>/report.md
 and all metrics of all rows in results/<experiment>/report.csv (--no-save turns that off).
+With --per-seed the two files are report_seeds.md and report_seeds.csv.
 """
 
 from __future__ import annotations
@@ -27,6 +30,7 @@ import sys
 from pathlib import Path
 
 from . import ROOT
+from .compat import with_later_fields
 
 # two-sided 95 % critical values of Student's t for 1..30 degrees of freedom
 _T95 = (12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228, 2.201, 2.179, 2.160, 2.145, 2.131,
@@ -40,6 +44,10 @@ DEFAULT_METRICS = {
     "exp3": ["rankme", "sens/stoch", "lin_r2/agent", "lin_r2/stoch", "mlp_r2/stoch", "rollout_skill/agent@1"],
     "exp4": ["rankme", "copy_skill", "sens/background", "lin_r2/*"],
     "exp5": ["acc/*", "rankme/*"],
+    "exp6": ["sens/agent", "sens/distractor", "lin_r2/agent", "lin_r2/distractor", "plan_success"],
+    "exp7": ["sens/agent", "sens/background", "sens/distractor", "lin_r2/agent", "plan_success"],
+    "exp8": ["rankme", "sens/agent", "sens/background", "sens/wall", "lin_r2/agent", "lin_r2/wall", "plan_success"],
+    "exp9": ["rankme", "copy_skill", "sens/*", "lin_r2/*"],
 }
 WIDE_LIMIT = 10  # more metric columns than this are printed one per line
 
@@ -77,23 +85,34 @@ def rows_of(data: dict, fallback_name: str) -> dict[str, dict[str, float]]:
     return rows
 
 
-def load(exp_dir: Path) -> tuple[list[str], dict[str, dict[str, list[float]]], dict[str, int], dict[str, list[str]]]:
+def load(
+    exp_dir: Path, per_seed: bool = False
+) -> tuple[list[str], dict[str, dict[str, list[float]]], dict[str, int], dict[str, list[str]]]:
     """Row labels in experiment order, the values of every metric per row, seeds per row, and
     what should not be averaged without a second look: conditions whose seeds were made with
-    different configurations ("config") or on different devices or precisions ("device")."""
+    different configurations ("config") or on different devices or precisions ("device").
+    With `per_seed` every run is a row of its own, "<row> [seed k]", in the order of the seeds."""
     values: dict[str, dict[str, list[float]]] = {}
-    position: dict[str, tuple[float, int]] = {}
+    position: dict[str, tuple[float, int, float]] = {}
     seeds: dict[str, int] = {}
     seen: dict[str, dict[str, set[str]]] = {"config": {}, "device": {}}
     for path in sorted(exp_dir.glob("*/seed*.json")):
         with path.open(encoding="utf-8") as handle:
             data = json.load(handle)
         condition = data.get("condition", path.parent.name)
-        config = {key: value for key, value in (data.get("config") or {}).items() if key != "seed"}
+        # A file that is older than a configuration field holds that field's neutral value.
+        stored = with_later_fields(data.get("kind"), data.get("config") or {})
+        config = {key: value for key, value in stored.items() if key != "seed"}
         seen["config"].setdefault(condition, set()).add(json.dumps(config, sort_keys=True))
         seen["device"].setdefault(condition, set()).add(str(data.get("device")))
+        seed = data.get("seed")
+        if not isinstance(seed, int):
+            seed = path.stem.removeprefix("seed")  # a file without the entry: go by its name
+        rank = float(seed) if per_seed and isinstance(seed, int) else 0.0
         for i, (label, metrics) in enumerate(rows_of(data, path.parent.name).items()):
-            position.setdefault(label, (float(data.get("order", math.inf)), i))
+            if per_seed:
+                label = f"{label} [seed {seed}]"
+            position.setdefault(label, (float(data.get("order", math.inf)), i, rank))
             seeds[label] = seeds.get(label, 0) + 1
             bucket = values.setdefault(label, {})
             for name, value in metrics.items():
@@ -141,6 +160,8 @@ def main(argv: list[str] | None = None) -> int:
                         help="keep only the rows matching a pattern")
     parser.add_argument("--names", action="store_true", help="list the available metric names and exit")
     parser.add_argument("--long", action="store_true", help="one line per row and metric")
+    parser.add_argument("--per-seed", action="store_true",
+                        help="one row per run instead of the mean over seeds (saved as report_seeds.*)")
     parser.add_argument("--smoke", action="store_true", help="read the results of --smoke runs")
     parser.add_argument("--out", help="results directory (default: results/ in the project)")
     parser.add_argument("--csv", metavar="PATH", help="write every metric of every row to this CSV file as well")
@@ -149,10 +170,13 @@ def main(argv: list[str] | None = None) -> int:
 
     root = Path(args.out) if args.out else ROOT / "results"
     exp_dir = (root / "_smoke" if args.smoke else root) / args.experiment
-    all_labels, values, seeds, mixed = load(exp_dir)
+    all_labels, values, seeds, mixed = load(exp_dir, args.per_seed)
     labels = all_labels
     if args.only:
-        labels = [label for label in labels if any(fnmatch.fnmatchcase(label, p) for p in args.only)]
+        # A pattern selects rows by their name without the seed, in both layouts.
+        labels = [
+            label for label in labels if any(fnmatch.fnmatchcase(label.partition(" [seed ")[0], p) for p in args.only)
+        ]
     if not labels:
         print(f"no results in {exp_dir}", file=sys.stderr)
         return 1
@@ -170,31 +194,41 @@ def main(argv: list[str] | None = None) -> int:
     def has_data(label: str) -> bool:
         return any(summarise(values[label].get(metric, []))[2] for metric in metrics)
 
+    def table_row(cells: list[str]) -> str:
+        return "| " + " | ".join(cells) + " |"
+
     shown = [label for label in labels if has_data(label)]
-    lines = [f"## {args.experiment}: {len(shown)} rows, mean ± 95 % CI over seeds", ""]
+    counted = not args.per_seed  # a row per run needs no column that counts its seeds
+    summary = "mean ± 95 % CI over seeds" if counted else "one per run"
+    lines = [f"## {args.experiment}: {len(shown)} rows, {summary}", ""]
     if args.long or len(metrics) > WIDE_LIMIT:
-        lines += ["| row | metric | value | seeds |", "|---|---|---|---|"]
+        head = ["row", "metric", "value"] + (["seeds"] if counted else [])
+        lines += [table_row(head), "|" + "---|" * len(head)]
         for label in shown:
             for metric in metrics:
                 text = cell(values[label].get(metric, []), seeds[label])
                 if text != "—":
-                    lines.append(f"| {label} | `{metric}` | {text} | {seeds[label]} |")
+                    count = [str(seeds[label])] if counted else []
+                    lines.append(table_row([label, f"`{metric}`", text, *count]))
     else:
-        lines.append("| row | seeds | " + " | ".join(f"`{metric}`" for metric in metrics) + " |")
-        lines.append("|---|---|" + "---|" * len(metrics))
+        head = ["row"] + (["seeds"] if counted else []) + [f"`{metric}`" for metric in metrics]
+        lines += [table_row(head), "|" + "---|" * len(head)]
         for label in shown:
+            count = [str(seeds[label])] if counted else []
             cells = [cell(values[label].get(metric, []), seeds[label]) for metric in metrics]
-            lines.append(f"| {label} | {seeds[label]} | " + " | ".join(cells) + " |")
+            lines.append(table_row([label, *count, *cells]))
 
     diverged = [label for label in labels if any(v > 0 for v in values[label].get("diverged", []))]
     if diverged:
-        lines += ["", f"Diverged in at least one seed: {', '.join(diverged)}"]
+        lines += ["", f"Diverged{' in at least one seed' if counted else ''}: {', '.join(diverged)}"]
     if mixed["config"]:
         names = ", ".join(mixed["config"])
-        lines += ["", f"WARNING: seeds made with different configurations are averaged together in: {names}"]
+        what = "are averaged together in" if counted else "stand side by side in"
+        lines += ["", f"WARNING: seeds made with different configurations {what}: {names}"]
     if mixed["device"]:
         names = ", ".join(mixed["device"])
-        lines += ["", f"Note: seeds that ran on different devices or precisions are averaged together in: {names}"]
+        what = "are averaged together in" if counted else "stand side by side in"
+        lines += ["", f"Note: seeds that ran on different devices or precisions {what}: {names}"]
     errors = sorted(exp_dir.glob("*/seed*.error.txt"))
     if errors:
         lines += ["", f"{len(errors)} failed runs left a traceback, e.g. {errors[0]}"]
@@ -216,11 +250,12 @@ def main(argv: list[str] | None = None) -> int:
     if not args.no_save:
         stamp = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
         command = shlex.join(["python", "-m", "jepalab.report", *(sys.argv[1:] if argv is None else argv)])
-        table_path = exp_dir / "report.md"
+        stem = "report_seeds" if args.per_seed else "report"  # the two layouts do not overwrite each other
+        table_path, csv_path = exp_dir / f"{stem}.md", exp_dir / f"{stem}.csv"
         header = f"Generated {stamp} with `{command}`"
         table_path.write_text(header + "\n\n" + "\n".join(lines) + "\n", encoding="utf-8")
-        write_csv(exp_dir / "report.csv")
-        written += [table_path, exp_dir / "report.csv"]
+        write_csv(csv_path)
+        written += [table_path, csv_path]
     if args.csv:
         write_csv(Path(args.csv))
         written.append(Path(args.csv))

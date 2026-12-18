@@ -21,7 +21,8 @@ def fit(model, world, params: list[Tensor], steps: int, cfg, loss_fn: Callable,
         log: Callable[[str], None] | None = None) -> tuple[list[dict], bool]:
     """AdamW with warm-up and cosine decay.
 
-    model   needs update_target(momentum)
+    model   needs update_target(momentum); if it has set_step(step), it is told the number of
+            the step before that step's loss is computed (for losses that follow a schedule)
     cfg     needs batch, lr, weight_decay, warmup, grad_clip, ema_start, log_every, track_every
     loss_fn maps a batch to (loss, dict of named parts)
     tracker is called with the step number every cfg.track_every steps, before the update,
@@ -36,6 +37,7 @@ def fit(model, world, params: list[Tensor], steps: int, cfg, loss_fn: Callable,
         return warm * (0.1 + 0.45 * (1.0 + math.cos(math.pi * step / max(1, steps))))
 
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_scale)
+    set_step = getattr(model, "set_step", None)
     history: list[dict] = []
     sums: dict[str, Tensor] = {}
     count = 0
@@ -43,6 +45,8 @@ def fit(model, world, params: list[Tensor], steps: int, cfg, loss_fn: Callable,
     for step in range(steps):
         if tracker is not None and cfg.track_every > 0 and step % cfg.track_every == 0:
             tracker(step)
+        if set_step is not None:
+            set_step(step)
         loss, parts = loss_fn(world.sample(cfg.batch))
         opt.zero_grad(set_to_none=True)
         loss.backward()

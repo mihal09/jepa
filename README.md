@@ -1,12 +1,14 @@
 # jepalab
 
 Stanowisko do eksperymentów z kolapsem reprezentacji w JEPA: syntetyczny świat ze znanymi
-czynnikami, mały model świata i pięć eksperymentów.
+czynnikami, mały model świata i dziewięć eksperymentów.
 
-**Stan:** kod jest napisany i sprawdzony statycznie (składnia, linter, kontroler typów, dwa
-niezależne przeglądy kodu). Żaden eksperyment nie był jeszcze uruchomiony, więc pierwszym krokiem
-powinien być test dymny (`--smoke`). Hiperparametry są wartościami startowymi z literatury i nie
-były strojone.
+**Stan:** eksperymenty 1–5 zostały uruchomione, a ich wyniki są w `results/`. Eksperymenty 6–9
+są dalszym ciągiem tych wyników. Ich kod (faza wstępna z samą kotwicą, osobne seedy danych i szumu,
+mieszany regularyzator, zapis udziałów składników w trakcie uczenia) przeszedł test dymny na GPU
+Apple (MPS), ale żaden run pełnej długości jeszcze nie powstał. Na karcie NVIDIA pierwszym krokiem
+powinien być test dymny (`--smoke`).
+Hiperparametry są wartościami startowymi z literatury i nie były strojone.
 
 ## Szybki start
 
@@ -45,7 +47,7 @@ obraz rysuje ten sam renderer.
 | Spacja | pauza; w pauzie strzałka, kliknięcie albo N przesuwa świat o jeden krok |
 | R | nowy epizod |
 | `+`, `-` | szybciej, wolniej |
-| 1–9, 0, Tab | światy eksperymentów: `exp1/clean`, `exp1/static`, `exp2/moving`, `exp2/walls`, `exp3/low`, `exp3/mid`, `exp3/high`, `exp4/ou`, `exp4/ou_static`, `exp4/agent`; Tab przechodzi do następnego |
+| 1–9, 0, Tab | światy eksperymentów: `exp1/clean`, `exp1/static`, `exp2/moving`, `exp2/walls`, `exp3/low`, `exp3/mid`, `exp3/high`, `exp4/ou`, `exp4/ou_static`, `exp4/agent`; Tab przechodzi do następnego, także do światów bez własnej cyfry (`exp9/full`, `exp9/noslow`) |
 | B | tło: brak, statyczne, zmienne |
 | M, X, L, O | włącz lub wyłącz: ruchomy dystraktor, obiekt losowy, ścianę, obiekty OU |
 | G | nagroda: odległość od środka albo od obiektu losowego |
@@ -60,8 +62,9 @@ Opcje: `--world NAZWA` (pełna nazwa albo sama końcówka, np. `walls`), `--set 
 pikselach), `--seed`.
 
 Wszystko poza agentem (dystraktor, obiekt losowy, obiekty OU, tło) idzie po trajektorii wylosowanej
-na początku epizodu przez ten sam kod, który tworzy dane treningowe. W światach `exp4/ou` i
-`exp4/ou_static` nie ma agenta, więc można tylko patrzeć. Podgląd wymaga ekranu i biblioteki
+na początku epizodu przez ten sam kod, który tworzy dane treningowe. W światach `exp4/ou`,
+`exp4/ou_static`, `exp9/full` i `exp9/noslow` nie ma agenta, więc można tylko patrzeć. Eksperymenty
+6–8 używają światów z eksperymentów 1 i 2. Podgląd wymaga ekranu i biblioteki
 pygame, której same eksperymenty nie używają, stąd `--group play`.
 
 ## Komendy do uruchomienia eksperymentów
@@ -76,7 +79,8 @@ ani nadpisywany: siatka zgłasza to na początku i na końcu, a decyzję podejmu
 ### Test dymny wszystkiego
 
 ```bash
-for e in exp1 exp2 exp3 exp4 exp5; do uv run python -m jepalab.run $e --smoke; done
+for e in exp1 exp2 exp3 exp4 exp5 exp6 exp7 exp8 exp9; do uv run python -m jepalab.run $e --smoke; done
+for e in exp6 exp7 exp8 exp9; do uv run python -m jepalab.run $e --smoke; done   # tylko nowe eksperymenty
 ```
 
 Każdy warunek robi kilka kroków, a wyniki trafiają do `results/_smoke/`. Test dymny eksperymentu 5
@@ -131,6 +135,41 @@ uv run python -m jepalab.run exp5 --set epochs=100 --out results_100ep   # dłu�
 uv run python -m jepalab.report exp5
 ```
 
+### Eksperyment 6: wczesny wyścig
+
+```bash
+uv run python -m jepalab.run exp6 --smoke
+uv run python -m jepalab.run exp6 --seeds 0 1 2 3                        # całość: 32 runy, ok. 2 h 15 min
+uv run python -m jepalab.run exp6 --seeds 0 1 2 3 --only moving-repeat   # sama powtórka exp2: 4 runy
+uv run python -m jepalab.report exp6 --per-seed                          # każdy run w osobnym wierszu
+```
+
+### Eksperyment 7: kiedy kotwica działa
+
+```bash
+uv run python -m jepalab.run exp7 --smoke
+uv run python -m jepalab.run exp7 --only 'static-*' --seeds 0 1   # wersja krótka, część 1: 8 runów
+uv run python -m jepalab.run exp7 --only 'moving-*' --seeds 1 3   # część 2: seedy, na których w exp2 wygrał dystraktor
+uv run python -m jepalab.run exp7 --seeds 0 1 2 3                 # całość: 32 runy, ok. 2 h 15 min
+uv run python -m jepalab.report exp7 --per-seed
+```
+
+### Eksperyment 8: częściowa adaptacja
+
+```bash
+uv run python -m jepalab.run exp8 --smoke
+uv run python -m jepalab.run exp8 --seeds 0 1                     # 12 runów, ok. 50 min
+uv run python -m jepalab.report exp8
+```
+
+### Eksperyment 9: horyzont jako filtr
+
+```bash
+uv run python -m jepalab.run exp9 --smoke
+uv run python -m jepalab.run exp9 --seeds 0                       # 12 runów, ok. 70 min
+uv run python -m jepalab.report exp9 --only '*:h0*' --metrics 'sens/*' 'lin_r2/*' rankme
+```
+
 ### Wybrane warunki
 
 ```bash
@@ -169,12 +208,13 @@ Nic istotnego nie istnieje tylko w terminalu.
 
 | Plik | Zawartość |
 |---|---|
-| `results/<exp>/run.log` | wszystko, co wypisała siatka, z datą i godziną, dopisywane przy każdym uruchomieniu: polecenie, urządzenie, wersje, postęp każdego runu (strata i jej składniki co 200 kroków, efektywny rząd co 500 kroków), jednolinijkowy wynik runu, błędy i ostrzeżenia Pythona |
-| `results/<exp>/<warunek>/seed<k>.json` | pełny wynik runu: konfiguracja, metryki, historia strat, przebieg efektywnego rzędu, czas uczenia, urządzenie, polecenie, wersje, czas startu i końca |
+| `results/<exp>/run.log` | wszystko, co wypisała siatka, z datą i godziną, dopisywane przy każdym uruchomieniu: polecenie, urządzenie, wersje, postęp każdego runu (strata i jej składniki co 200 kroków; efektywny rząd, a w modelu płaskim także udziały składników obrazu w kodzie, co 500 kroków), jednolinijkowy wynik runu, błędy i ostrzeżenia Pythona |
+| `results/<exp>/<warunek>/seed<k>.json` | pełny wynik runu: konfiguracja, metryki, historia strat (`history`, a dla fazy wstępnej i dla predyktora dotrenowanego po fakcie `prime_history` i `posthoc_history`), przebieg efektywnego rzędu i udziałów składników w trakcie uczenia (`track`), czas uczenia, urządzenie, polecenie, wersje, czas startu i końca |
 | `results/<exp>/<warunek>/seed<k>.log` | linie tego jednego runu; zostają także wtedy, gdy run zostanie przerwany w połowie |
 | `results/<exp>/<warunek>/seed<k>.error.txt` | traceback, jeśli run rzucił wyjątek (pozostałe runy lecą dalej) |
 | `results/<exp>/<warunek>/seed<k>.json.stale` | starszy wynik odsunięty na bok, gdy ponowny run (`--force`) się nie powiódł; raport go nie czyta |
 | `results/<exp>/report.md`, `report.csv` | ostatnio wydrukowana tabela oraz komplet metryk wszystkich wierszy (średnia, CI, liczba seedów); zapisuje je każde wywołanie `jepalab.report` |
+| `results/<exp>/report_seeds.md`, `report_seeds.csv` | to samo w układzie `--per-seed`: każdy run w osobnym wierszu |
 | `results/_smoke/…` | to samo dla testów dymnych |
 | `results/play/*.png` | zrzuty okna z podglądu (klawisz P) |
 
@@ -183,6 +223,13 @@ wcale. Dwie rzeczy nie są zapisywane: wagi modeli oraz częściowy stan runu. R
 połowie zostawia tylko swój log i przy wznowieniu liczy się od początku.
 
 `--quiet` ukrywa linie postępu w terminalu, ale w plikach zostają.
+
+Przebieg `track` w modelu płaskim powstaje na stałym zestawie 64 epizodów: co `track_every` kroków
+enkoder koduje je bez zmian oraz po podmianie każdego składnika obrazu z osobna, z czego liczone są
+`rankme`, `total_std` i udziały `sens/<składnik>` (te same co w pomiarze końcowym, tylko na mniejszej
+próbie). Pierwszy wiersz, krok 0, opisuje sieć przed pierwszą aktualizacją. Eksperymenty 6–8
+zapisują gęściej (co 10, 50 i 100 kroków). Plik JSON trzyma wszystkie wiersze, a log pokazuje je
+najwyżej tak często jak straty. Wyniki sprzed tej zmiany mają w `track` tylko rząd i skalę.
 
 ## Urządzenie
 
@@ -215,7 +262,7 @@ locie na urządzeniu. Rozmiar zmienia `--set world.size=64`. Dostępne czynniki:
 | `agent` | biała kropka | przesunięcie o akcję 2D | `agent` (domyślnie) |
 | `distractor` | cyjan | stała prędkość, odbicia od ścian | `distractor` |
 | `stoch` | magenta | błądzenie losowe o kroku `stoch_sigma` | `stochastic` |
-| `ou0…` | czerwony, zielony, niebieski | procesy OU o czasach dekorelacji `ou_taus` | `ou_taus` |
+| `ou0…` | czerwony, zielony, niebieski, żółty | procesy OU o czasach dekorelacji `ou_taus` | `ou_taus` |
 | `wall` | pionowa ściana z drzwiami | stała w epizodzie, blokuje agenta | `walls` |
 | tło | szum 8×8 rozciągnięty na klatkę | `static`: jeden wzór na epizod; `changing`: nowy co klatkę | `background` |
 
@@ -223,6 +270,37 @@ locie na urządzeniu. Rozmiar zmienia `--set world.size=64`. Dostępne czynniki:
 BatchNorm, żeby statystyki batcha same nie przeciwdziałały kolapsowi) daje 64-wymiarowy embedding
 klatki. Predyktor MLP przewiduje embedding następnej klatki z bieżącego i z akcji. Strata to
 predykcja o krok, rollout od pierwszej klatki, regularyzator i opcjonalne kotwice.
+
+Pola modelu płaskiego dodane dla eksperymentów 6–8 (przy wartościach domyślnych nic nie zmieniają):
+
+| Pole | Znaczenie |
+|---|---|
+| `data_seed` | seed strumienia epizodów treningowych; −1 = seed runu |
+| `noise_seed` | seed tego, co uczenie losuje po utworzeniu sieci, przede wszystkim losowych kierunków SIGReg; −1 = dalszy ciąg strumienia, z którego wylosowano wagi |
+| `prime_steps` | długość fazy wstępnej przed przebiegiem właściwym, w której enkoder uczą same kotwice; 0 = brak |
+| `prime_only` | kotwice działają tylko w fazie wstępnej, a w przebiegu właściwym już nie |
+| `anchor_start` | krok przebiegu właściwego, w którym kotwice dochodzą do straty |
+| `reg_mode=mixed`, `reg_mix` | regularyzator jako suma członu po batchu (waga 1 − `reg_mix`) i członu wewnątrz epizodu (waga `reg_mix`) |
+
+Seed runu (`--seeds`) losuje wagi początkowe i, dopóki powyższe pola na to pozwalają, całą resztę.
+Epizody pomiarów końcowych zależą zawsze od seeda runu. Przy ustawionym `noise_seed` wracają do
+niego także losowania samych pomiarów (cele i próbki planowania, sondy MLP), więc runy różniące się
+tylko `data_seed` albo `noise_seed` są mierzone identycznie.
+
+Faza wstępna ma własny optymalizator i własny przebieg tempa uczenia. Przebieg właściwy zaczyna
+potem od nowa, ze świeżym optymalizatorem i zwykłą rozgrzewką, więc różni się od zwykłego runu
+tylko punktem startu enkodera (i głowic kotwic). Predyktor w fazie wstępnej się nie uczy, a przy
+`target=ema` sieć docelowa jest po niej wyrównywana do enkodera. Faza wstępna bierze epizody z
+osobnego strumienia, więc przebieg właściwy dostaje te same epizody co run o tym samym seedzie bez
+fazy wstępnej, a na GPU także te same kierunki SIGReg (kotwice poza `tdisc` niczego nie losują).
+Takie dwa runy można porównywać parami, seed po seedzie. Kroki fazy wstępnej mają w `track` numery
+ujemne (od −`prime_steps`), wiersz kroku 0 opisuje sieć po fazie wstępnej, a straty tej fazy są w
+pliku JSON pod `prime_history` (z własną numeracją kroków, od 1 do `prime_steps`).
+
+Kotwice dochodzące w trakcie przebiegu (`anchor_start`) narastają liniowo przez `warmup` kroków
+(domyślnie 300). Włączone skokowo trafiłyby na optymalizator, którego kroki są dobrane do
+pozostałych strat. Kotwice wyłączone są nadal liczone i zapisywane w historii strat, tylko nie
+wysyłają gradientu.
 
 **Pomiary (`metrics.py`, `planning.py`).** Sondy są dopasowywane na jednych epizodach i oceniane
 na innych.
@@ -385,10 +463,132 @@ Progi podane niżej to propozycje. Warto je zatwierdzić lub zmienić przed uruc
 - Pierwsze uruchomienie pobiera CIFAR-10 (ok. 170 MB) do `data/`. Domyślnie 50 epok; więcej przez
   `--set epochs=100`.
 
+### Eksperyment 6: wczesny wyścig (`exp6`, 8 warunków)
+
+- **Punkt wyjścia:** w `exp2/moving-baseline` (agent i ruchomy dystraktor, SIGReg po batchu) kod
+  trzyma albo agenta, albo dystraktor, nigdy oba. Na 12 seedach agent wygrał 8 razy, dystraktor 4
+  razy (seedy 1, 3, 5, 11). O wyniku rozstrzyga pierwsze 200 kroków i później już się on nie
+  zmienia.
+- **Pytanie:** która część seeda rozstrzyga: wagi początkowe, kolejność epizodów treningowych czy
+  losowe kierunki regularyzatora?
+- **Warunki:** świat i konfiguracja jak w `exp2/moving-baseline`. Seed podany w `--seeds` losuje w
+  każdym warunku wagi początkowe.
+
+| Warunek | Epizody (`data_seed`) | Kierunki SIGReg (`noise_seed`) | Po co |
+|---|---|---|---|
+| `moving-repeat` | seed runu | dalszy ciąg strumienia wag | powtórka `exp2/moving-baseline`: czy ten sam seed daje dwa razy tego samego zwycięzcę |
+| `moving-data0` | 0 | 0 | środek krzyża |
+| `moving-data1…3` | 1, 2, 3 | 0 | zmienia się tylko kolejność epizodów |
+| `moving-noise1…3` | 0 | 1, 2, 3 | zmieniają się tylko kierunki regularyzatora |
+
+- **Zapis:** udziały `sens/agent` i `sens/distractor` co 10 kroków (`track`), straty uśredniane co
+  50 kroków. Wiersz kroku 0 pokazuje, którego obiektu sieć „słucha” bardziej przed uczeniem.
+- **Jak czytać:** `report exp6 --per-seed`. Zwycięzcą runu jest składnik, którego `sens` wychodzi
+  ok. 1. Jeśli rozstrzygają wagi początkowe, dany seed ma tego samego zwycięzcę we wszystkich
+  siedmiu warunkach krzyża, a stosunek udziałów w kroku 0 przewiduje wynik. Jeśli rozstrzyga
+  kolejność epizodów, zwycięzca zmienia się w ramieniu `data`, a w ramieniu `noise` nie; dla
+  kierunków odwrotnie.
+- **Oczekuję**, bez dużej pewności, że rozstrzygają wagi początkowe: epizody i kierunki są
+  losowane od nowa w każdym kroku, więc ich wpływ się uśrednia, a wagi działają przez cały wyścig.
+- **Obala:** zwycięzca zmienia się w obrębie jednego seeda między warunkami krzyża na co najmniej
+  dwóch z czterech seedów.
+- Najpierw trzeba spojrzeć na `moving-repeat`. Przebiegi na karcie NVIDIA nie muszą być powtarzalne
+  co do bitu (`cudnn.benchmark`), więc jeśli powtórka daje innego zwycięzcę niż `exp2` na tym samym
+  seedzie, wynik nie jest funkcją seeda i krzyż można czytać tylko statystycznie, na większej
+  liczbie seedów.
+
+### Eksperyment 7: kiedy kotwica działa (`exp7`, 8 warunków)
+
+- **Punkt wyjścia:** kotwica IDM z wagą 1 od pierwszego kroku nie zadziałała nigdzie, gdzie
+  regularyzator znalazł sobie inną treść. W `exp1/static-sigreg-idm` (4 seedy) strata IDM przez
+  całe uczenie stoi na 0,333, czyli na wartości, którą daje odpowiedź „zawsze zero”. W
+  `exp2/moving-idm` schodzi tylko na seedach, na których agent i tak wygrał wyścig (0 i 2), a na
+  seedach 1 i 3 stoi na 0,333.
+- **Pytanie:** czy to kwestia momentu (kotwica nie zdąża, zanim kod się ustali), siły (waga 1 to
+  za mało), czy kod raz ustalony jest dla kotwicy zamknięty?
+- **Warunki:** `<świat>-<wariant>`, światy `static` (statyczne tło) i `moving` (dystraktor).
+
+| Wariant | Co się dzieje | Co sprawdza |
+|---|---|---|
+| `idm-prime` | faza wstępna: 1000 kroków samej kotwicy (waga 1). Potem zwykły przebieg bez żadnej kotwicy | czy wystarczy samo pierwszeństwo: przebieg różni się od `baseline` tylko enkoderem, od którego startuje |
+| `idm-first` | ta sama faza wstępna, a w przebiegu właściwym kotwica zostaje (waga 1) | pierwszeństwo razem z dalszą obecnością kotwicy, która już działa |
+| `idm100` | bez fazy wstępnej, waga 100 od pierwszego kroku | siłę |
+| `idm100-late` | bez fazy wstępnej; kotwica z wagą 100 dochodzi w kroku 1000 i narasta przez 300 kroków | czy silna kotwica odzyska czynnik, który już wypadł |
+
+- **Odniesienie:** waga 1 od kroku 0 to `exp1/static-sigreg-idm` i `exp2/moving-idm` (po 4 seedy),
+  a brak kotwicy to `exp2/static-baseline` (4 seedy) i `exp2/moving-baseline` (12 seedów).
+  Porównanie jest parami po seedzie: każdy wariant startuje z tych samych wylosowanych wag enkodera
+  i predyktora co run odniesienia o tym samym seedzie (faza wstępna zmienia potem enkoder), a w
+  przebiegu właściwym dostaje te same epizody i (na GPU) te same kierunki SIGReg. W `moving`
+  dystraktor wygrał bez kotwicy na seedach 1, 3, 5 i 11, więc to na nich widać, czy wariant odwraca
+  wynik.
+- **Zapis:** udziały składników co 50 kroków, straty uśredniane co 50 kroków. Kroki fazy wstępnej
+  mają w `track` numery od −1000 do −50, a jej straty są w `prime_history`.
+- **Jak czytać:** `sens/agent`, `lin_r2/agent`, `plan_success` oraz strata `idm` (0,333 = kotwica
+  martwa). Najpierw `prime_history`: jeśli strata `idm` nie spadła tam wyraźnie poniżej 0,333,
+  kotwica sama nie nauczyła się w 1000 kroków i oba warianty z fazą wstępną nic nie rozstrzygają
+  (wtedy dłuższa faza: `--only '*-idm-prime' '*-idm-first' --set prime_steps=3000 --out results_prime3000`).
+  Wiersz kroku 0 w `track` mówi, ile kodu zajmuje agent po fazie wstępnej, a dalsze wiersze, czy z
+  niego wypada. W `idm-prime` strata `idm` w przebiegu właściwym jest liczona zamrożoną głowicą na
+  zmieniającym się kodzie, więc jej wzrost nie znaczy jeszcze, że agent wypadł: o tym mówi `sens`.
+- **Oczekuję**, jeśli decyduje pierwszeństwo: `idm-prime` i `idm-first` kodują agenta w obu
+  światach (`lin_r2/agent` ≥ 0,9; `sens/agent` mówi, jaką część kodu zajmuje), `idm100` też, a
+  `idm100-late` nie.
+- **Obala:** hipotezę pierwszeństwa obala `idm-prime` bez agenta w kodzie, mimo że po fazie
+  wstępnej agent w nim był. Hipotezę zamkniętego kodu obala `idm100-late` z agentem w kodzie. Jeśli
+  z czterech wariantów działa tylko `idm100`, decyduje siła, a nie moment.
+
+### Eksperyment 8: częściowa adaptacja (`exp8`, 6 warunków)
+
+- **Punkt wyjścia:** SIGReg po batchu (`baseline`) trzyma to, co w epizodzie stałe (tło w
+  `static`, ścianę w `walls`), i gubi agenta: planowanie 0–5%. SIGReg wewnątrz epizodu
+  (`centered`) trzyma agenta i gubi wszystko, co stałe, także ścianę: planowanie 100% w `static`,
+  ale 89–92% w `walls`, gdzie kontrola nadzorowana, która zna ścianę, ma 98%.
+- **Pytanie:** czy mieszanina obu członów daje kod z agentem i ze ścianą, czy jedna strona nadal
+  bierze cały kod?
+- **Warunki:** `<świat>-mixed<p>` dla p = 10, 50, 90, światy `static` i `walls`. Regularyzator to
+  (1 − p/100) · człon po batchu + (p/100) · człon wewnątrz epizodu. Końce skali już istnieją:
+  `exp2/<świat>-baseline` (p = 0) i `exp2/<świat>-centered` (p = 100), po 4 seedy.
+- **Jak czytać:** `sens/agent` obok `sens/wall` lub `sens/background`, `lin_r2/wall`,
+  `plan_success`, a do tego `static_frac` i `total_std`. Oba człony da się spełnić naraz tylko
+  wtedy, gdy część kodu stała w epizodzie niesie ok. 1/16 wariancji. W kodzie z `centered` niesie
+  ona 70–76%, więc mieszanina nie jest neutralną interpolacją: naciska na kod, który w obrębie
+  epizodu zmienia się szybciej.
+- **Oczekuję:** agent w kodzie przy każdym p (członu wewnątrz epizodu nie da się spełnić niczym,
+  co w epizodzie stoi). Czy treść stała zostaje obok niego, nie wiem: to jest właściwy wynik.
+- **Obala** hipotezę „zwycięzca bierze wszystko”: `sens/agent` oraz `sens/wall` (albo
+  `sens/background`) powyżej 0,1 w tym samym runie. W `walls` taki kod powinien też podnieść
+  `plan_success` ponad wynik `centered`.
+
+### Eksperyment 9: horyzont jako filtr (`exp9`, 12 warunków)
+
+- **Punkt wyjścia:** w eksperymencie 4 głowica o horyzoncie 10 trzyma tylko najwolniejszy obiekt,
+  a głowica o horyzoncie 1 dwa wolniejsze, niezależnie od poziomu, na którym siedzi (jeden seed).
+  Najszybszy obiekt (czas dekorelacji 3 klatki) wypada z ostatniego poziomu już przy horyzoncie 1,
+  chociaż jego pozycja po jednej klatce jest nadal skorelowana z obecną na poziomie 0,72.
+- **Pytanie:** czy obiekt zostaje w kodzie według własnej przewidywalności na danym horyzoncie,
+  czy według miejsca w kolejności obiektów (zostaje ten, kto jest najbardziej przewidywalny z
+  obecnych)?
+- **Warunki:** model z eksperymentu 4 z jedną głowicą na ostatnim poziomie (zwykły JEPA z celem
+  EMA), jeden horyzont na run.
+  - `full-k<k>`: cztery obiekty OU o czasach dekorelacji τ = 6, 12, 24 i 48 klatek, horyzont
+    k = 1, 2, 3, 4, 6, 8, 12, 16, 20.
+  - `noslow-k<k>`: ten sam świat bez najwolniejszego obiektu, k = 8, 12, 16.
+- **Jak czytać:** `sens/ou<i>` każdego obiektu jako funkcja ilorazu k/τ. Horyzonty są dobrane tak,
+  że ilorazy 1/6, 1/4, 1/3, 1/2 i 2/3 występują dla co najmniej trzech obiektów, więc krzywe
+  obiektów da się nałożyć na siebie punkt w punkt.
+- **Oczekuję**, jeśli decyduje własna przewidywalność: krzywe czterech obiektów pokrywają się na
+  osi k/τ, a w `noslow` obiekt o τ = 24 wypada przy tym samym k co w `full`.
+- **Obala** tę hipotezę na rzecz kolejności: krzywe się nie pokrywają (najwolniejszy obecny obiekt
+  zostaje zawsze, pozostałe wypadają wcześniej, niż wynikałoby z ich k/τ), a w `noslow` obiekt o
+  τ = 24 jest w kodzie przy horyzoncie, przy którym w `full` go nie było.
+- Przy k = 20 z epizodu o 24 klatkach zostają tylko 4 pary (klatka, klatka o 20 późniejsza), więc
+  gradient jest tam bardziej zaszumiony niż przy krótkich horyzontach.
+
 ## Opcje
 
 ```bash
-uv run python -m jepalab.run <exp1..exp5> [opcje]
+uv run python -m jepalab.run <exp1..exp9> [opcje]
 ```
 
 | Opcja | Działanie |
@@ -413,10 +613,18 @@ uv run python -m jepalab.report exp1 --smoke                       # wyniki test
 uv run python -m jepalab.report exp1 --names                       # jakie metryki istnieją
 uv run python -m jepalab.report exp4 --metrics 'future_r2/*' copy_skill
 uv run python -m jepalab.report exp4 --only 'ou-B*' --csv exp4.csv
+uv run python -m jepalab.report exp2 --per-seed --only 'moving-*'  # każdy run w osobnym wierszu
 ```
 
 Raport czyta wyniki z katalogu podanego w `--out` (domyślnie `results/`) i zapisuje tam
-`report.md` oraz `report.csv`; `--no-save` to wyłącza.
+`report.md` oraz `report.csv`; `--no-save` to wyłącza. Średnia po seedach nie opisuje żadnego z
+nich, gdy seedy kończą w różnych miejscach (jak w świecie `moving`, gdzie kod trzyma albo agenta,
+albo dystraktor). Wtedy `--per-seed` pokazuje każdy run w wierszu `<wiersz> [seed k]` i zapisuje
+tabelę jako `report_seeds.md` i `report_seeds.csv`.
+
+Wynik zapisany, zanim konfiguracja dostała nowe pole, liczy się jako zrobiony z neutralną wartością
+tego pola (`compat.py`). Dzięki temu runy eksperymentów 1–3 sprzed dodania fazy wstępnej i osobnych
+seedów są nadal pomijane jako gotowe, a raport nie ostrzega o mieszaniu konfiguracji.
 
 `--set` i `--steps` działają na wszystkie wybrane warunki, także na pola, które je od siebie
 odróżniają, więc zwykle łączy się je z `--only`. Wyniki z nadpisaną konfiguracją trafiłyby do tego
@@ -428,14 +636,34 @@ wartości się sumują.
 ## Koszt
 
 Eksperymenty 1–4 to 100 warunków, czyli 300 runów przy trzech seedach, a eksperyment 5 to 9
-dłuższych runów. Czas jednego runu nie jest zmierzony. Rozsądna kolejność: `--smoke`, potem jeden
-seed eksperymentu 1 (26 runów), i dopiero po zmierzeniu czasu decyzja o reszcie. Czas każdego runu
-jest w `run.log` i w metryce `train_minutes`.
+dłuższych runów. Zmierzone na karcie RTX 4070 Ti SUPER, razem z pomiarami końcowymi: run modelu
+płaskiego (eksperymenty 1–3) ok. 4 min, hierarchicznego (eksperyment 4) ok. 5,5 min, CIFAR
+(eksperyment 5) ok. 20 min. Czas każdego runu jest w `run.log` i w metryce `train_minutes`.
+
+| Eksperyment | Runy w polecanym wariancie | Szacowany czas |
+|---|---|---|
+| 6 | 32 (8 warunków × seedy 0–3) | ok. 2 h 15 min (gęsty zapis dodaje ok. 10%) |
+| 7 | 16 w wersji krótkiej, 32 w pełnej | ok. 1 h 10 min albo ok. 2 h 15 min (faza wstępna wydłuża połowę runów o ok. 10%) |
+| 8 | 12 (6 warunków × seedy 0 i 1) | ok. 50 min |
+| 9 | 12 (jeden seed) | ok. 70 min |
+
+Czasy eksperymentów 6–9 są szacunkiem z powyższych pomiarów, a nie pomiarem.
 
 ## Zastrzeżenia
 
-- Żaden eksperyment nie był jeszcze uruchomiony. Mimo dwóch przeglądów i kontroli statycznej
-  pierwszy run może ujawnić błędy, dlatego najpierw `--smoke`.
+- Kod eksperymentów 6–9 przeszedł tylko test dymny (po kilka kroków na warunek, na GPU Apple).
+  Runów pełnej długości jeszcze nie było, a na CUDA nie był uruchamiany wcale, dlatego najpierw
+  `--smoke`. W eksperymentach 1–5 uczenie przebiega tak jak przed tą zmianą: nowe pola mają
+  wartości domyślne, przy których strata jest liczona tak samo. W teście dymnym eksperymentów 1–3
+  kod sprzed zmiany i po niej daje liczby identyczne co do bitu, a zapisane wyniki eksperymentów
+  1–5 są nadal rozpoznawane jako gotowe. W modelu płaskim dochodzi tylko zapis udziałów składników
+  w `track`, który nie zużywa liczb losowych uczenia.
+- Opisy „Oczekuję” przy eksperymentach 1–5 powstały przed ich uruchomieniem i nie były potem
+  zmieniane. Część z nich się nie potwierdziła; aktualny stan wiedzy jest w punktach „Punkt
+  wyjścia” przy eksperymentach 6–9.
+- Przebiegi na karcie NVIDIA nie muszą być powtarzalne co do bitu (`cudnn.benchmark`), więc ten sam
+  seed i ta sama konfiguracja mogą dać liczby różniące się na dalszych miejscach po przecinku. Na
+  GPU Apple dwa przebiegi testu dymnego dały liczby identyczne.
 - Hiperparametry (wagi strat, liczba kroków, szerokości sieci) nie były strojone. Uczciwe
   porównanie wymaga takiego samego budżetu strojenia dla każdej metody. Dotyczy to zwłaszcza wagi
   regularyzatora `reg_w` w eksperymencie 2: wspólna skala trybów SIGReg usuwa jedną oczywistą
@@ -466,5 +694,6 @@ jest w `run.log` i w metryce `train_minutes`.
 | `jepalab/cifar.py` | eksperyment 5 |
 | `jepalab/experiments.py` | rejestr warunków |
 | `jepalab/run.py`, `jepalab/report.py` | uruchamianie, logi i tabele |
+| `jepalab/compat.py` | neutralne wartości pól konfiguracji dodanych po powstaniu starszych wyników |
 | `jepalab/overrides.py` | nadpisywanie pól konfiguracji z linii poleceń (`--set`) |
 | `jepalab/play.py` | podgląd świata i ręczne sterowanie agentem |

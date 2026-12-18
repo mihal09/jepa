@@ -8,14 +8,16 @@
 Nothing of value lives only in the terminal. A grid leaves in results/<experiment>/:
 
     run.log                        every line the grid printed, time-stamped, appended across invocations
-    <condition>/seed<k>.json       configuration, metrics, loss history, rank tracking and provenance of a run
+    <condition>/seed<k>.json       configuration, metrics, loss history, tracking during training, provenance
     <condition>/seed<k>.log        the lines of that run alone (kept even if the run is killed half-way)
     <condition>/seed<k>.error.txt  the traceback, if the run failed
 
 A run whose JSON file exists is skipped, so an interrupted grid resumes where it stopped. That
 holds only if the file was made with the same configuration: a result of a different
 configuration (another --steps or --set, or defaults that have changed since) is neither reused
-nor overwritten, and the run is refused until --force or a separate --out is given.
+nor overwritten, and the run is refused until --force or a separate --out is given. A result
+that is older than a configuration field counts as made with that field's neutral value
+(compat.py), so adding a field does not orphan the results that exist.
 """
 
 from __future__ import annotations
@@ -41,6 +43,7 @@ import torch
 
 from . import ROOT
 from .cifar import run_cifar
+from .compat import with_later_fields
 from .device import pick_device
 from .experiments import EXPERIMENTS, Condition, shrink
 from .flat import run_flat
@@ -166,11 +169,13 @@ def write_json(path: Path, result: dict) -> None:
 
 
 def same_config(path: Path, cfg) -> bool:
-    """Whether the result file at `path` was made with exactly the configuration `cfg`."""
+    """Whether the result file at `path` was made with the configuration `cfg`. Fields that the
+    file is too old to hold are read at their neutral values."""
     try:
         with path.open(encoding="utf-8") as handle:
-            stored = json.load(handle).get("config")
-    except (OSError, ValueError, AttributeError):
+            data = json.load(handle)
+        stored = with_later_fields(data.get("kind"), data["config"])
+    except (OSError, ValueError, AttributeError, KeyError, TypeError):
         return False
     # Compare in the form a configuration has after a trip through JSON (tuples become lists).
     return stored == json.loads(json.dumps(_clean(dataclasses.asdict(cfg))))
