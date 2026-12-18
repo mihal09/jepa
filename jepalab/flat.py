@@ -75,7 +75,11 @@ class FlatCfg:
     # fresh optimiser and schedule, so it is an ordinary run from another starting point.
     prime_steps: int = 0
     prime_only: bool = False  # the anchors act in the priming phase and not in the run proper
-    anchor_start: int = 0  # step of the run proper at which the anchors join, rising over `warmup` steps
+    # Step of the run proper at which the anchors join, at full weight. The optimiser starts
+    # afresh there (empty moment estimates, a new warm-up), so the anchors meet what they meet at
+    # the start of a run, only with a network that has settled. Up to that step the run is the
+    # run without anchors. Without any anchor only the restart is left, which makes a control.
+    anchor_start: int = 0
     # post-hoc arm: learn the encoder from passive video, freeze it, then fit an action predictor
     posthoc: bool = False
     posthoc_steps: int = 3000
@@ -133,6 +137,7 @@ class FlatModel(nn.Module):
             if 0 < cfg.steps <= cfg.anchor_start:
                 raise ValueError("anchor_start must be smaller than the number of training steps")
         self.prime_steps = cfg.prime_steps if jepa else 0
+        self.anchor_start = cfg.anchor_start if jepa else 0
         self.step = 0  # the training step whose loss is being computed; `fit` keeps it current
         self.posthoc = jepa and cfg.posthoc
         self.adapt = jepa and cfg.adapt_repr
@@ -195,17 +200,10 @@ class FlatModel(nn.Module):
     def set_step(self, step: int) -> None:
         self.step = step
 
-    def _anchor_gate(self) -> float:
-        """Multiplier of the anchors at the current step of the run proper: 0 if they act in the
-        priming phase only, 0 before anchor_start, then a linear rise over cfg.warmup steps,
-        otherwise 1. The rise is there because anchors that joined at full weight would meet an
-        optimiser whose step sizes are tuned to the other losses alone."""
-        cfg = self.cfg
-        if cfg.prime_only or self.step < cfg.anchor_start:
-            return 0.0
-        if cfg.anchor_start <= 0:
-            return 1.0
-        return min(1.0, (self.step - cfg.anchor_start + 1) / max(1, cfg.warmup))
+    def _anchors_active(self) -> bool:
+        """Whether the anchors count at the current step of the run proper: not if they act in
+        the priming phase only, and not before anchor_start."""
+        return not self.cfg.prime_only and self.step >= self.anchor_start
 
     # ------------------------------------------------------------------ losses
 
@@ -249,34 +247,40 @@ class FlatModel(nn.Module):
         if self.reg.kind != "none":
             parts["reg"] = self.reg(z)
             total = total + cfg.reg_w * parts["reg"]
-        total = self._add_anchors(batch, z, total, parts, self._anchor_gate())
+        total = self._add_anchors(batch, z, total, parts, self._anchors_active())
         return total, parts
 
-    def _add_anchors(self, batch: Batch, z: Tensor, total: Tensor, parts: dict[str, Tensor], gate: float) -> Tensor:
-        """`total` plus every anchor times its weight and `gate`. The anchors' values go into
-        `parts` whatever the gate, so the history shows them for every step of a run."""
+    def _add_anchors(self, batch: Batch, z: Tensor, total: Tensor, parts: dict[str, Tensor], active: bool) -> Tensor:
+        """`total` plus every anchor times its weight, if the anchors are active. Their values go
+        into `parts` either way, so the history shows them for every step of a run. Inactive
+        anchors are left out of the loss altogether: their heads then get no gradient at all,
+        and the optimiser leaves them alone (no update, no weight decay)."""
         cfg = self.cfg
         if self.idm is not None:
             guess = self.idm(torch.cat([z[:, :-1], z[:, 1:]], dim=-1))
             parts["idm"] = F.mse_loss(guess, batch.actions / cfg.world.agent_step)
-            total = total + gate * cfg.idm_w * parts["idm"]
+            if active:
+                total = total + cfg.idm_w * parts["idm"]
         if self.reward_head is not None:
             parts["reward"] = F.mse_loss(self.reward_head(z).squeeze(-1), cfg.reward_scale * batch.reward)
-            total = total + gate * cfg.reward_w * parts["reward"]
+            if active:
+                total = total + cfg.reward_w * parts["reward"]
         if self.receptor is not None:
             seen = self.receptor(batch.obs.flatten(0, 1)).view(z.shape[0], z.shape[1], -1)
             parts["receptor"] = F.mse_loss(self.receptor_head(z), seen)
-            total = total + gate * cfg.receptor_w * parts["receptor"]
+            if active:
+                total = total + cfg.receptor_w * parts["receptor"]
         if self.tdisc is not None:
             parts["tdisc"] = temporal_discrimination(self.tdisc, z, cfg.tdisc_gap)
-            total = total + gate * cfg.tdisc_w * parts["tdisc"]
+            if active:
+                total = total + cfg.tdisc_w * parts["tdisc"]
         return total
 
     def prime_loss(self, batch: Batch) -> tuple[Tensor, dict[str, Tensor]]:
         """The priming phase: the anchors alone, at their weights, shape the encoder."""
         z = self.encode(batch.obs)
         parts: dict[str, Tensor] = {}
-        total = self._add_anchors(batch, z, z.new_zeros(()), parts, 1.0)
+        total = self._add_anchors(batch, z, z.new_zeros(()), parts, True)
         return total, parts
 
     def _predictor_loss(self, z: Tensor, actions: Tensor | None) -> tuple[Tensor, dict[str, Tensor]]:
@@ -514,7 +518,9 @@ def run_flat(cfg: FlatCfg, dev: DeviceInfo, log: Callable[[str], None] | None = 
         if log is not None and not diverged:
             log("primed; the run proper starts with a fresh optimiser")
     if not diverged:
-        history, diverged = fit(model, world, params, cfg.steps, cfg, model.loss, tracker, log)
+        history, diverged = fit(
+            model, world, params, cfg.steps, cfg, model.loss, tracker, log, restart_at=model.anchor_start
+        )
     posthoc_history: list[dict] = []
     if model.posthoc and not diverged:
         if log is not None:

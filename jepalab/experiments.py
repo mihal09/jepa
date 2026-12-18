@@ -166,8 +166,13 @@ def exp7() -> list[Condition]:
         "idm-first": {"idm_w": 1.0, "prime_steps": 1000},
         # Strength: weight 100 from the first step.
         "idm100": {"idm_w": 100.0},
-        # Strength, late: the anchor joins at step 1000, by which time the code has settled.
-        "idm100-late": {"idm_w": 100.0, "anchor_start": 1000},
+        # Strength, late: up to step 1000 this is the baseline run, and by then the code has
+        # settled. There the anchor joins at weight 100 and the optimiser starts afresh, so the
+        # anchor meets what it meets at the start of idm100, with a settled network in place of
+        # a random one.
+        "idm100-at1000": {"idm_w": 100.0, "anchor_start": 1000},
+        # The control for it: the same restart of the optimiser at step 1000 and no anchor.
+        "restart-at1000": {"anchor_start": 1000},
     }
     return [
         Condition(f"{wname}-{vname}", "flat", FlatCfg(world=world, log_every=50, track_every=50, **variant))
@@ -219,7 +224,7 @@ EXPERIMENTS: dict[str, tuple[str, Callable[[], list[Condition]]]] = {
     "exp4": ("hierarchical prediction: levels and horizons", exp4),
     "exp5": ("per-stage regularisation on CIFAR-10", exp5),
     "exp6": ("the early race: initial weights, episode order or the regulariser's directions", exp6),
-    "exp7": ("anchor timing: priming, head start, strength, late start", exp7),
+    "exp7": ("anchor timing: priming, head start, strength, a late start and its control", exp7),
     "exp8": ("partial adaptation: a regulariser across episodes and within them", exp8),
     "exp9": ("the horizon as a filter: one head, one horizon per run", exp9),
 }

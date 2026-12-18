@@ -16,27 +16,41 @@ def ema_momentum(start: float, step: int, steps: int) -> float:
     return 1.0 - (1.0 - start) * 0.5 * (1.0 + math.cos(math.pi * step / max(1, steps)))
 
 
+def lr_scale(step: int, steps: int, warmup: int, since: int = 0) -> float:
+    """Multiplier of the learning rate at `step` of a run of `steps` steps: a cosine decay to a
+    tenth over the whole run, times a linear warm-up over `warmup` steps that begins at step
+    `since` (0, or the step at which the optimiser started afresh)."""
+    warm = min(1.0, (step - since + 1) / max(1, warmup))
+    return warm * (0.1 + 0.45 * (1.0 + math.cos(math.pi * step / max(1, steps))))
+
+
 def fit(model, world, params: list[Tensor], steps: int, cfg, loss_fn: Callable,
         tracker: Callable[[int], None] | None = None,
-        log: Callable[[str], None] | None = None) -> tuple[list[dict], bool]:
+        log: Callable[[str], None] | None = None, restart_at: int = 0) -> tuple[list[dict], bool]:
     """AdamW with warm-up and cosine decay.
 
     model   needs update_target(momentum); if it has set_step(step), it is told the number of
-            the step before that step's loss is computed (for losses that follow a schedule)
+            the step before that step's loss is computed (for losses that change during a run)
     cfg     needs batch, lr, weight_decay, warmup, grad_clip, ema_start, log_every, track_every
     loss_fn maps a batch to (loss, dict of named parts)
     tracker is called with the step number every cfg.track_every steps, before the update,
             and once more after the last step (track_every = 0: only then)
     log     receives one progress line per cfg.log_every steps
+    restart_at  a step > 0 at which the optimiser starts afresh: empty moment estimates and a
+            new warm-up, on the cosine decay of the run as a whole. For a loss that gains a term
+            at that step: Adam's estimates would otherwise be tuned to the loss without it.
     Returns the averaged loss history and whether the loss stopped being finite.
     """
-    opt = torch.optim.AdamW(params, lr=cfg.lr, weight_decay=cfg.weight_decay)
 
-    def lr_scale(step: int) -> float:
-        warm = min(1.0, (step + 1) / max(1, cfg.warmup))
-        return warm * (0.1 + 0.45 * (1.0 + math.cos(math.pi * step / max(1, steps))))
+    def start_optimiser(since: int):
+        optimiser = torch.optim.AdamW(params, lr=cfg.lr, weight_decay=cfg.weight_decay)
+        # The scheduler counts from 0 again, hence the shift by `since`.
+        schedule = torch.optim.lr_scheduler.LambdaLR(
+            optimiser, lambda i: lr_scale(since + i, steps, cfg.warmup, since)
+        )
+        return optimiser, schedule
 
-    sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_scale)
+    opt, sched = start_optimiser(0)
     set_step = getattr(model, "set_step", None)
     history: list[dict] = []
     sums: dict[str, Tensor] = {}
@@ -47,6 +61,10 @@ def fit(model, world, params: list[Tensor], steps: int, cfg, loss_fn: Callable,
             tracker(step)
         if set_step is not None:
             set_step(step)
+        if step == restart_at and step > 0:
+            opt, sched = start_optimiser(step)
+            if log is not None:
+                log(f"step {step}: the optimiser starts afresh")
         loss, parts = loss_fn(world.sample(cfg.batch))
         opt.zero_grad(set_to_none=True)
         loss.backward()

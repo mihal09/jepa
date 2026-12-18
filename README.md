@@ -148,9 +148,9 @@ uv run python -m jepalab.report exp6 --per-seed                          # każd
 
 ```bash
 uv run python -m jepalab.run exp7 --smoke
-uv run python -m jepalab.run exp7 --only 'static-*' --seeds 0 1   # wersja krótka, część 1: 8 runów
+uv run python -m jepalab.run exp7 --only 'static-*' --seeds 0 1   # wersja krótka, część 1: 10 runów
 uv run python -m jepalab.run exp7 --only 'moving-*' --seeds 1 3   # część 2: seedy, na których w exp2 wygrał dystraktor
-uv run python -m jepalab.run exp7 --seeds 0 1 2 3                 # całość: 32 runy, ok. 2 h 15 min
+uv run python -m jepalab.run exp7 --seeds 0 1 2 3                 # całość: 40 runów, ok. 2 h 50 min
 uv run python -m jepalab.report exp7 --per-seed
 ```
 
@@ -227,7 +227,8 @@ połowie zostawia tylko swój log i przy wznowieniu liczy się od początku.
 Przebieg `track` w modelu płaskim powstaje na stałym zestawie 64 epizodów: co `track_every` kroków
 enkoder koduje je bez zmian oraz po podmianie każdego składnika obrazu z osobna, z czego liczone są
 `rankme`, `total_std` i udziały `sens/<składnik>` (te same co w pomiarze końcowym, tylko na mniejszej
-próbie). Pierwszy wiersz, krok 0, opisuje sieć przed pierwszą aktualizacją. Eksperymenty 6–8
+próbie). Wiersz kroku 0 opisuje sieć przed pierwszą aktualizacją przebiegu właściwego; w runie z
+fazą wstępną poprzedzają go wiersze o numerach ujemnych. Eksperymenty 6–8
 zapisują gęściej (co 10, 50 i 100 kroków). Plik JSON trzyma wszystkie wiersze, a log pokazuje je
 najwyżej tak często jak straty. Wyniki sprzed tej zmiany mają w `track` tylko rząd i skalę.
 
@@ -279,7 +280,7 @@ Pola modelu płaskiego dodane dla eksperymentów 6–8 (przy wartościach domyś
 | `noise_seed` | seed tego, co uczenie losuje po utworzeniu sieci, przede wszystkim losowych kierunków SIGReg; −1 = dalszy ciąg strumienia, z którego wylosowano wagi |
 | `prime_steps` | długość fazy wstępnej przed przebiegiem właściwym, w której enkoder uczą same kotwice; 0 = brak |
 | `prime_only` | kotwice działają tylko w fazie wstępnej, a w przebiegu właściwym już nie |
-| `anchor_start` | krok przebiegu właściwego, w którym kotwice dochodzą do straty |
+| `anchor_start` | krok przebiegu właściwego, w którym kotwice dochodzą do straty z pełną wagą, a optymalizator startuje od nowa; 0 = kotwice od początku |
 | `reg_mode=mixed`, `reg_mix` | regularyzator jako suma członu po batchu (waga 1 − `reg_mix`) i członu wewnątrz epizodu (waga `reg_mix`) |
 
 Seed runu (`--seeds`) losuje wagi początkowe i, dopóki powyższe pola na to pozwalają, całą resztę.
@@ -297,10 +298,16 @@ Takie dwa runy można porównywać parami, seed po seedzie. Kroki fazy wstępnej
 ujemne (od −`prime_steps`), wiersz kroku 0 opisuje sieć po fazie wstępnej, a straty tej fazy są w
 pliku JSON pod `prime_history` (z własną numeracją kroków, od 1 do `prime_steps`).
 
-Kotwice dochodzące w trakcie przebiegu (`anchor_start`) narastają liniowo przez `warmup` kroków
-(domyślnie 300). Włączone skokowo trafiłyby na optymalizator, którego kroki są dobrane do
-pozostałych strat. Kotwice wyłączone są nadal liczone i zapisywane w historii strat, tylko nie
-wysyłają gradientu.
+W kroku `anchor_start` kotwice dochodzą od razu z pełną wagą, a optymalizator startuje od nowa:
+puste oszacowania momentów i zwykła rozgrzewka przez `warmup` kroków (domyślnie 300), na
+cosinusowym spadku tempa całego runu. Kotwica trafia więc na to samo, na co trafia na początku
+zwykłego runu, tylko z ustaloną siecią, a do tego kroku przebieg jest taki sam jak bez kotwicy.
+Bez restartu Adam pamiętałby skalę gradientów sprzed dołączenia: głowica kotwicy robiłaby przez
+kilkadziesiąt kroków kroki kilka razy większe niż reszta sieci, a przycinanie gradientu,
+zdominowane przez kotwicę o dużej wadze, spowalniałoby pozostałe straty przez tysiące kroków.
+Samo `anchor_start` bez żadnej kotwicy zostawia tylko restart i służy za kontrolę. Kotwice
+wyłączone są nadal liczone i zapisywane w historii strat, ale nie wchodzą do straty: ich głowice
+nie dostają gradientu i się nie zmieniają.
 
 **Pomiary (`metrics.py`, `planning.py`).** Sondy są dopasowywane na jednych epizodach i oceniane
 na innych.
@@ -497,7 +504,7 @@ Progi podane niżej to propozycje. Warto je zatwierdzić lub zmienić przed uruc
   seedzie, wynik nie jest funkcją seeda i krzyż można czytać tylko statystycznie, na większej
   liczbie seedów.
 
-### Eksperyment 7: kiedy kotwica działa (`exp7`, 8 warunków)
+### Eksperyment 7: kiedy kotwica działa (`exp7`, 10 warunków)
 
 - **Punkt wyjścia:** kotwica IDM z wagą 1 od pierwszego kroku nie zadziałała nigdzie, gdzie
   regularyzator znalazł sobie inną treść. W `exp1/static-sigreg-idm` (4 seedy) strata IDM przez
@@ -513,7 +520,8 @@ Progi podane niżej to propozycje. Warto je zatwierdzić lub zmienić przed uruc
 | `idm-prime` | faza wstępna: 1000 kroków samej kotwicy (waga 1). Potem zwykły przebieg bez żadnej kotwicy | czy wystarczy samo pierwszeństwo: przebieg różni się od `baseline` tylko enkoderem, od którego startuje |
 | `idm-first` | ta sama faza wstępna, a w przebiegu właściwym kotwica zostaje (waga 1) | pierwszeństwo razem z dalszą obecnością kotwicy, która już działa |
 | `idm100` | bez fazy wstępnej, waga 100 od pierwszego kroku | siłę |
-| `idm100-late` | bez fazy wstępnej; kotwica z wagą 100 dochodzi w kroku 1000 i narasta przez 300 kroków | czy silna kotwica odzyska czynnik, który już wypadł |
+| `idm100-at1000` | do kroku 1000 zwykły przebieg bez kotwicy; w kroku 1000 kotwica dochodzi z wagą 100, a optymalizator startuje od nowa | czy silna kotwica odzyska czynnik, który już wypadł: ma te same warunki co na starcie `idm100`, tylko sieć jest już ustalona |
+| `restart-at1000` | sam restart optymalizatora w kroku 1000, bez kotwicy | kontrola do `idm100-at1000`: co zmienia sam restart |
 
 - **Odniesienie:** waga 1 od kroku 0 to `exp1/static-sigreg-idm` i `exp2/moving-idm` (po 4 seedy),
   a brak kotwicy to `exp2/static-baseline` (4 seedy) i `exp2/moving-baseline` (12 seedów).
@@ -525,18 +533,35 @@ Progi podane niżej to propozycje. Warto je zatwierdzić lub zmienić przed uruc
 - **Zapis:** udziały składników co 50 kroków, straty uśredniane co 50 kroków. Kroki fazy wstępnej
   mają w `track` numery od −1000 do −50, a jej straty są w `prime_history`.
 - **Jak czytać:** `sens/agent`, `lin_r2/agent`, `plan_success` oraz strata `idm` (0,333 = kotwica
-  martwa). Najpierw `prime_history`: jeśli strata `idm` nie spadła tam wyraźnie poniżej 0,333,
-  kotwica sama nie nauczyła się w 1000 kroków i oba warianty z fazą wstępną nic nie rozstrzygają
-  (wtedy dłuższa faza: `--only '*-idm-prime' '*-idm-first' --set prime_steps=3000 --out results_prime3000`).
-  Wiersz kroku 0 w `track` mówi, ile kodu zajmuje agent po fazie wstępnej, a dalsze wiersze, czy z
-  niego wypada. W `idm-prime` strata `idm` w przebiegu właściwym jest liczona zamrożoną głowicą na
-  zmieniającym się kodzie, więc jej wzrost nie znaczy jeszcze, że agent wypadł: o tym mówi `sens`.
+  martwa).
+  - *Warianty z fazą wstępną.* Najpierw `prime_history`: jeśli strata `idm` nie spadła tam
+    wyraźnie poniżej 0,333, kotwica sama nie nauczyła się w 1000 kroków i oba warianty nic nie
+    rozstrzygają (wtedy dłuższa faza:
+    `--only '*-idm-prime' '*-idm-first' --set prime_steps=3000 --out results_prime3000`). Wiersz
+    kroku 0 w `track` mówi, ile kodu zajmuje agent po fazie wstępnej, a dalsze wiersze, czy z niego
+    wypada. W tym samym wierszu trzeba sprawdzić `total_std` i `rankme`: sama kotwica nie pilnuje
+    skali ani rzędu kodu. Jeśli są daleko od wartości zwykłego runu (`total_std` ok. 1), pierwsze
+    kroki przebiegu właściwego przestawiają cały kod i utrata agenta może wynikać z tego, a nie z
+    braku efektu pierwszeństwa. W `idm-prime` strata `idm` w przebiegu właściwym jest liczona
+    zamrożoną głowicą na zmieniającym się kodzie, więc jej wzrost nie znaczy jeszcze, że agent
+    wypadł: o tym mówi `sens`.
+  - *`idm100-at1000`.* Wiersze `track` do kroku 1000 pokazują, co było w kodzie, zanim doszła
+    kotwica (to ten sam przebieg co `baseline`), a strata `idm` w historii po kroku 1000, czy
+    głowica w ogóle ruszyła. Wynik porównuje się z `restart-at1000` o tym samym seedzie: różni je
+    tylko kotwica.
+  - *Świat `moving`.* Sukces wariantów z fazą wstępną na dwóch seedach to słaby dowód. Faza
+    wstępna zmienia punkt startu, więc wyścig rozgrywa się od nowa, a bez kotwicy agent wygrywa 8
+    razy na 12: dwa sukcesy z dwóch zdarzą się wtedy z prawdopodobieństwem 0,44. Porażka jest
+    informacją, a sukces dopiero razem z przebiegiem `sens/agent` (agent trzyma kod od wiersza 0)
+    albo na większej liczbie seedów. Mocniejszy test to `static`, gdzie bez kotwicy agent nie
+    wygrał na żadnym z 4 seedów.
 - **Oczekuję**, jeśli decyduje pierwszeństwo: `idm-prime` i `idm-first` kodują agenta w obu
   światach (`lin_r2/agent` ≥ 0,9; `sens/agent` mówi, jaką część kodu zajmuje), `idm100` też, a
-  `idm100-late` nie.
+  `idm100-at1000` nie. `restart-at1000` powinien wyjść jak `baseline`.
 - **Obala:** hipotezę pierwszeństwa obala `idm-prime` bez agenta w kodzie, mimo że po fazie
-  wstępnej agent w nim był. Hipotezę zamkniętego kodu obala `idm100-late` z agentem w kodzie. Jeśli
-  z czterech wariantów działa tylko `idm100`, decyduje siła, a nie moment.
+  wstępnej agent w nim był. Hipotezę zamkniętego kodu obala `idm100-at1000` z agentem w kodzie,
+  jeśli w `restart-at1000` go nie ma. Jeśli z wariantów z kotwicą działa tylko `idm100`, decyduje
+  siła, a nie moment.
 
 ### Eksperyment 8: częściowa adaptacja (`exp8`, 6 warunków)
 
@@ -599,7 +624,7 @@ uv run python -m jepalab.run <exp1..exp9> [opcje]
 | `--only 'static-*'` | tylko warunki pasujące do wzorca |
 | `--skip '*-ctrl_*'` | bez warunków pasujących do wzorca |
 | `--extras` | także warunki dodatkowe |
-| `--steps N` | liczba kroków uczenia (domyślnie 6000); rozgrzewka skraca się razem z nią, do najwyżej 10% kroków |
+| `--steps N` | liczba kroków uczenia (domyślnie 6000); rozgrzewka skraca się razem z nią, do najwyżej 10% kroków. `prime_steps` i `anchor_start` zostają bez zmian: przy krótszych runach exp7 trzeba je podać przez `--set` (`anchor_start` musi być mniejsze niż liczba kroków) |
 | `--set klucz=wartość …` | nadpisz pola konfiguracji wszystkich wybranych warunków, np. `--set reg_w=0.05 world.bg_strength=0.3`; seedy i liczbę kroków ustawia się przez `--seeds` i `--steps` |
 | `--device` | wybór urządzenia |
 | `--amp` | obniżona precyzja dla szybkości (patrz „Urządzenie”) |
@@ -643,7 +668,7 @@ płaskiego (eksperymenty 1–3) ok. 4 min, hierarchicznego (eksperyment 4) ok. 5
 | Eksperyment | Runy w polecanym wariancie | Szacowany czas |
 |---|---|---|
 | 6 | 32 (8 warunków × seedy 0–3) | ok. 2 h 15 min (gęsty zapis dodaje ok. 10%) |
-| 7 | 16 w wersji krótkiej, 32 w pełnej | ok. 1 h 10 min albo ok. 2 h 15 min (faza wstępna wydłuża połowę runów o ok. 10%) |
+| 7 | 20 w wersji krótkiej, 40 w pełnej | ok. 1 h 25 min albo ok. 2 h 50 min (faza wstępna wydłuża cztery z dziesięciu warunków o ok. 10%) |
 | 8 | 12 (6 warunków × seedy 0 i 1) | ok. 50 min |
 | 9 | 12 (jeden seed) | ok. 70 min |
 
