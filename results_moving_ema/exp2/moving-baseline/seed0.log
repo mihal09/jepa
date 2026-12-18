@@ -1,0 +1,46 @@
+2026-12-18 13:17:53  [1/4] moving-baseline seed 0: started
+2026-12-18 13:17:57        step 0: rankme 58.12, total_std 0.734
+2026-12-18 13:18:09        step 200/6000  loss 0.8412  pred 0.1243  rollout 0.7169  (14 s)
+2026-12-18 13:18:19        step 400/6000  loss 0.0152  pred 0.001939  rollout 0.01326  (24 s)
+2026-12-18 13:18:24        step 500: rankme 16.41, total_std 0.163
+2026-12-18 13:18:29        step 600/6000  loss 0.01356  pred 0.0016  rollout 0.01196  (33 s)
+2026-12-18 13:18:38        step 800/6000  loss 0.01503  pred 0.001571  rollout 0.01346  (43 s)
+2026-12-18 13:18:48        step 1000/6000  loss 0.02088  pred 0.001824  rollout 0.01905  (52 s)
+2026-12-18 13:18:48        step 1000: rankme 15.89, total_std 0.239
+2026-12-18 13:18:58        step 1200/6000  loss 0.03215  pred 0.002396  rollout 0.02975  (62 s)
+2026-12-18 13:19:07        step 1400/6000  loss 0.04668  pred 0.003419  rollout 0.04326  (72 s)
+2026-12-18 13:19:12        step 1500: rankme 16.77, total_std 0.336
+2026-12-18 13:19:17        step 1600/6000  loss 0.06281  pred 0.004715  rollout 0.05809  (81 s)
+2026-12-18 13:19:27        step 1800/6000  loss 0.07684  pred 0.005611  rollout 0.07123  (91 s)
+2026-12-18 13:19:36        step 2000/6000  loss 0.08928  pred 0.006591  rollout 0.08269  (100 s)
+2026-12-18 13:19:36        step 2000: rankme 18.13, total_std 0.387
+2026-12-18 13:19:45        step 2200/6000  loss 0.1013  pred 0.007373  rollout 0.09394  (110 s)
+2026-12-18 13:19:55        step 2400/6000  loss 0.1139  pred 0.008257  rollout 0.1056  (119 s)
+2026-12-18 13:20:00        step 2500: rankme 18.97, total_std 0.434
+2026-12-18 13:20:04        step 2600/6000  loss 0.1262  pred 0.009134  rollout 0.117  (129 s)
+2026-12-18 13:20:14        step 2800/6000  loss 0.1381  pred 0.009979  rollout 0.1281  (139 s)
+2026-12-18 13:20:24        step 3000/6000  loss 0.1492  pred 0.01078  rollout 0.1384  (148 s)
+2026-12-18 13:20:24        step 3000: rankme 19.51, total_std 0.479
+2026-12-18 13:20:34        step 3200/6000  loss 0.1599  pred 0.01147  rollout 0.1485  (159 s)
+2026-12-18 13:20:44        step 3400/6000  loss 0.1707  pred 0.01242  rollout 0.1583  (168 s)
+2026-12-18 13:20:49        step 3500: rankme 19.89, total_std 0.512
+2026-12-18 13:20:54        step 3600/6000  loss 0.1793  pred 0.01304  rollout 0.1662  (178 s)
+2026-12-18 13:21:03        step 3800/6000  loss 0.1885  pred 0.01374  rollout 0.1748  (188 s)
+2026-12-18 13:21:13        step 4000/6000  loss 0.195  pred 0.0143  rollout 0.1807  (198 s)
+2026-12-18 13:21:13        step 4000: rankme 20.29, total_std 0.531
+2026-12-18 13:21:23        step 4200/6000  loss 0.2002  pred 0.01485  rollout 0.1853  (207 s)
+2026-12-18 13:21:32        step 4400/6000  loss 0.2051  pred 0.01536  rollout 0.1897  (217 s)
+2026-12-18 13:21:37        step 4500: rankme 20.55, total_std 0.546
+2026-12-18 13:21:42        step 4600/6000  loss 0.21  pred 0.01583  rollout 0.1942  (226 s)
+2026-12-18 13:21:52        step 4800/6000  loss 0.2125  pred 0.01611  rollout 0.1964  (236 s)
+2026-12-18 13:22:01        step 5000/6000  loss 0.2155  pred 0.01635  rollout 0.1992  (246 s)
+2026-12-18 13:22:01        step 5000: rankme 20.72, total_std 0.557
+2026-12-18 13:22:11        step 5200/6000  loss 0.2162  pred 0.01648  rollout 0.1997  (255 s)
+2026-12-18 13:22:20        step 5400/6000  loss 0.2164  pred 0.01655  rollout 0.1999  (265 s)
+2026-12-18 13:22:25        step 5500: rankme 20.96, total_std 0.556
+2026-12-18 13:22:30        step 5600/6000  loss 0.217  pred 0.01661  rollout 0.2004  (274 s)
+2026-12-18 13:22:40        step 5800/6000  loss 0.2162  pred 0.01655  rollout 0.1997  (284 s)
+2026-12-18 13:22:49        step 6000/6000  loss 0.218  pred 0.01658  rollout 0.2014  (294 s)
+2026-12-18 13:22:49        step 6000: rankme 20.90, total_std 0.554
+2026-12-18 13:22:49        training took 295 s; evaluating
+2026-12-18 13:22:56  [1/4] moving-baseline seed 0: done in 5.1 min | rankme 21.1; total_std 0.563; plan_success 0.0938; sens[agent] 0.21; sens[distractor] 0.90; R2[agent] 1.00; R2[distractor] 1.00
