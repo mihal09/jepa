@@ -1,0 +1,46 @@
+2026-12-19 07:34:16  [7/12] low-det seed 2: started
+2026-12-19 07:34:16        step 0: rankme 57.65, total_std 0.22, sens[agent] 0.47, sens[stoch] 0.70
+2026-12-19 07:34:23        step 200/6000  loss 0.4952  pred 0.0704  reg 4.248  (7 s)
+2026-12-19 07:34:29        step 400/6000  loss 0.2741  pred 0.06452  reg 2.096  (13 s)
+2026-12-19 07:34:32        step 500: rankme 36.43, total_std 0.94, sens[agent] 0.00, sens[stoch] 1.02
+2026-12-19 07:34:35        step 600/6000  loss 0.2505  pred 0.06813  reg 1.824  (19 s)
+2026-12-19 07:34:42        step 800/6000  loss 0.2496  pred 0.06953  reg 1.801  (26 s)
+2026-12-19 07:34:48        step 1000/6000  loss 0.2501  pred 0.07058  reg 1.796  (32 s)
+2026-12-19 07:34:48        step 1000: rankme 37.45, total_std 0.952, sens[agent] 0.00, sens[stoch] 1.02
+2026-12-19 07:34:55        step 1200/6000  loss 0.2468  pred 0.07108  reg 1.758  (39 s)
+2026-12-19 07:35:01        step 1400/6000  loss 0.2453  pred 0.071  reg 1.743  (45 s)
+2026-12-19 07:35:04        step 1500: rankme 37.89, total_std 0.952, sens[agent] 0.00, sens[stoch] 1.02
+2026-12-19 07:35:07        step 1600/6000  loss 0.2443  pred 0.07139  reg 1.729  (51 s)
+2026-12-19 07:35:14        step 1800/6000  loss 0.2455  pred 0.07206  reg 1.734  (58 s)
+2026-12-19 07:35:20        step 2000/6000  loss 0.2437  pred 0.07122  reg 1.724  (64 s)
+2026-12-19 07:35:20        step 2000: rankme 37.82, total_std 0.96, sens[agent] 0.00, sens[stoch] 1.01
+2026-12-19 07:35:26        step 2200/6000  loss 0.2439  pred 0.07146  reg 1.724  (70 s)
+2026-12-19 07:35:33        step 2400/6000  loss 0.2441  pred 0.0714  reg 1.727  (77 s)
+2026-12-19 07:35:36        step 2500: rankme 38.49, total_std 0.951, sens[agent] 0.00, sens[stoch] 1.01
+2026-12-19 07:35:39        step 2600/6000  loss 0.2389  pred 0.07161  reg 1.673  (83 s)
+2026-12-19 07:35:45        step 2800/6000  loss 0.2408  pred 0.07206  reg 1.687  (89 s)
+2026-12-19 07:35:52        step 3000/6000  loss 0.2411  pred 0.07075  reg 1.703  (96 s)
+2026-12-19 07:35:52        step 3000: rankme 38.22, total_std 0.98, sens[agent] 0.00, sens[stoch] 1.01
+2026-12-19 07:35:58        step 3200/6000  loss 0.241  pred 0.0709  reg 1.701  (102 s)
+2026-12-19 07:36:04        step 3400/6000  loss 0.2416  pred 0.07169  reg 1.699  (108 s)
+2026-12-19 07:36:08        step 3500: rankme 38.16, total_std 0.951, sens[agent] 0.00, sens[stoch] 1.01
+2026-12-19 07:36:11        step 3600/6000  loss 0.2373  pred 0.07173  reg 1.655  (115 s)
+2026-12-19 07:36:17        step 3800/6000  loss 0.24  pred 0.07233  reg 1.676  (121 s)
+2026-12-19 07:36:24        step 4000/6000  loss 0.2369  pred 0.0717  reg 1.652  (128 s)
+2026-12-19 07:36:24        step 4000: rankme 38.31, total_std 0.949, sens[agent] 0.00, sens[stoch] 1.01
+2026-12-19 07:36:30        step 4200/6000  loss 0.238  pred 0.07183  reg 1.661  (134 s)
+2026-12-19 07:36:36        step 4400/6000  loss 0.2393  pred 0.07182  reg 1.675  (140 s)
+2026-12-19 07:36:39        step 4500: rankme 38.32, total_std 0.937, sens[agent] 0.00, sens[stoch] 1.01
+2026-12-19 07:36:43        step 4600/6000  loss 0.2366  pred 0.07244  reg 1.642  (147 s)
+2026-12-19 07:36:49        step 4800/6000  loss 0.2363  pred 0.07152  reg 1.648  (153 s)
+2026-12-19 07:36:55        step 5000/6000  loss 0.2354  pred 0.07157  reg 1.638  (159 s)
+2026-12-19 07:36:55        step 5000: rankme 38.68, total_std 0.949, sens[agent] 0.00, sens[stoch] 1.01
+2026-12-19 07:37:02        step 5200/6000  loss 0.2336  pred 0.07203  reg 1.616  (166 s)
+2026-12-19 07:37:08        step 5400/6000  loss 0.2342  pred 0.07212  reg 1.621  (172 s)
+2026-12-19 07:37:11        step 5500: rankme 38.47, total_std 0.956, sens[agent] 0.00, sens[stoch] 1.01
+2026-12-19 07:37:14        step 5600/6000  loss 0.2344  pred 0.07108  reg 1.634  (178 s)
+2026-12-19 07:37:21        step 5800/6000  loss 0.2351  pred 0.07173  reg 1.634  (185 s)
+2026-12-19 07:37:27        step 6000/6000  loss 0.234  pred 0.07195  reg 1.62  (191 s)
+2026-12-19 07:37:27        step 6000: rankme 38.57, total_std 0.951, sens[agent] 0.00, sens[stoch] 1.02
+2026-12-19 07:37:27        training took 191 s; evaluating
+2026-12-19 07:37:31  [7/12] low-det seed 2: done in 3.3 min | rankme 41; total_std 0.946; sens[agent] 0.00; sens[stoch] 1.01; R2[agent] -0.00; R2[stoch] 1.00
