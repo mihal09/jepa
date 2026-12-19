@@ -1,0 +1,8 @@
+2026-12-19 02:09:35  [3/10] static-var-reward seed 0: started
+2026-12-19 02:09:35        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-19 02:09:36        step 10/20  loss 7.291  pred 0.07061  rollout 4.873  reg 13.06  reward 1.041  (0 s)
+2026-12-19 02:09:36        step 10: rankme 12.69, total_std 0.517, sens[agent] 0.04, sens[background] 1.10
+2026-12-19 02:09:36        step 20/20  loss 0.9542  pred 0.007574  rollout 0.2107  reg 3.082  reward 0.4277  (1 s)
+2026-12-19 02:09:36        step 20: rankme 9.55, total_std 1.28, sens[agent] 0.01, sens[background] 1.10
+2026-12-19 02:09:36        training took 1 s; evaluating
+2026-12-19 02:09:36  [3/10] static-var-reward seed 0: done in 0.0 min | rankme 5.9; total_std 1.19; plan_success 0; sens[agent] 0.01; sens[background] 1.16; R2[agent] -0.28

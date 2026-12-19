@@ -1,0 +1,8 @@
+2026-12-19 02:09:36  [4/10] static-vicreg-none seed 0: started
+2026-12-19 02:09:36        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-19 02:09:36        step 10/20  loss 7.062  pred 0.07897  rollout 5.598  reg 13.85  (0 s)
+2026-12-19 02:09:36        step 10: rankme 13.94, total_std 0.281, sens[agent] 0.02, sens[background] 1.05
+2026-12-19 02:09:37        step 20/20  loss 1.442  pred 0.002466  rollout 0.1279  reg 13.12  (1 s)
+2026-12-19 02:09:37        step 20: rankme 13.38, total_std 0.332, sens[agent] 0.01, sens[background] 1.04
+2026-12-19 02:09:37        training took 1 s; evaluating
+2026-12-19 02:09:37  [4/10] static-vicreg-none seed 0: done in 0.0 min | rankme 8.45; total_std 0.279; plan_success 0; sens[agent] 0.01; sens[background] 1.20; R2[agent] -0.09

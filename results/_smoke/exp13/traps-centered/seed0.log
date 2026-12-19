@@ -1,0 +1,8 @@
+2026-12-19 02:10:12  [2/7] traps-centered seed 0: started
+2026-12-19 02:10:12        step 0: rankme 56.87, total_std 0.269, sens[agent] 0.10, sens[distractor] 0.11, sens[background] 0.94, sens[wall] 0.22
+2026-12-19 02:10:12        step 10/20  loss 5.56  pred 0.07792  rollout 5.163  reg 3.183  (0 s)
+2026-12-19 02:10:13        step 10: rankme 18.94, total_std 0.118, sens[agent] 0.07, sens[distractor] 0.04, sens[background] 0.84, sens[wall] 0.09
+2026-12-19 02:10:13        step 20/20  loss 0.4236  pred 0.002269  rollout 0.1006  reg 3.207  (1 s)
+2026-12-19 02:10:13        step 20: rankme 16.23, total_std 0.118, sens[agent] 0.06, sens[distractor] 0.04, sens[background] 0.86, sens[wall] 0.08
+2026-12-19 02:10:13        training took 1 s; evaluating
+2026-12-19 02:10:13  [2/7] traps-centered seed 0: done in 0.0 min | rankme 12.8; total_std 0.0821; plan_success 0; wall_skill nan; sens[agent] 0.10; sens[distractor] 0.08; sens[background] 1.20; sens[wall] 0.14; R2[agent] -0.13; R2[distractor] -0.95; R2[wall] -0.53

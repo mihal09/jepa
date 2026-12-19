@@ -1,0 +1,8 @@
+2026-12-19 02:10:24  [2/2] moving-distractorbig seed 0: started
+2026-12-19 02:10:24        step 0: rankme 56.60, total_std 0.277, sens[agent] 0.36, sens[distractor] 0.82
+2026-12-19 02:10:24        step 10/20  loss 6.973  pred 0.1055  rollout 6.014  reg 8.538  (0 s)
+2026-12-19 02:10:24        step 10: rankme 14.50, total_std 0.512, sens[agent] 0.01, sens[distractor] 1.02
+2026-12-19 02:10:24        step 20/20  loss 1.267  pred 0.02405  rollout 0.4939  reg 7.492  (0 s)
+2026-12-19 02:10:24        step 20: rankme 16.00, total_std 0.354, sens[agent] 0.01, sens[distractor] 1.04
+2026-12-19 02:10:24        training took 1 s; evaluating
+2026-12-19 02:10:25  [2/2] moving-distractorbig seed 0: done in 0.0 min | rankme 15.5; total_std 0.354; plan_success 0; sens[agent] 0.00; sens[distractor] 1.11; R2[agent] -0.10; R2[distractor] 0.99

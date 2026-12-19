@@ -1,0 +1,11 @@
+2026-12-19 02:10:14  [4/7] traps-recipe seed 0: started
+2026-12-19 02:10:14        priming: 8 steps on the anchors alone
+2026-12-19 02:10:15        step 8/8  loss 1.6  idm 0.4735  reward 1.126  (0 s)
+2026-12-19 02:10:15        primed; the run proper starts with a fresh optimiser
+2026-12-19 02:10:15        step 0: rankme 35.47, total_std 0.0981, sens[agent] 0.10, sens[distractor] 0.09, sens[background] 0.88, sens[wall] 0.11
+2026-12-19 02:10:15        step 10/20  loss 5.273  pred 0.05131  rollout 3.791  reg 3.192  idm 0.3627  reward 0.7488  (0 s)
+2026-12-19 02:10:15        step 10: rankme 14.13, total_std 0.247, sens[agent] 0.03, sens[distractor] 0.06, sens[background] 0.93, sens[wall] 0.05
+2026-12-19 02:10:15        step 20/20  loss 1.544  pred 0.00212  rollout 0.08935  reg 3.199  idm 0.3378  reward 0.7949  (1 s)
+2026-12-19 02:10:15        step 20: rankme 12.32, total_std 0.214, sens[agent] 0.01, sens[distractor] 0.01, sens[background] 1.00, sens[wall] 0.01
+2026-12-19 02:10:15        training took 1 s; evaluating
+2026-12-19 02:10:16  [4/7] traps-recipe seed 0: done in 0.0 min | rankme 8.46; total_std 0.156; plan_success 0; wall_skill nan; sens[agent] 0.01; sens[distractor] 0.02; sens[background] 1.23; sens[wall] 0.02; R2[agent] -0.05; R2[distractor] -0.04; R2[wall] -0.24

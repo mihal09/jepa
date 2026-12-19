@@ -1,0 +1,187 @@
+{
+ "kind": "flat",
+ "config": {
+  "world": {
+   "size": 32,
+   "T": 16,
+   "agent": true,
+   "agent_step": 0.08,
+   "background": "static",
+   "bg_strength": 0.5,
+   "bg_res": 8,
+   "distractor": false,
+   "distractor_speed": 0.06,
+   "stochastic": false,
+   "stoch_sigma": 0.06,
+   "walls": false,
+   "door_half": 0.12,
+   "ou_taus": [],
+   "ou_std": 0.2,
+   "reward": "goal",
+   "margin": 0.08,
+   "agent_radius": 1.3,
+   "distractor_radius": 2.0,
+   "egocentric": false
+  },
+  "objective": "jepa",
+  "dim": 64,
+  "width": 32,
+  "pred_kind": "det",
+  "pred_hidden": 512,
+  "pred_residual": true,
+  "latent_dim": 8,
+  "use_actions": true,
+  "onestep_w": 1.0,
+  "rollout_w": 1.0,
+  "nll_beta": 0.0,
+  "kl_w": 0.01,
+  "reg_kind": "vicreg",
+  "reg_mode": "batch",
+  "reg_mix": 0.5,
+  "reg_w": 0.1,
+  "var_w": 16.0,
+  "cov_w": 0.0,
+  "adapt_repr": false,
+  "target": "online",
+  "ema_start": 0.99,
+  "idm_w": 0.0,
+  "reward_w": 1.0,
+  "receptor_w": 0.0,
+  "tdisc_w": 0.0,
+  "tdisc_gap": 4,
+  "reward_scale": 5.0,
+  "prime_steps": 0,
+  "prime_only": false,
+  "anchor_start": 0,
+  "posthoc": false,
+  "posthoc_steps": 10,
+  "steps": 20,
+  "batch": 8,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "warmup": 2,
+  "grad_clip": 1.0,
+  "probe_train_eps": 25,
+  "probe_test_eps": 15,
+  "mlp_probe_steps": 20,
+  "plan": true,
+  "plan_episodes": 4,
+  "log_every": 10,
+  "track_every": 10,
+  "seed": 0,
+  "data_seed": -1,
+  "noise_seed": -1
+ },
+ "device": "cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32",
+ "train_seconds": 0.5702362060546875,
+ "diverged": false,
+ "metrics": {
+  "total_std": 1.1883480627275693,
+  "rankme": 5.898856587882416,
+  "part_ratio": 1.6661981515829918,
+  "static_frac": 1.0641068836561987,
+  "static_frac_truth": {
+   "agent": 1.0064896978608222
+  },
+  "sens": {
+   "agent": 0.011490392539276703,
+   "background": 1.1602133625617226
+  },
+  "lin_r2": {
+   "agent": -0.28342922416876437
+  },
+  "within_r2": {
+   "agent": 0.001555898745559281
+  },
+  "mlp_r2": {
+   "agent": -0.9095485595931301
+  },
+  "bg_explains_z": -0.04324946481077041,
+  "rollout_r2": {
+   "agent@1": -0.2763263577058832,
+   "agent@4": -0.3989983121713063,
+   "agent@15": -0.8863185783416097
+  },
+  "copy_r2": {
+   "agent@1": -0.24336569873331992,
+   "agent@4": -0.2495081774034742,
+   "agent@15": -0.33082085049053456
+  },
+  "rollout_skill": {
+   "agent@1": -0.026509223317115783,
+   "agent@4": -0.11963918081630993,
+   "agent@15": -0.4174098471979314
+  },
+  "plan_success": 0.0,
+  "plan_final_dist": 0.5168545246124268,
+  "plan_start_dist": 0.21985891461372375,
+  "plan_agent_success": 0.0,
+  "plan_agent_final_dist": 0.6241672039031982,
+  "plan_agent_start_dist": 0.21500426530838013
+ },
+ "track": [
+  {
+   "step": 0,
+   "total_std": 0.2677293384922113,
+   "rankme": 54.96138056295873,
+   "part_ratio": 32.48077322761683,
+   "sens": {
+    "agent": 0.11463473555135485,
+    "background": 0.9900887886518261
+   }
+  },
+  {
+   "step": 10,
+   "total_std": 0.5173099659136794,
+   "rankme": 12.690826651660082,
+   "part_ratio": 2.129168094127328,
+   "sens": {
+    "agent": 0.039259852434477945,
+    "background": 1.0987824036680713
+   }
+  },
+  {
+   "step": 20,
+   "total_std": 1.2779719714327378,
+   "rankme": 9.549630091860305,
+   "part_ratio": 1.8974652558495306,
+   "sens": {
+    "agent": 0.011978824842131029,
+    "background": 1.098497501151159
+   }
+  }
+ ],
+ "history": [
+  {
+   "step": 10,
+   "loss": 7.290589141845703,
+   "pred": 0.070609050989151,
+   "rollout": 4.872602462768555,
+   "reg": 13.061296081542968,
+   "reward": 1.0412482261657714
+  },
+  {
+   "step": 20,
+   "loss": 0.95421142578125,
+   "pred": 0.0075735002756118774,
+   "rollout": 0.2107297420501709,
+   "reg": 3.0822315216064453,
+   "reward": 0.427685022354126
+  }
+ ],
+ "prime_history": [],
+ "posthoc_history": [],
+ "experiment": "exp10",
+ "condition": "static-var-reward",
+ "order": 2,
+ "seed": 0,
+ "smoke": true,
+ "meta": {
+  "started": "2026-12-19T02:09:35+01:00",
+  "finished": "2026-12-19T02:09:36+01:00",
+  "command": "python -m jepalab.run exp10 --smoke",
+  "torch": "2.15.0+cu132",
+  "python": "3.12.12",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+ }
+}

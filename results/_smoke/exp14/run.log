@@ -1,0 +1,21 @@
+2026-12-19 02:10:20  ==== python -m jepalab.run exp14 --smoke
+2026-12-19 02:10:20  exp14 (the early race, by intervention on the size of the blobs): 2 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-19 02:10:20  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-19 02:10:20  results and logs in /home/michal/jepa/results/_smoke/exp14
+2026-12-19 02:10:20  [1/2] moving-agentbig seed 0: started
+2026-12-19 02:10:22        step 0: rankme 58.28, total_std 0.282, sens[agent] 0.82, sens[distractor] 0.37
+2026-12-19 02:10:23        step 10/20  loss 6.744  pred 0.1237  rollout 5.775  reg 8.458  (1 s)
+2026-12-19 02:10:23        step 10: rankme 15.28, total_std 0.641, sens[agent] 1.00, sens[distractor] 0.03
+2026-12-19 02:10:23        step 20/20  loss 1.377  pred 0.03581  rollout 0.5108  reg 8.304  (2 s)
+2026-12-19 02:10:23        step 20: rankme 13.95, total_std 0.578, sens[agent] 1.01, sens[distractor] 0.00
+2026-12-19 02:10:23        training took 2 s; evaluating
+2026-12-19 02:10:24  [1/2] moving-agentbig seed 0: done in 0.1 min | rankme 12.3; total_std 0.526; plan_success 0.25; sens[agent] 1.05; sens[distractor] 0.00; R2[agent] 0.99; R2[distractor] -0.07
+2026-12-19 02:10:24  [2/2] moving-distractorbig seed 0: started
+2026-12-19 02:10:24        step 0: rankme 56.60, total_std 0.277, sens[agent] 0.36, sens[distractor] 0.82
+2026-12-19 02:10:24        step 10/20  loss 6.973  pred 0.1055  rollout 6.014  reg 8.538  (0 s)
+2026-12-19 02:10:24        step 10: rankme 14.50, total_std 0.512, sens[agent] 0.01, sens[distractor] 1.02
+2026-12-19 02:10:24        step 20/20  loss 1.267  pred 0.02405  rollout 0.4939  reg 7.492  (0 s)
+2026-12-19 02:10:24        step 20: rankme 16.00, total_std 0.354, sens[agent] 0.01, sens[distractor] 1.04
+2026-12-19 02:10:24        training took 1 s; evaluating
+2026-12-19 02:10:25  [2/2] moving-distractorbig seed 0: done in 0.0 min | rankme 15.5; total_std 0.354; plan_success 0; sens[agent] 0.00; sens[distractor] 1.11; R2[agent] -0.10; R2[distractor] 0.99
+2026-12-19 02:10:25  finished: 2 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/_smoke/exp14/run.log

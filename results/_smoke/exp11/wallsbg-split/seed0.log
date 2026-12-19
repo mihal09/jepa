@@ -1,0 +1,8 @@
+2026-12-19 02:09:55  [9/10] wallsbg-split seed 0: started
+2026-12-19 02:09:55        step 0: rankme 54.87, total_std 0.271, sens[agent] 0.11, sens[background] 0.96, sens[wall] 0.24, batch[agent] 0.11, batch[background] 0.95, batch[wall] 0.23, centered[agent] 0.11, centered[background] 0.96, centered[wall] 0.24
+2026-12-19 02:09:55        step 10/20  loss 6.725  pred 0.07311  rollout 5.352  reg 13  (0 s)
+2026-12-19 02:09:55        step 10: rankme 15.89, total_std 0.171, sens[agent] 0.07, sens[background] 0.90, sens[wall] 0.07, batch[agent] 0.06, batch[background] 0.87, batch[wall] 0.07, centered[agent] 0.09, centered[background] 0.93, centered[wall] 0.08
+2026-12-19 02:09:55        step 20/20  loss 0.812  pred 0.003773  rollout 0.1497  reg 6.586  (1 s)
+2026-12-19 02:09:56        step 20: rankme 13.64, total_std 0.339, sens[agent] 0.04, sens[background] 1.00, sens[wall] 0.04, batch[agent] 0.03, batch[background] 0.97, batch[wall] 0.04, centered[agent] 0.06, centered[background] 1.03, centered[wall] 0.05
+2026-12-19 02:09:56        training took 1 s; evaluating
+2026-12-19 02:09:56  [9/10] wallsbg-split seed 0: done in 0.0 min | rankme 8.12; total_std 0.344; plan_success 0.25; wall_skill nan; sens[agent] 0.03; sens[background] 1.21; sens[wall] 0.03; batch[agent] 0.02; batch[background] 1.24; batch[wall] 0.02; centered[agent] 0.04; centered[background] 1.18; centered[wall] 0.04; R2[agent] -0.03; R2[wall] -0.88

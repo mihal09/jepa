@@ -1,0 +1,8 @@
+2026-12-19 02:09:53  [7/10] wallsbg-centered seed 0: started
+2026-12-19 02:09:53        step 0: rankme 54.87, total_std 0.271, sens[agent] 0.11, sens[background] 0.96, sens[wall] 0.24
+2026-12-19 02:09:53        step 10/20  loss 5.558  pred 0.07017  rollout 5.168  reg 3.206  (0 s)
+2026-12-19 02:09:53        step 10: rankme 15.65, total_std 0.121, sens[agent] 0.09, sens[background] 0.88, sens[wall] 0.08
+2026-12-19 02:09:54        step 20/20  loss 0.4138  pred 0.001767  rollout 0.09076  reg 3.213  (1 s)
+2026-12-19 02:09:54        step 20: rankme 13.40, total_std 0.12, sens[agent] 0.09, sens[background] 0.89, sens[wall] 0.08
+2026-12-19 02:09:54        training took 1 s; evaluating
+2026-12-19 02:09:54  [7/10] wallsbg-centered seed 0: done in 0.0 min | rankme 9.08; total_std 0.111; plan_success 0; wall_skill nan; sens[agent] 0.04; sens[background] 1.29; sens[wall] 0.12; R2[agent] -0.04; R2[wall] -1.41

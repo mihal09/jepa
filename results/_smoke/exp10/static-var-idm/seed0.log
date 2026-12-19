@@ -1,0 +1,8 @@
+2026-12-19 02:09:34  [2/10] static-var-idm seed 0: started
+2026-12-19 02:09:34        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-19 02:09:35        step 10/20  loss 7.191  pred 0.07581  rollout 5.335  reg 13.38  idm 0.4425  (0 s)
+2026-12-19 02:09:35        step 10: rankme 12.34, total_std 0.459, sens[agent] 0.05, sens[background] 1.08
+2026-12-19 02:09:35        step 20/20  loss 0.8565  pred 0.009931  rollout 0.2045  reg 3.028  idm 0.3393  (1 s)
+2026-12-19 02:09:35        step 20: rankme 8.55, total_std 1.35, sens[agent] 0.02, sens[background] 1.06
+2026-12-19 02:09:35        training took 1 s; evaluating
+2026-12-19 02:09:35  [2/10] static-var-idm seed 0: done in 0.0 min | rankme 5.53; total_std 1.25; plan_success 0; sens[agent] 0.02; sens[background] 1.11; R2[agent] -1.19

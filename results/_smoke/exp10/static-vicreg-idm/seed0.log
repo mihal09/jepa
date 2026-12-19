@@ -1,0 +1,8 @@
+2026-12-19 02:09:37  [5/10] static-vicreg-idm seed 0: started
+2026-12-19 02:09:37        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-19 02:09:37        step 10/20  loss 7.235  pred 0.07563  rollout 5.33  reg 13.87  idm 0.4423  (0 s)
+2026-12-19 02:09:37        step 10: rankme 14.22, total_std 0.266, sens[agent] 0.03, sens[background] 1.05
+2026-12-19 02:09:38        step 20/20  loss 1.777  pred 0.002394  rollout 0.1228  reg 13.14  idm 0.338  (0 s)
+2026-12-19 02:09:38        step 20: rankme 13.12, total_std 0.32, sens[agent] 0.01, sens[background] 1.06
+2026-12-19 02:09:38        training took 1 s; evaluating
+2026-12-19 02:09:38  [5/10] static-vicreg-idm seed 0: done in 0.0 min | rankme 8; total_std 0.286; plan_success 0.25; sens[agent] 0.02; sens[background] 1.22; R2[agent] -0.09

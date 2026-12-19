@@ -1,0 +1,8 @@
+2026-12-19 02:10:02  [2/6] staticego-centered seed 0: started
+2026-12-19 02:10:02        step 0: rankme 61.60, total_std 0.264, sens[agent] 0.98, sens[background] 0.91
+2026-12-19 02:10:02        step 10/20  loss 5.47  pred 0.09319  rollout 5.073  reg 3.034  (0 s)
+2026-12-19 02:10:02        step 10: rankme 12.20, total_std 0.19, sens[agent] 1.02, sens[background] 0.20
+2026-12-19 02:10:02        step 20/20  loss 0.4535  pred 0.004183  rollout 0.1325  reg 3.169  (0 s)
+2026-12-19 02:10:02        step 20: rankme 12.59, total_std 0.125, sens[agent] 1.03, sens[background] 0.21
+2026-12-19 02:10:02        training took 0 s; evaluating
+2026-12-19 02:10:03  [2/6] staticego-centered seed 0: done in 0.0 min | rankme 9.71; total_std 0.157; plan_success 0; sens[agent] 1.01; sens[background] 0.21; R2[agent] 0.83

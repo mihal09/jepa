@@ -1,0 +1,8 @@
+2026-12-19 02:09:49  [3/10] walls-split seed 0: started
+2026-12-19 02:09:49        step 0: rankme 56.54, total_std 0.273, sens[agent] 0.51, sens[wall] 0.75, batch[agent] 0.50, batch[wall] 0.75, centered[agent] 0.51, centered[wall] 0.76
+2026-12-19 02:09:49        step 10/20  loss 6.747  pred 0.09384  rollout 5.424  reg 12.29  (0 s)
+2026-12-19 02:09:49        step 10: rankme 13.96, total_std 0.527, sens[agent] 0.32, sens[wall] 0.83, batch[agent] 0.29, batch[wall] 0.80, centered[agent] 0.37, centered[wall] 0.88
+2026-12-19 02:09:49        step 20/20  loss 1.004  pred 0.01363  rollout 0.2744  reg 7.161  (0 s)
+2026-12-19 02:09:50        step 20: rankme 13.06, total_std 0.51, sens[agent] 0.32, sens[wall] 0.84, batch[agent] 0.30, batch[wall] 0.80, centered[agent] 0.37, centered[wall] 0.90
+2026-12-19 02:09:50        training took 1 s; evaluating
+2026-12-19 02:09:50  [3/10] walls-split seed 0: done in 0.0 min | rankme 8.83; total_std 0.587; plan_success 0; wall_skill nan; sens[agent] 0.32; sens[wall] 0.60; batch[agent] 0.32; batch[wall] 0.55; centered[agent] 0.33; centered[wall] 0.71; R2[agent] 0.29; R2[wall] 0.41

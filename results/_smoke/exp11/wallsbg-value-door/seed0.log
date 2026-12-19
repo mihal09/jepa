@@ -1,0 +1,8 @@
+2026-12-19 02:09:56  [10/10] wallsbg-value-door seed 0: started
+2026-12-19 02:09:56        step 0: rankme 54.87, total_std 0.271, sens[agent] 0.11, sens[background] 0.96, sens[wall] 0.24
+2026-12-19 02:09:56        step 10/20  loss 7.527  pred 0.08648  rollout 5.641  reg 3.205  reward 1.479  (0 s)
+2026-12-19 02:09:56        step 10: rankme 17.64, total_std 0.0988, sens[agent] 0.10, sens[background] 0.84, sens[wall] 0.10
+2026-12-19 02:09:56        step 20/20  loss 1.309  pred 0.002469  rollout 0.1317  reg 3.214  reward 0.8533  (0 s)
+2026-12-19 02:09:56        step 20: rankme 14.57, total_std 0.104, sens[agent] 0.11, sens[background] 0.85, sens[wall] 0.11
+2026-12-19 02:09:56        training took 1 s; evaluating
+2026-12-19 02:09:57  [10/10] wallsbg-value-door seed 0: done in 0.0 min | rankme 9.9; total_std 0.094; plan_success 0.25; wall_skill nan; sens[agent] 0.05; sens[background] 1.27; sens[wall] 0.14; R2[agent] -0.05; R2[wall] -0.29

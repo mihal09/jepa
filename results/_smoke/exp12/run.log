@@ -1,0 +1,53 @@
+2026-12-19 02:09:58  ==== python -m jepalab.run exp12 --smoke
+2026-12-19 02:09:58  exp12 (a sensor that moves with the agent): 6 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-19 02:09:58  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-19 02:09:58  results and logs in /home/michal/jepa/results/_smoke/exp12
+2026-12-19 02:09:58  [1/6] staticego-baseline seed 0: started
+2026-12-19 02:10:00        step 0: rankme 61.60, total_std 0.264, sens[agent] 0.98, sens[background] 0.91
+2026-12-19 02:10:01        step 10/20  loss 6.609  pred 0.0948  rollout 5.225  reg 12.88  (1 s)
+2026-12-19 02:10:01        step 10: rankme 10.83, total_std 0.249, sens[agent] 0.97, sens[background] 0.20
+2026-12-19 02:10:01        step 20/20  loss 1.401  pred 0.01083  rollout 0.2362  reg 11.54  (2 s)
+2026-12-19 02:10:01        step 20: rankme 10.49, total_std 0.277, sens[agent] 0.90, sens[background] 0.29
+2026-12-19 02:10:01        training took 2 s; evaluating
+2026-12-19 02:10:02  [1/6] staticego-baseline seed 0: done in 0.1 min | rankme 8.54; total_std 0.318; plan_success 0; sens[agent] 1.02; sens[background] 0.19; R2[agent] 0.81
+2026-12-19 02:10:02  [2/6] staticego-centered seed 0: started
+2026-12-19 02:10:02        step 0: rankme 61.60, total_std 0.264, sens[agent] 0.98, sens[background] 0.91
+2026-12-19 02:10:02        step 10/20  loss 5.47  pred 0.09319  rollout 5.073  reg 3.034  (0 s)
+2026-12-19 02:10:02        step 10: rankme 12.20, total_std 0.19, sens[agent] 1.02, sens[background] 0.20
+2026-12-19 02:10:02        step 20/20  loss 0.4535  pred 0.004183  rollout 0.1325  reg 3.169  (0 s)
+2026-12-19 02:10:02        step 20: rankme 12.59, total_std 0.125, sens[agent] 1.03, sens[background] 0.21
+2026-12-19 02:10:02        training took 0 s; evaluating
+2026-12-19 02:10:03  [2/6] staticego-centered seed 0: done in 0.0 min | rankme 9.71; total_std 0.157; plan_success 0; sens[agent] 1.01; sens[background] 0.21; R2[agent] 0.83
+2026-12-19 02:10:03  [3/6] staticego-ctrl_supervised seed 0: started
+2026-12-19 02:10:03        step 0: rankme 61.60, total_std 0.264, sens[agent] 0.98, sens[background] 0.91
+2026-12-19 02:10:03        step 10/20  loss 9.242  supervised 2.115  pred 0.2319  rollout 6.895  (0 s)
+2026-12-19 02:10:03        step 10: rankme 10.30, total_std 0.345, sens[agent] 0.83, sens[background] 0.28
+2026-12-19 02:10:03        step 20/20  loss 1.924  supervised 0.4042  pred 0.2119  rollout 1.308  (1 s)
+2026-12-19 02:10:03        step 20: rankme 7.72, total_std 0.303, sens[agent] 0.87, sens[background] 0.17
+2026-12-19 02:10:03        training took 1 s; evaluating
+2026-12-19 02:10:04  [3/6] staticego-ctrl_supervised seed 0: done in 0.0 min | rankme 6.92; total_std 0.315; plan_success 0; sens[agent] 1.00; sens[background] 0.18; R2[agent] 0.83
+2026-12-19 02:10:04  [4/6] wallsego-baseline seed 0: started
+2026-12-19 02:10:04        step 0: rankme 57.81, total_std 0.208, sens[agent] 1.01, sens[wall] 0.78
+2026-12-19 02:10:04        step 10/20  loss 6.465  pred 0.08717  rollout 5.02  reg 13.57  (0 s)
+2026-12-19 02:10:04        step 10: rankme 8.63, total_std 0.234, sens[agent] 0.96, sens[wall] 0.22
+2026-12-19 02:10:04        step 20/20  loss 1.365  pred 0.0168  rollout 0.3582  reg 9.902  (1 s)
+2026-12-19 02:10:04        step 20: rankme 6.92, total_std 0.319, sens[agent] 0.82, sens[wall] 0.22
+2026-12-19 02:10:04        training took 1 s; evaluating
+2026-12-19 02:10:05  [4/6] wallsego-baseline seed 0: done in 0.0 min | rankme 6.1; total_std 0.335; plan_success 0; wall_skill nan; sens[agent] 1.14; sens[wall] 0.11; R2[agent] 0.58; R2[wall] -0.59
+2026-12-19 02:10:05  [5/6] wallsego-centered seed 0: started
+2026-12-19 02:10:05        step 0: rankme 57.81, total_std 0.208, sens[agent] 1.01, sens[wall] 0.78
+2026-12-19 02:10:05        step 10/20  loss 5.306  pred 0.0862  rollout 4.91  reg 3.102  (0 s)
+2026-12-19 02:10:05        step 10: rankme 11.62, total_std 0.166, sens[agent] 0.96, sens[wall] 0.40
+2026-12-19 02:10:05        step 20/20  loss 0.4535  pred 0.007247  rollout 0.13  reg 3.162  (1 s)
+2026-12-19 02:10:05        step 20: rankme 11.14, total_std 0.0867, sens[agent] 1.02, sens[wall] 0.23
+2026-12-19 02:10:05        training took 1 s; evaluating
+2026-12-19 02:10:06  [5/6] wallsego-centered seed 0: done in 0.0 min | rankme 9.7; total_std 0.0947; plan_success 0; wall_skill nan; sens[agent] 1.23; sens[wall] 0.18; R2[agent] 0.84; R2[wall] -0.40
+2026-12-19 02:10:06  [6/6] wallsego-ctrl_supervised seed 0: started
+2026-12-19 02:10:06        step 0: rankme 57.81, total_std 0.208, sens[agent] 1.01, sens[wall] 0.78
+2026-12-19 02:10:06        step 10/20  loss 9.073  supervised 1.513  pred 0.2161  rollout 7.344  (0 s)
+2026-12-19 02:10:06        step 10: rankme 5.40, total_std 0.319, sens[agent] 0.98, sens[wall] 0.05
+2026-12-19 02:10:06        step 20/20  loss 2.419  supervised 0.2682  pred 0.2257  rollout 1.925  (1 s)
+2026-12-19 02:10:06        step 20: rankme 4.64, total_std 0.352, sens[agent] 1.06, sens[wall] 0.02
+2026-12-19 02:10:06        training took 1 s; evaluating
+2026-12-19 02:10:07  [6/6] wallsego-ctrl_supervised seed 0: done in 0.0 min | rankme 4.4; total_std 0.361; plan_success 0; wall_skill nan; sens[agent] 1.11; sens[wall] 0.01; R2[agent] 0.98; R2[wall] -0.54
+2026-12-19 02:10:07  finished: 6 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/_smoke/exp12/run.log

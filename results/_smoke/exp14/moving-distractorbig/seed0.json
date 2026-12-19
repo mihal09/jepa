@@ -1,0 +1,188 @@
+{
+ "kind": "flat",
+ "config": {
+  "world": {
+   "size": 32,
+   "T": 16,
+   "agent": true,
+   "agent_step": 0.08,
+   "background": "none",
+   "bg_strength": 0.5,
+   "bg_res": 8,
+   "distractor": true,
+   "distractor_speed": 0.06,
+   "stochastic": false,
+   "stoch_sigma": 0.06,
+   "walls": false,
+   "door_half": 0.12,
+   "ou_taus": [],
+   "ou_std": 0.2,
+   "reward": "goal",
+   "margin": 0.08,
+   "agent_radius": 1.0,
+   "distractor_radius": 3.0,
+   "egocentric": false
+  },
+  "objective": "jepa",
+  "dim": 64,
+  "width": 32,
+  "pred_kind": "det",
+  "pred_hidden": 512,
+  "pred_residual": true,
+  "latent_dim": 8,
+  "use_actions": true,
+  "onestep_w": 1.0,
+  "rollout_w": 1.0,
+  "nll_beta": 0.0,
+  "kl_w": 0.01,
+  "reg_kind": "sigreg",
+  "reg_mode": "batch",
+  "reg_mix": 0.5,
+  "reg_w": 0.1,
+  "var_w": 16.0,
+  "cov_w": 8.0,
+  "adapt_repr": false,
+  "target": "online",
+  "ema_start": 0.99,
+  "idm_w": 0.0,
+  "reward_w": 0.0,
+  "receptor_w": 0.0,
+  "tdisc_w": 0.0,
+  "tdisc_gap": 4,
+  "reward_scale": 5.0,
+  "prime_steps": 0,
+  "prime_only": false,
+  "anchor_start": 0,
+  "posthoc": false,
+  "posthoc_steps": 10,
+  "steps": 20,
+  "batch": 8,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "warmup": 2,
+  "grad_clip": 1.0,
+  "probe_train_eps": 25,
+  "probe_test_eps": 15,
+  "mlp_probe_steps": 20,
+  "plan": true,
+  "plan_episodes": 4,
+  "log_every": 10,
+  "track_every": 10,
+  "seed": 0,
+  "data_seed": -1,
+  "noise_seed": -1
+ },
+ "device": "cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32",
+ "train_seconds": 0.5224857330322266,
+ "diverged": false,
+ "metrics": {
+  "total_std": 0.35373673300865055,
+  "rankme": 15.483198951965328,
+  "part_ratio": 3.565265398736029,
+  "static_frac": 0.5179923207024304,
+  "static_frac_truth": {
+   "agent": 1.0064896978608222,
+   "distractor": 0.6913408244341303
+  },
+  "sens": {
+   "agent": 0.0043165604555742585,
+   "distractor": 1.1068472889362877
+  },
+  "lin_r2": {
+   "agent": -0.0951734991712514,
+   "distractor": 0.9855790538260454
+  },
+  "within_r2": {
+   "agent": 0.0070222508263023675,
+   "distractor": 0.9719377313619753
+  },
+  "mlp_r2": {
+   "agent": -0.1802021712220323,
+   "distractor": 0.9247708052256631
+  },
+  "rollout_r2": {
+   "agent@1": -0.11714534440082813,
+   "agent@4": -0.10088218989177422,
+   "agent@15": -0.10301228645129701
+  },
+  "copy_r2": {
+   "agent@1": -0.12295684585738731,
+   "agent@4": -0.11331238486881001,
+   "agent@15": -0.12055646971494238
+  },
+  "rollout_skill": {
+   "agent@1": 0.005175177904652288,
+   "agent@4": 0.011165055869292728,
+   "agent@15": 0.01565667035781644
+  },
+  "plan_success": 0.0,
+  "plan_final_dist": 0.6594038605690002,
+  "plan_start_dist": 0.2146548628807068,
+  "plan_agent_success": 0.0,
+  "plan_agent_final_dist": 0.49987301230430603,
+  "plan_agent_start_dist": 0.24471881985664368
+ },
+ "track": [
+  {
+   "step": 0,
+   "total_std": 0.27695514240445174,
+   "rankme": 56.602364289258404,
+   "part_ratio": 22.870583149423865,
+   "sens": {
+    "agent": 0.3634073419909628,
+    "distractor": 0.8217461835430302
+   }
+  },
+  {
+   "step": 10,
+   "total_std": 0.51231646303943,
+   "rankme": 14.497457884229624,
+   "part_ratio": 3.618414793523232,
+   "sens": {
+    "agent": 0.011552169494799956,
+    "distractor": 1.024632374882229
+   }
+  },
+  {
+   "step": 20,
+   "total_std": 0.3542412750978434,
+   "rankme": 15.998883958552168,
+   "part_ratio": 3.4597825657623527,
+   "sens": {
+    "agent": 0.005171347896623897,
+    "distractor": 1.0389404680702539
+   }
+  }
+ ],
+ "history": [
+  {
+   "step": 10,
+   "loss": 6.972889709472656,
+   "pred": 0.10546218156814575,
+   "rollout": 6.01360969543457,
+   "reg": 8.538174438476563
+  },
+  {
+   "step": 20,
+   "loss": 1.2670557022094726,
+   "pred": 0.024045145511627196,
+   "rollout": 0.4938539981842041,
+   "reg": 7.49156494140625
+  }
+ ],
+ "prime_history": [],
+ "posthoc_history": [],
+ "experiment": "exp14",
+ "condition": "moving-distractorbig",
+ "order": 1,
+ "seed": 0,
+ "smoke": true,
+ "meta": {
+  "started": "2026-12-19T02:10:24+01:00",
+  "finished": "2026-12-19T02:10:25+01:00",
+  "command": "python -m jepalab.run exp14 --smoke",
+  "torch": "2.15.0+cu132",
+  "python": "3.12.12",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35"
+ }
+}

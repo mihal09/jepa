@@ -1,0 +1,70 @@
+2026-12-19 02:10:08  ==== python -m jepalab.run exp13 --smoke
+2026-12-19 02:10:08  exp13 (every trap at once: what each ingredient of the recipe removes): 7 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-19 02:10:08  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-19 02:10:08  results and logs in /home/michal/jepa/results/_smoke/exp13
+2026-12-19 02:10:08  [1/7] traps-baseline seed 0: started
+2026-12-19 02:10:10        step 0: rankme 56.87, total_std 0.269, sens[agent] 0.10, sens[distractor] 0.11, sens[background] 0.94, sens[wall] 0.22
+2026-12-19 02:10:11        step 10/20  loss 6.716  pred 0.0794  rollout 5.295  reg 13.42  (2 s)
+2026-12-19 02:10:11        step 10: rankme 17.48, total_std 0.178, sens[agent] 0.05, sens[distractor] 0.03, sens[background] 0.90, sens[wall] 0.08
+2026-12-19 02:10:11        step 20/20  loss 1.283  pred 0.01122  rollout 0.279  reg 9.928  (2 s)
+2026-12-19 02:10:11        step 20: rankme 17.15, total_std 0.284, sens[agent] 0.03, sens[distractor] 0.01, sens[background] 1.10, sens[wall] 0.03
+2026-12-19 02:10:11        training took 3 s; evaluating
+2026-12-19 02:10:12  [1/7] traps-baseline seed 0: done in 0.1 min | rankme 10.6; total_std 0.23; plan_success 0; wall_skill nan; sens[agent] 0.05; sens[distractor] 0.02; sens[background] 1.13; sens[wall] 0.07; R2[agent] -0.01; R2[distractor] -0.03; R2[wall] -0.33
+2026-12-19 02:10:12  [2/7] traps-centered seed 0: started
+2026-12-19 02:10:12        step 0: rankme 56.87, total_std 0.269, sens[agent] 0.10, sens[distractor] 0.11, sens[background] 0.94, sens[wall] 0.22
+2026-12-19 02:10:12        step 10/20  loss 5.56  pred 0.07792  rollout 5.163  reg 3.183  (0 s)
+2026-12-19 02:10:13        step 10: rankme 18.94, total_std 0.118, sens[agent] 0.07, sens[distractor] 0.04, sens[background] 0.84, sens[wall] 0.09
+2026-12-19 02:10:13        step 20/20  loss 0.4236  pred 0.002269  rollout 0.1006  reg 3.207  (1 s)
+2026-12-19 02:10:13        step 20: rankme 16.23, total_std 0.118, sens[agent] 0.06, sens[distractor] 0.04, sens[background] 0.86, sens[wall] 0.08
+2026-12-19 02:10:13        training took 1 s; evaluating
+2026-12-19 02:10:13  [2/7] traps-centered seed 0: done in 0.0 min | rankme 12.8; total_std 0.0821; plan_success 0; wall_skill nan; sens[agent] 0.10; sens[distractor] 0.08; sens[background] 1.20; sens[wall] 0.14; R2[agent] -0.13; R2[distractor] -0.95; R2[wall] -0.53
+2026-12-19 02:10:13  [3/7] traps-centered-idm seed 0: started
+2026-12-19 02:10:13        priming: 8 steps on the anchors alone
+2026-12-19 02:10:13        step 8/8  loss 0.4758  idm 0.4758  (0 s)
+2026-12-19 02:10:13        primed; the run proper starts with a fresh optimiser
+2026-12-19 02:10:13        step 0: rankme 29.80, total_std 0.0947, sens[agent] 0.10, sens[distractor] 0.09, sens[background] 0.77, sens[wall] 0.14
+2026-12-19 02:10:14        step 10/20  loss 4.182  pred 0.04418  rollout 3.434  reg 3.21  idm 0.3829  (0 s)
+2026-12-19 02:10:14        step 10: rankme 10.74, total_std 0.121, sens[agent] 0.06, sens[distractor] 0.02, sens[background] 0.83, sens[wall] 0.07
+2026-12-19 02:10:14        step 20/20  loss 0.7241  pred 0.001047  rollout 0.06447  reg 3.215  idm 0.3371  (1 s)
+2026-12-19 02:10:14        step 20: rankme 10.58, total_std 0.0668, sens[agent] 0.03, sens[distractor] 0.00, sens[background] 0.95, sens[wall] 0.03
+2026-12-19 02:10:14        training took 1 s; evaluating
+2026-12-19 02:10:14  [3/7] traps-centered-idm seed 0: done in 0.0 min | rankme 8.03; total_std 0.0506; plan_success 0; wall_skill nan; sens[agent] 0.05; sens[distractor] 0.00; sens[background] 1.08; sens[wall] 0.02; R2[agent] -0.04; R2[distractor] -0.03; R2[wall] -0.59
+2026-12-19 02:10:14  [4/7] traps-recipe seed 0: started
+2026-12-19 02:10:14        priming: 8 steps on the anchors alone
+2026-12-19 02:10:15        step 8/8  loss 1.6  idm 0.4735  reward 1.126  (0 s)
+2026-12-19 02:10:15        primed; the run proper starts with a fresh optimiser
+2026-12-19 02:10:15        step 0: rankme 35.47, total_std 0.0981, sens[agent] 0.10, sens[distractor] 0.09, sens[background] 0.88, sens[wall] 0.11
+2026-12-19 02:10:15        step 10/20  loss 5.273  pred 0.05131  rollout 3.791  reg 3.192  idm 0.3627  reward 0.7488  (0 s)
+2026-12-19 02:10:15        step 10: rankme 14.13, total_std 0.247, sens[agent] 0.03, sens[distractor] 0.06, sens[background] 0.93, sens[wall] 0.05
+2026-12-19 02:10:15        step 20/20  loss 1.544  pred 0.00212  rollout 0.08935  reg 3.199  idm 0.3378  reward 0.7949  (1 s)
+2026-12-19 02:10:15        step 20: rankme 12.32, total_std 0.214, sens[agent] 0.01, sens[distractor] 0.01, sens[background] 1.00, sens[wall] 0.01
+2026-12-19 02:10:15        training took 1 s; evaluating
+2026-12-19 02:10:16  [4/7] traps-recipe seed 0: done in 0.0 min | rankme 8.46; total_std 0.156; plan_success 0; wall_skill nan; sens[agent] 0.01; sens[distractor] 0.02; sens[background] 1.23; sens[wall] 0.02; R2[agent] -0.05; R2[distractor] -0.04; R2[wall] -0.24
+2026-12-19 02:10:16  [5/7] traps-recipe-noprime seed 0: started
+2026-12-19 02:10:16        step 0: rankme 56.87, total_std 0.269, sens[agent] 0.10, sens[distractor] 0.11, sens[background] 0.94, sens[wall] 0.22
+2026-12-19 02:10:16        step 10/20  loss 7.383  pred 0.08916  rollout 5.295  reg 3.181  idm 0.388  reward 1.293  (0 s)
+2026-12-19 02:10:16        step 10: rankme 21.03, total_std 0.106, sens[agent] 0.12, sens[distractor] 0.14, sens[background] 0.70, sens[wall] 0.14
+2026-12-19 02:10:16        step 20/20  loss 1.678  pred 0.003311  rollout 0.1506  reg 3.204  idm 0.3367  reward 0.8667  (1 s)
+2026-12-19 02:10:16        step 20: rankme 17.96, total_std 0.103, sens[agent] 0.11, sens[distractor] 0.10, sens[background] 0.74, sens[wall] 0.13
+2026-12-19 02:10:16        training took 1 s; evaluating
+2026-12-19 02:10:17  [5/7] traps-recipe-noprime seed 0: done in 0.0 min | rankme 13.2; total_std 0.0843; plan_success 0.25; wall_skill nan; sens[agent] 0.18; sens[distractor] 0.22; sens[background] 1.05; sens[wall] 0.21; R2[agent] -0.60; R2[distractor] -0.01; R2[wall] -0.62
+2026-12-19 02:10:17  [6/7] traps-recipe-batch seed 0: started
+2026-12-19 02:10:17        priming: 8 steps on the anchors alone
+2026-12-19 02:10:17        step 8/8  loss 1.6  idm 0.4735  reward 1.126  (0 s)
+2026-12-19 02:10:17        primed; the run proper starts with a fresh optimiser
+2026-12-19 02:10:17        step 0: rankme 35.47, total_std 0.0981, sens[agent] 0.10, sens[distractor] 0.09, sens[background] 0.88, sens[wall] 0.11
+2026-12-19 02:10:17        step 10/20  loss 6.851  pred 0.06323  rollout 4.143  reg 14.66  idm 0.3819  reward 0.7965  (0 s)
+2026-12-19 02:10:17        step 10: rankme 14.33, total_std 0.552, sens[agent] 0.05, sens[distractor] 0.05, sens[background] 1.08, sens[wall] 0.07
+2026-12-19 02:10:17        step 20/20  loss 2.349  pred 0.01315  rollout 0.2944  reg 8.834  idm 0.3625  reward 0.7954  (1 s)
+2026-12-19 02:10:18        step 20: rankme 13.61, total_std 0.563, sens[agent] 0.01, sens[distractor] 0.01, sens[background] 1.05, sens[wall] 0.01
+2026-12-19 02:10:18        training took 1 s; evaluating
+2026-12-19 02:10:18  [6/7] traps-recipe-batch seed 0: done in 0.0 min | rankme 8.19; total_std 0.499; plan_success 0; wall_skill nan; sens[agent] 0.01; sens[distractor] 0.01; sens[background] 1.13; sens[wall] 0.01; R2[agent] -0.03; R2[distractor] -0.03; R2[wall] -0.85
+2026-12-19 02:10:18  [7/7] traps-ctrl_supervised seed 0: started
+2026-12-19 02:10:18        step 0: rankme 56.87, total_std 0.269, sens[agent] 0.10, sens[distractor] 0.11, sens[background] 0.94, sens[wall] 0.22
+2026-12-19 02:10:18        step 10/20  loss 7.733  supervised 1.128  pred 0.1772  rollout 6.428  (0 s)
+2026-12-19 02:10:18        step 10: rankme 19.82, total_std 0.194, sens[agent] 0.17, sens[distractor] 0.30, sens[background] 0.61, sens[wall] 0.16
+2026-12-19 02:10:18        step 20/20  loss 2.654  supervised 0.804  pred 0.2075  rollout 1.643  (1 s)
+2026-12-19 02:10:19        step 20: rankme 18.34, total_std 0.215, sens[agent] 0.16, sens[distractor] 0.37, sens[background] 0.57, sens[wall] 0.17
+2026-12-19 02:10:19        training took 1 s; evaluating
+2026-12-19 02:10:19  [7/7] traps-ctrl_supervised seed 0: done in 0.0 min | rankme 14.9; total_std 0.199; plan_success 0; wall_skill nan; sens[agent] 0.18; sens[distractor] 0.56; sens[background] 0.44; sens[wall] 0.18; R2[agent] -0.03; R2[distractor] 0.06; R2[wall] -0.68
+2026-12-19 02:10:19  finished: 7 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/_smoke/exp13/run.log

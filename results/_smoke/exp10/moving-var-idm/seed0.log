@@ -1,0 +1,8 @@
+2026-12-19 02:09:40  [8/10] moving-var-idm seed 0: started
+2026-12-19 02:09:40        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-19 02:09:40        step 10/20  loss 6.554  pred 0.1079  rollout 5.116  reg 9.057  idm 0.4245  (0 s)
+2026-12-19 02:09:40        step 10: rankme 14.90, total_std 0.744, sens[agent] 0.83, sens[distractor] 0.23
+2026-12-19 02:09:41        step 20/20  loss 1.15  pred 0.05456  rollout 0.5496  reg 2.033  idm 0.3427  (1 s)
+2026-12-19 02:09:41        step 20: rankme 10.11, total_std 0.995, sens[agent] 1.01, sens[distractor] 0.00
+2026-12-19 02:09:41        training took 1 s; evaluating
+2026-12-19 02:09:41  [8/10] moving-var-idm seed 0: done in 0.0 min | rankme 8.75; total_std 0.94; plan_success 0.25; sens[agent] 1.08; sens[distractor] 0.00; R2[agent] 1.00; R2[distractor] -0.07

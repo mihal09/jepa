@@ -1,0 +1,11 @@
+2026-12-19 02:10:13  [3/7] traps-centered-idm seed 0: started
+2026-12-19 02:10:13        priming: 8 steps on the anchors alone
+2026-12-19 02:10:13        step 8/8  loss 0.4758  idm 0.4758  (0 s)
+2026-12-19 02:10:13        primed; the run proper starts with a fresh optimiser
+2026-12-19 02:10:13        step 0: rankme 29.80, total_std 0.0947, sens[agent] 0.10, sens[distractor] 0.09, sens[background] 0.77, sens[wall] 0.14
+2026-12-19 02:10:14        step 10/20  loss 4.182  pred 0.04418  rollout 3.434  reg 3.21  idm 0.3829  (0 s)
+2026-12-19 02:10:14        step 10: rankme 10.74, total_std 0.121, sens[agent] 0.06, sens[distractor] 0.02, sens[background] 0.83, sens[wall] 0.07
+2026-12-19 02:10:14        step 20/20  loss 0.7241  pred 0.001047  rollout 0.06447  reg 3.215  idm 0.3371  (1 s)
+2026-12-19 02:10:14        step 20: rankme 10.58, total_std 0.0668, sens[agent] 0.03, sens[distractor] 0.00, sens[background] 0.95, sens[wall] 0.03
+2026-12-19 02:10:14        training took 1 s; evaluating
+2026-12-19 02:10:14  [3/7] traps-centered-idm seed 0: done in 0.0 min | rankme 8.03; total_std 0.0506; plan_success 0; wall_skill nan; sens[agent] 0.05; sens[distractor] 0.00; sens[background] 1.08; sens[wall] 0.02; R2[agent] -0.04; R2[distractor] -0.03; R2[wall] -0.59

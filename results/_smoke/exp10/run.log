@@ -1,0 +1,85 @@
+2026-12-19 02:09:29  ==== python -m jepalab.run exp10 --smoke
+2026-12-19 02:09:30  exp10 (the shape of the regulariser: a floor under the scale, or a demand for content): 10 runs on cuda (NVIDIA GeForce RTX 4070 Ti SUPER), convolutions in float32
+2026-12-19 02:09:30  torch 2.15.0+cu132, python 3.12.12, Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35
+2026-12-19 02:09:30  results and logs in /home/michal/jepa/results/_smoke/exp10
+2026-12-19 02:09:30  [1/10] static-var-none seed 0: started
+2026-12-19 02:09:32        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-19 02:09:33        step 10/20  loss 7.033  pred 0.07918  rollout 5.606  reg 13.48  (2 s)
+2026-12-19 02:09:33        step 10: rankme 12.49, total_std 0.435, sens[agent] 0.04, sens[background] 1.08
+2026-12-19 02:09:33        step 20/20  loss 0.5342  pred 0.008156  rollout 0.2057  reg 3.204  (2 s)
+2026-12-19 02:09:33        step 20: rankme 8.62, total_std 1.34, sens[agent] 0.01, sens[background] 1.08
+2026-12-19 02:09:33        training took 3 s; evaluating
+2026-12-19 02:09:34  [1/10] static-var-none seed 0: done in 0.1 min | rankme 5.55; total_std 1.22; plan_success 0.25; sens[agent] 0.01; sens[background] 1.13; R2[agent] -0.87
+2026-12-19 02:09:34  [2/10] static-var-idm seed 0: started
+2026-12-19 02:09:34        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-19 02:09:35        step 10/20  loss 7.191  pred 0.07581  rollout 5.335  reg 13.38  idm 0.4425  (0 s)
+2026-12-19 02:09:35        step 10: rankme 12.34, total_std 0.459, sens[agent] 0.05, sens[background] 1.08
+2026-12-19 02:09:35        step 20/20  loss 0.8565  pred 0.009931  rollout 0.2045  reg 3.028  idm 0.3393  (1 s)
+2026-12-19 02:09:35        step 20: rankme 8.55, total_std 1.35, sens[agent] 0.02, sens[background] 1.06
+2026-12-19 02:09:35        training took 1 s; evaluating
+2026-12-19 02:09:35  [2/10] static-var-idm seed 0: done in 0.0 min | rankme 5.53; total_std 1.25; plan_success 0; sens[agent] 0.02; sens[background] 1.11; R2[agent] -1.19
+2026-12-19 02:09:35  [3/10] static-var-reward seed 0: started
+2026-12-19 02:09:35        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-19 02:09:36        step 10/20  loss 7.291  pred 0.07061  rollout 4.873  reg 13.06  reward 1.041  (0 s)
+2026-12-19 02:09:36        step 10: rankme 12.69, total_std 0.517, sens[agent] 0.04, sens[background] 1.10
+2026-12-19 02:09:36        step 20/20  loss 0.9542  pred 0.007574  rollout 0.2107  reg 3.082  reward 0.4277  (1 s)
+2026-12-19 02:09:36        step 20: rankme 9.55, total_std 1.28, sens[agent] 0.01, sens[background] 1.10
+2026-12-19 02:09:36        training took 1 s; evaluating
+2026-12-19 02:09:36  [3/10] static-var-reward seed 0: done in 0.0 min | rankme 5.9; total_std 1.19; plan_success 0; sens[agent] 0.01; sens[background] 1.16; R2[agent] -0.28
+2026-12-19 02:09:36  [4/10] static-vicreg-none seed 0: started
+2026-12-19 02:09:36        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-19 02:09:36        step 10/20  loss 7.062  pred 0.07897  rollout 5.598  reg 13.85  (0 s)
+2026-12-19 02:09:36        step 10: rankme 13.94, total_std 0.281, sens[agent] 0.02, sens[background] 1.05
+2026-12-19 02:09:37        step 20/20  loss 1.442  pred 0.002466  rollout 0.1279  reg 13.12  (1 s)
+2026-12-19 02:09:37        step 20: rankme 13.38, total_std 0.332, sens[agent] 0.01, sens[background] 1.04
+2026-12-19 02:09:37        training took 1 s; evaluating
+2026-12-19 02:09:37  [4/10] static-vicreg-none seed 0: done in 0.0 min | rankme 8.45; total_std 0.279; plan_success 0; sens[agent] 0.01; sens[background] 1.20; R2[agent] -0.09
+2026-12-19 02:09:37  [5/10] static-vicreg-idm seed 0: started
+2026-12-19 02:09:37        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-19 02:09:37        step 10/20  loss 7.235  pred 0.07563  rollout 5.33  reg 13.87  idm 0.4423  (0 s)
+2026-12-19 02:09:37        step 10: rankme 14.22, total_std 0.266, sens[agent] 0.03, sens[background] 1.05
+2026-12-19 02:09:38        step 20/20  loss 1.777  pred 0.002394  rollout 0.1228  reg 13.14  idm 0.338  (0 s)
+2026-12-19 02:09:38        step 20: rankme 13.12, total_std 0.32, sens[agent] 0.01, sens[background] 1.06
+2026-12-19 02:09:38        training took 1 s; evaluating
+2026-12-19 02:09:38  [5/10] static-vicreg-idm seed 0: done in 0.0 min | rankme 8; total_std 0.286; plan_success 0.25; sens[agent] 0.02; sens[background] 1.22; R2[agent] -0.09
+2026-12-19 02:09:38  [6/10] static-vicreg-reward seed 0: started
+2026-12-19 02:09:38        step 0: rankme 54.96, total_std 0.268, sens[agent] 0.11, sens[background] 0.99
+2026-12-19 02:09:38        step 10/20  loss 7.365  pred 0.07051  rollout 4.868  reg 13.85  reward 1.041  (0 s)
+2026-12-19 02:09:38        step 10: rankme 14.24, total_std 0.316, sens[agent] 0.03, sens[background] 1.09
+2026-12-19 02:09:39        step 20/20  loss 1.882  pred 0.002165  rollout 0.1189  reg 13.41  reward 0.42  (1 s)
+2026-12-19 02:09:39        step 20: rankme 13.77, total_std 0.248, sens[agent] 0.01, sens[background] 1.08
+2026-12-19 02:09:39        training took 1 s; evaluating
+2026-12-19 02:09:39  [6/10] static-vicreg-reward seed 0: done in 0.0 min | rankme 7.65; total_std 0.247; plan_success 0; sens[agent] 0.01; sens[background] 1.13; R2[agent] -0.10
+2026-12-19 02:09:39  [7/10] moving-var-none seed 0: started
+2026-12-19 02:09:39        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-19 02:09:39        step 10/20  loss 6.416  pred 0.1142  rollout 5.395  reg 9.063  (0 s)
+2026-12-19 02:09:39        step 10: rankme 15.29, total_std 0.729, sens[agent] 0.83, sens[distractor] 0.24
+2026-12-19 02:09:40        step 20/20  loss 0.8527  pred 0.05526  rollout 0.5729  reg 2.245  (1 s)
+2026-12-19 02:09:40        step 20: rankme 10.26, total_std 1, sens[agent] 1.01, sens[distractor] 0.00
+2026-12-19 02:09:40        training took 1 s; evaluating
+2026-12-19 02:09:40  [7/10] moving-var-none seed 0: done in 0.0 min | rankme 8.93; total_std 0.935; plan_success 0.5; sens[agent] 1.07; sens[distractor] 0.00; R2[agent] 1.00; R2[distractor] -0.07
+2026-12-19 02:09:40  [8/10] moving-var-idm seed 0: started
+2026-12-19 02:09:40        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-19 02:09:40        step 10/20  loss 6.554  pred 0.1079  rollout 5.116  reg 9.057  idm 0.4245  (0 s)
+2026-12-19 02:09:40        step 10: rankme 14.90, total_std 0.744, sens[agent] 0.83, sens[distractor] 0.23
+2026-12-19 02:09:41        step 20/20  loss 1.15  pred 0.05456  rollout 0.5496  reg 2.033  idm 0.3427  (1 s)
+2026-12-19 02:09:41        step 20: rankme 10.11, total_std 0.995, sens[agent] 1.01, sens[distractor] 0.00
+2026-12-19 02:09:41        training took 1 s; evaluating
+2026-12-19 02:09:41  [8/10] moving-var-idm seed 0: done in 0.0 min | rankme 8.75; total_std 0.94; plan_success 0.25; sens[agent] 1.08; sens[distractor] 0.00; R2[agent] 1.00; R2[distractor] -0.07
+2026-12-19 02:09:41  [9/10] moving-vicreg-none seed 0: started
+2026-12-19 02:09:41        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-19 02:09:41        step 10/20  loss 6.644  pred 0.1  rollout 5.262  reg 12.82  (0 s)
+2026-12-19 02:09:41        step 10: rankme 20.72, total_std 0.273, sens[agent] 0.71, sens[distractor] 0.44
+2026-12-19 02:09:41        step 20/20  loss 1.499  pred 0.009937  rollout 0.1986  reg 12.9  (0 s)
+2026-12-19 02:09:41        step 20: rankme 19.88, total_std 0.215, sens[agent] 0.93, sens[distractor] 0.12
+2026-12-19 02:09:41        training took 0 s; evaluating
+2026-12-19 02:09:42  [9/10] moving-vicreg-none seed 0: done in 0.0 min | rankme 18.6; total_std 0.188; plan_success 0; sens[agent] 1.04; sens[distractor] 0.13; R2[agent] 0.90; R2[distractor] -0.05
+2026-12-19 02:09:42  [10/10] moving-vicreg-idm seed 0: started
+2026-12-19 02:09:42        step 0: rankme 58.89, total_std 0.28, sens[agent] 0.60, sens[distractor] 0.62
+2026-12-19 02:09:42        step 10/20  loss 6.775  pred 0.09392  rollout 4.973  reg 12.84  idm 0.4234  (0 s)
+2026-12-19 02:09:42        step 10: rankme 20.53, total_std 0.272, sens[agent] 0.73, sens[distractor] 0.42
+2026-12-19 02:09:42        step 20/20  loss 1.822  pred 0.009234  rollout 0.1679  reg 12.97  idm 0.3474  (1 s)
+2026-12-19 02:09:42        step 20: rankme 20.09, total_std 0.206, sens[agent] 0.94, sens[distractor] 0.12
+2026-12-19 02:09:42        training took 1 s; evaluating
+2026-12-19 02:09:43  [10/10] moving-vicreg-idm seed 0: done in 0.0 min | rankme 18.7; total_std 0.182; plan_success 0; sens[agent] 1.04; sens[distractor] 0.13; R2[agent] 0.91; R2[distractor] -0.05
+2026-12-19 02:09:43  finished: 10 done, 0 skipped, 0 failed, 0 not run (a different configuration's result in the way); log in /home/michal/jepa/results/_smoke/exp10/run.log
