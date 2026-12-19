@@ -1,13 +1,13 @@
 # jepalab
 
 Stanowisko do eksperymentów z kolapsem reprezentacji w JEPA: syntetyczny świat ze znanymi
-czynnikami, mały model świata i dziewięć eksperymentów.
+czynnikami, mały model świata i czternaście eksperymentów.
 
-**Stan:** eksperymenty 1–5 zostały uruchomione, a ich wyniki są w `results/`. Eksperymenty 6–9
-są dalszym ciągiem tych wyników. Ich kod (faza wstępna z samą kotwicą, osobne seedy danych i szumu,
-mieszany regularyzator, zapis udziałów składników w trakcie uczenia) przeszedł test dymny na GPU
-Apple (MPS), ale żaden run pełnej długości jeszcze nie powstał. Na karcie NVIDIA pierwszym krokiem
-powinien być test dymny (`--smoke`).
+**Stan:** eksperymenty 1–9 zostały uruchomione, a ich wyniki są w `results/`. Eksperymenty 10–14
+są dalszym ciągiem tych wyników. Ich kod (regularyzator na dwóch kodach, nagroda za odległość od
+drzwi, kamera podążająca za agentem, rozmiary kropek, miary znajomości ściany i planowania)
+przeszedł test dymny na GPU Apple (MPS), ale żaden run pełnej długości jeszcze nie powstał. Na
+karcie NVIDIA pierwszym krokiem powinien być test dymny (`--smoke`).
 Hiperparametry są wartościami startowymi z literatury i nie były strojone.
 
 ## Szybki start
@@ -30,6 +30,7 @@ uv run --group play python -m jepalab.play --list                   # lista świ
 uv run --group play python -m jepalab.play --world exp2/walls       # start w wybranym świecie
 uv run --group play python -m jepalab.play --world exp3/high --episode 0   # epizody tak krótkie jak w uczeniu
 uv run --group play python -m jepalab.play --world exp1/static --set bg_strength=0.3 size=64
+uv run --group play python -m jepalab.play --world exp12/wallsego   # kamera podąża za agentem
 ```
 
 Skrypt otwiera okno z dwoma panelami. Lewy pokazuje obserwację dokładnie taką, jaką dostaje
@@ -47,10 +48,11 @@ obraz rysuje ten sam renderer.
 | Spacja | pauza; w pauzie strzałka, kliknięcie albo N przesuwa świat o jeden krok |
 | R | nowy epizod |
 | `+`, `-` | szybciej, wolniej |
-| 1–9, 0, Tab | światy eksperymentów: `exp1/clean`, `exp1/static`, `exp2/moving`, `exp2/walls`, `exp3/low`, `exp3/mid`, `exp3/high`, `exp4/ou`, `exp4/ou_static`, `exp4/agent`; Tab przechodzi do następnego, także do światów bez własnej cyfry (`exp9/full`, `exp9/noslow`) |
+| 1–9, 0, Tab | światy eksperymentów: `exp1/clean`, `exp1/static`, `exp2/moving`, `exp2/walls`, `exp3/low`, `exp3/mid`, `exp3/high`, `exp4/ou`, `exp4/ou_static`, `exp4/agent`; Tab przechodzi do następnego, także do światów bez własnej cyfry (`exp9/full`, `exp9/noslow`, `exp11/walls-value-door`, `exp11/wallsbg`, `exp11/wallsbg-value-door`, `exp12/staticego`, `exp12/wallsego`, `exp13/traps`, `exp14/moving-agentbig`, `exp14/moving-distractorbig`) |
 | B | tło: brak, statyczne, zmienne |
 | M, X, L, O | włącz lub wyłącz: ruchomy dystraktor, obiekt losowy, ścianę, obiekty OU |
-| G | nagroda: odległość od środka albo od obiektu losowego |
+| E | kamera: nieruchoma albo podążająca za agentem |
+| G | nagroda: odległość od środka, od obiektu losowego albo od drzwi |
 | V | zakres jasności: od 0 do 1 albo od −1 do 2 (tło wychodzi poza zakres 0–1) |
 | P | zrzut okna do `results/play/` |
 | H, Esc | ukryj pomoc; wyjdź |
@@ -64,8 +66,11 @@ pikselach), `--seed`.
 Wszystko poza agentem (dystraktor, obiekt losowy, obiekty OU, tło) idzie po trajektorii wylosowanej
 na początku epizodu przez ten sam kod, który tworzy dane treningowe. W światach `exp4/ou`,
 `exp4/ou_static`, `exp9/full` i `exp9/noslow` nie ma agenta, więc można tylko patrzeć. Eksperymenty
-6–8 używają światów z eksperymentów 1 i 2. Podgląd wymaga ekranu i biblioteki
-pygame, której same eksperymenty nie używają, stąd `--group play`.
+6–8 i 10 używają światów z eksperymentów 1 i 2. Świat, który różni się od wcześniejszego tylko
+nagrodą albo rozmiarem kropki, nosi pełną nazwę swojego warunku (np. `exp11/walls-value-door`).
+Przy kamerze podążającej za agentem lewy panel pokazuje to, co dostaje enkoder: agent stoi w środku,
+a arena przesuwa się pod nim; prawy panel pokazuje arenę jak zawsze. Podgląd wymaga ekranu i
+biblioteki pygame, której same eksperymenty nie używają, stąd `--group play`.
 
 ## Komendy do uruchomienia eksperymentów
 
@@ -79,8 +84,8 @@ ani nadpisywany: siatka zgłasza to na początku i na końcu, a decyzję podejmu
 ### Test dymny wszystkiego
 
 ```bash
-for e in exp1 exp2 exp3 exp4 exp5 exp6 exp7 exp8 exp9; do uv run python -m jepalab.run $e --smoke; done
-for e in exp6 exp7 exp8 exp9; do uv run python -m jepalab.run $e --smoke; done   # tylko nowe eksperymenty
+for e in exp1 exp2 exp3 exp4 exp5 exp6 exp7 exp8 exp9 exp10 exp11 exp12 exp13 exp14; do uv run python -m jepalab.run $e --smoke; done
+for e in exp10 exp11 exp12 exp13 exp14; do uv run python -m jepalab.run $e --smoke; done   # tylko nowe eksperymenty
 ```
 
 Każdy warunek robi kilka kroków, a wyniki trafiają do `results/_smoke/`. Test dymny eksperymentu 5
@@ -170,6 +175,54 @@ uv run python -m jepalab.run exp9 --seeds 0                       # 12 runów, o
 uv run python -m jepalab.report exp9 --only '*:h0*' --metrics 'sens/*' 'lin_r2/*' rankme
 ```
 
+### Eksperyment 10: kształt kary
+
+```bash
+uv run python -m jepalab.run exp10 --smoke
+uv run python -m jepalab.run exp10 --seeds 0 1                     # 20 runów, ok. 1 h 20 min
+uv run python -m jepalab.run exp10 --seeds 0 1 --only 'static-*'   # sama część ze statycznym tłem: 12 runów
+uv run python -m jepalab.report exp10 --per-seed
+
+# Dopiero gdy kotwice zadziałają przy `var`, a nie przy `vicreg`: człon kowariancji o sile zbliżonej
+# do SIGReg (6 runów, osobny katalog; uzasadnienie w opisie eksperymentu)
+uv run python -m jepalab.run exp10 --seeds 0 1 --only 'static-vicreg-*' --set cov_w=0.2 --out results_cov02
+uv run python -m jepalab.report exp10 --per-seed --out results_cov02
+```
+
+### Eksperyment 11: ściana, czyli rzecz nieruchoma, ale ważna
+
+```bash
+uv run python -m jepalab.run exp11 --smoke
+uv run python -m jepalab.run exp11 --seeds 0 1                     # 20 runów, ok. 1 h 25 min
+uv run python -m jepalab.report exp11
+uv run python -m jepalab.report exp11 --only '*-split' --metrics 'part_sens/*' 'part_lin_r2/*'   # co trzyma każdy z dwóch kodów
+uv run python -m jepalab.planning                                  # sufit planera: model idealny i model nieznający ściany
+```
+
+### Eksperyment 12: ruchoma kamera
+
+```bash
+uv run python -m jepalab.run exp12 --smoke
+uv run python -m jepalab.run exp12 --seeds 0 1                     # 12 runów, ok. 50 min
+uv run python -m jepalab.report exp12
+```
+
+### Eksperyment 13: wszystkie pułapki naraz
+
+```bash
+uv run python -m jepalab.run exp13 --smoke
+uv run python -m jepalab.run exp13 --seeds 0 1                     # 14 runów, ok. 1 h
+uv run python -m jepalab.report exp13 --per-seed
+```
+
+### Eksperyment 14: wyścig przy zmienionych rozmiarach kropek
+
+```bash
+uv run python -m jepalab.run exp14 --smoke
+uv run python -m jepalab.run exp14 --seeds 0 1 2 3                 # 8 runów, ok. 40 min
+uv run python -m jepalab.report exp14 --per-seed
+```
+
 ### Wybrane warunki
 
 ```bash
@@ -228,9 +281,11 @@ Przebieg `track` w modelu płaskim powstaje na stałym zestawie 64 epizodów: co
 enkoder koduje je bez zmian oraz po podmianie każdego składnika obrazu z osobna, z czego liczone są
 `rankme`, `total_std` i udziały `sens/<składnik>` (te same co w pomiarze końcowym, tylko na mniejszej
 próbie). Wiersz kroku 0 opisuje sieć przed pierwszą aktualizacją przebiegu właściwego; w runie z
-fazą wstępną poprzedzają go wiersze o numerach ujemnych. Eksperymenty 6–8
-zapisują gęściej (co 10, 50 i 100 kroków). Plik JSON trzyma wszystkie wiersze, a log pokazuje je
-najwyżej tak często jak straty. Wyniki sprzed tej zmiany mają w `track` tylko rząd i skalę.
+fazą wstępną poprzedzają go wiersze o numerach ujemnych. Eksperymenty 6–8 i 10–14
+zapisują gęściej (co 10, 50 albo 100 kroków). Przy regularyzatorze na dwóch kodach (`reg_mode=split`)
+wiersz ma też udziały liczone osobno w każdym kodzie (`part_sens`). Plik JSON trzyma wszystkie
+wiersze, a log pokazuje je najwyżej tak często jak straty. Wyniki sprzed tej zmiany mają w `track`
+tylko rząd i skalę.
 
 ## Urządzenie
 
@@ -267,6 +322,20 @@ locie na urządzeniu. Rozmiar zmienia `--set world.size=64`. Dostępne czynniki:
 | `wall` | pionowa ściana z drzwiami | stała w epizodzie, blokuje agenta | `walls` |
 | tło | szum 8×8 rozciągnięty na klatkę | `static`: jeden wzór na epizod; `changing`: nowy co klatkę | `background` |
 
+Pola świata dodane dla eksperymentów 11–14 (przy wartościach domyślnych nic nie zmieniają, a
+zapisane wcześniej wyniki są nadal rozpoznawane jako gotowe):
+
+| Pole | Znaczenie |
+|---|---|
+| `egocentric` | kamera podąża za agentem: piksel (x, y) klatki pokazuje punkt areny (x, y) + pozycja agenta − 0,5. Agent stoi więc zawsze w środku klatki, a tło i ściana przesuwają się przeciwnie do jego ruchu. Arena jest o 0,25 jaśniejsza od tego, co poza nią, więc jej brzegi widać i z klatki da się odczytać, gdzie agent jest |
+| `agent_radius`, `distractor_radius` | promień kropki agenta i dystraktora w pikselach obrazu 32×32 (domyślnie 1,3 i 2,0) |
+| `reward=door` | nagroda to minus odległość agenta od środka drzwi w ścianie (obok `goal`: od środka areny, i `chase`: od obiektu losowego) |
+
+Kamera podążająca za agentem ma ten sam kąt widzenia co nieruchoma, więc część areny bywa poza
+kadrem: ściana jest niewidoczna w ok. 5% klatek (gdy agent stoi dalej niż 0,5 od niej), a drzwi w
+całości w ok. 1%. Do przewidzenia najbliższego kroku to nie przeszkadza, bo ściana zatrzymuje tylko
+agenta, który stoi najwyżej 0,08 od niej.
+
 **Model (`models.py`, `flat.py`).** Enkoder CNN (ok. 1,4 mln parametrów, GroupNorm zamiast
 BatchNorm, żeby statystyki batcha same nie przeciwdziałały kolapsowi) daje 64-wymiarowy embedding
 klatki. Predyktor MLP przewiduje embedding następnej klatki z bieżącego i z akcji. Strata to
@@ -282,6 +351,7 @@ Pola modelu płaskiego dodane dla eksperymentów 6–8 (przy wartościach domyś
 | `prime_only` | kotwice działają tylko w fazie wstępnej, a w przebiegu właściwym już nie |
 | `anchor_start` | krok przebiegu właściwego, w którym kotwice dochodzą do straty z pełną wagą, a optymalizator startuje od nowa; 0 = kotwice od początku |
 | `reg_mode=mixed`, `reg_mix` | regularyzator jako suma członu po batchu (waga 1 − `reg_mix`) i członu wewnątrz epizodu (waga `reg_mix`) |
+| `reg_mode=split` | dwa kody obok siebie: pierwsza połowa wymiarów dostaje człon po batchu, druga człon wewnątrz epizodu, oba z pełną wagą. Inaczej niż w `mixed`, oba człony nie działają na te same liczby. Predyktor czyta i przewiduje cały kod |
 
 Seed runu (`--seeds`) losuje wagi początkowe i, dopóki powyższe pola na to pozwalają, całą resztę.
 Epizody pomiarów końcowych zależą zawsze od seeda runu. Przy ustawionym `noise_seed` wracają do
@@ -322,6 +392,10 @@ na innych.
 | `rollout_r2/agent@k`, `copy_r2/agent@k` | pozycja agenta odczytana z embeddingu przewidzianego k kroków naprzód oraz to samo dla założenia „nic się nie rusza” |
 | `rollout_skill/agent@k` | jaką część błędu „nic się nie rusza” usuwa predyktor: 1 = idealnie, 0 = nie lepiej niż kopiowanie, poniżej 0 = gorzej |
 | `plan_success` | odsetek epizodów, w których planowanie CEM do obrazu-celu kończy bliżej niż 0,06 od celu |
+| `plan_success_wall`, `plan_success_open`, `plan_wall_frac` | tylko w świecie ze ścianą: to samo osobno dla epizodów, w których ściana stoi na prostej drodze od startu do celu, i dla pozostałych, oraz udział tych pierwszych (ok. 14%) |
+| `plan_agent_success` (i reszta `plan_agent_*`) | to samo planowanie z celem określonym tylko na agencie: koszt planera to odległość między pozycją agenta odczytaną sondą liniową z przewidzianego kodu i z kodu obrazu-celu, a nie odległość całych kodów. To diagnostyka, a nie metoda, bo sonda jest dopasowana do prawdziwych pozycji: pokazuje, ile model mógłby, gdyby reszta kodu nie liczyła się do celu |
+| `wall_skill`, `wall_pass`, `free_pass`, `wall_blocked_frac` | tylko w świecie ze ścianą: czy predyktor wie, że ściana zatrzymuje agenta (opis niżej) |
+| `part_sens/<kod>/<składnik>`, `part_lin_r2/<kod>/<czynnik>`, `part_std/<kod>`, `part_rankme/<kod>`, `part_static_frac/<kod>` | tylko przy `reg_mode=split`: te same miary policzone osobno w każdym z dwóch kodów (`batch` to pierwsza połowa wymiarów, `centered` druga) |
 | `static_frac`, `static_frac_truth/<czynnik>` | udział wariancji leżący między epizodami oraz ta sama liczba policzona dla prawdziwej pozycji obiektu (punkt odniesienia) |
 | `bg_explains_z` | R² sondy odwrotnej: kod tła → średni embedding epizodu (tylko tło statyczne) |
 | `train_minutes`, `diverged` | czas uczenia; czy strata przestała być skończona |
@@ -332,6 +406,26 @@ kwadrat odległości między oboma embeddingami podzielony przez podwojoną wari
 (wskaźnik wrażliwości całkowitej w estymatorze Jansena). Nie wymaga dopasowania żadnej sondy.
 Dla kodu, który jest sumą części zależnych od pojedynczych składników, wskaźniki sumują się do 1;
 interakcje między składnikami podnoszą sumę powyżej 1.
+
+Jak powstaje `wall_skill`: dla każdego kroku epizodów testowych predyktor dostaje prawdziwy kod
+klatki i akcję, a sonda liniowa odczytuje współrzędną x agenta z kodu bieżącego i z przewidzianego.
+Różnica obu odczytów to ruch, którego model się spodziewa. `free_pass` to jaka część ruchu
+żądanego przez akcję pojawia się w tym oczekiwaniu na krokach, na których ściana nie zadziałała
+(współczynnik regresji; 1, gdy predykcja i odczyt są dobre). `wall_pass` to ta sama liczba na
+krokach, na których ściana agenta zatrzymała, czyli prawdziwy ruch w x był zerowy: 1 dla modelu,
+który przechodzi przez ściany, 0 dla modelu, który każde zatrzymanie przewiduje.
+`wall_skill` = 1 − `wall_pass` / `free_pass`. Gdy oczekiwany ruch w ogóle nie podąża za agentem
+(`free_pass` poniżej 0,5, np. kod bez agenta), miara nie ma sensu i jest pusta. Ściana zatrzymuje
+agenta w ok. 3% kroków (`wall_blocked_frac`). Miara nie zużywa liczb losowych.
+
+Sufit planera w świecie ze ścianą: `uv run python -m jepalab.planning` puszcza to samo planowanie
+z modelem idealnym (krok świata zamiast predyktora, pozycje zamiast kodu) i z takim samym modelem,
+który nie zna ściany. Na 8192 epizodach (`--episodes 8192`, kilkanaście sekund na CPU) model
+idealny ma `plan_success` 0,935, a nieznający ściany 0,906; w epizodach ze ścianą na drodze 0,556
+i 0,354. Planer z horyzontem 6 kroków i epizod o 15
+ruchach nie zawsze pozwalają obejść ścianę przez drzwi, więc znajomość ściany jest warta najwyżej
+ok. 3 punktów `plan_success` i ok. 20 punktów `plan_success_wall`. Wynik powyżej 0,94 w pojedynczym
+runie z 64 epizodami to szczęście losowania, a nie lepszy model.
 
 O czym trzeba pamiętać przy czytaniu tabel:
 
@@ -610,10 +704,203 @@ Progi podane niżej to propozycje. Warto je zatwierdzić lub zmienić przed uruc
 - Przy k = 20 z epizodu o 24 klatkach zostają tylko 4 pary (klatka, klatka o 20 późniejsza), więc
   gradient jest tam bardziej zaszumiony niż przy krótkich horyzontach.
 
+### Eksperyment 10: kształt kary (`exp10`, 10 warunków)
+
+- **Punkt wyjścia:** SIGReg żąda, żeby kod był izotropowym rozkładem Gaussa, czyli żeby zmieniało
+  się wszystkie 64 wymiary, każdy niezależnie od pozostałych. Pozycja agenta to dwie liczby, a wzór
+  tła 192. W `exp1` kod z SIGReg trzyma tło na 4 seedach z 4, a kotwica o wadze 1 (IDM albo nagroda)
+  nic nie zmienia: strata IDM stoi na 0,333. Bez żadnej kary sama nagroda daje kod z agentem na 4
+  seedach z 4 i planowanie 83–100%, przy skali kodu bliskiej zera (`total_std` 0,01–0,03).
+- **Pytanie:** czy to żądanie treści, a nie samo przewidywanie, oddaje kod tłu i odbiera głos
+  kotwicom? Jeśli tak, kara pilnująca wyłącznie skali powinna zostawić wybór treści kotwicom.
+- **Warunki:** `<świat>-<kara>-<kotwica>`.
+  - Kara `var`: sam próg na odchylenie standardowe każdego wymiaru (VICReg bez członu kowariancji,
+    `reg_kind=vicreg cov_w=0`). Spełnia ją kod, który 64 razy powtarza jedną liczbę.
+  - Kara `vicreg`: próg i człon kowariancji, który żąda 64 nieskorelowanych wymiarów, czyli znowu
+    treści. To kontrola: różni się od `var` tylko żądaniem rzędu.
+  - Świat `static` (statyczne tło): kotwice `none`, `idm`, `reward`, każda z wagą 1 od kroku 0.
+  - Świat `moving` (dystraktor): `none` i `idm`.
+- **Odniesienie:** te same warunki z SIGReg to `exp1/static-sigreg-none`, `-idm`, `-reward` (po 4
+  seedy, wszędzie tło) oraz `exp2/moving-baseline` i `moving-idm` (seedy 0 i 2: agent, 1 i 3:
+  dystraktor, z kotwicą tak samo jak bez niej).
+- **Zapis:** udziały składników i straty co 50 kroków.
+- **Jak czytać:** `report exp10 --per-seed`. Najpierw `total_std` i `rankme`: kara `var` nie pilnuje
+  rzędu, więc kod może mieć kilka wymiarów i to nie jest awaria. Potem `sens/agent` i
+  `lin_r2/agent`, strata kotwicy w `history` (IDM: 0,333 = kotwica martwa) i `plan_success`.
+- **Oczekuję**, bez dużej pewności:
+  - `static-var-none`: kod o niskim rzędzie z samym tłem (bez kotwicy nadal wygrywa to, co
+    najłatwiej przewidzieć);
+  - `static-var-idm`, `static-var-reward`: agent w kodzie (`lin_r2/agent` ≥ 0,9), strata kotwicy
+    wyraźnie poniżej wartości trywialnej;
+  - `static-vicreg-*`: jak przy SIGReg, czyli tło i martwe kotwice;
+  - `moving-var-idm`: agent na obu seedach, także na seedzie 1.
+- **Obala:** `static-var-idm` i `static-var-reward` z `lin_r2/agent` poniżej 0,5. Wtedy kotwica o
+  wadze 1 przegrywa niezależnie od kształtu kary, przyczyną jest wyścig na starcie, a faza wstępna
+  z `exp7` pozostaje konieczna. Jeśli kotwice działają także przy `vicreg`, winne jest coś
+  swoistego dla SIGReg, a nie żądanie rzędu.
+- **Zastrzeżenie o sile kontroli:** `var` i `vicreg` różnią się jednym członem, ale z domyślnymi
+  wagami ten człon żąda rzędu dużo mocniej niż SIGReg. Kary policzone na ręcznie zbudowanych kodach
+  (64 epizody, bez modelu, już z wagami): kod stały 1,58 / 1,58 / 2,57 (`var` / `vicreg` / SIGReg),
+  64 kopie jednej liczby o odchyleniu 1: 0 / 50,4 / 1,1–1,3, 64 niezależne liczby o odchyleniu 1:
+  0 / 0,80 / 0,06. Jeśli kotwice zadziałają przy `var` i padną przy `vicreg`, może to być skutek
+  samej siły. Rozstrzyga to `vicreg` z `cov_w=0.2`, przy którym kopie kosztują 1,26, czyli tyle co
+  w SIGReg (komenda w sekcji komend, wyniki w `results_cov02`).
+
+### Eksperyment 11: ściana, czyli rzecz nieruchoma, ale ważna (`exp11`, 10 warunków)
+
+- **Punkt wyjścia:** ściana stoi, więc kara liczona wewnątrz epizodu (`centered`) nie daje jej
+  miejsca w kodzie: `sens/wall` 0,00 na 4 seedach, model prowadzi agenta w ścianę. Kara po batchu
+  trzyma ścianę i gubi agenta, a mieszanina obu członów w jednym kodzie (`exp8`) dała w 12 runach
+  zawsze jedno albo drugie. Ile to kosztuje w planowaniu, mówi „Sufit planera”: model idealny ma
+  93,5%, a idealny poza tym, że nie zna ściany, 90,6%. `walls-centered` ma 89–92%, czyli tyle, co
+  model nieznający ściany.
+- **Pytanie:** jak wprowadzić do kodu rzecz nieruchomą, ale potrzebną, i nie wpuścić przy tym
+  rzeczy nieruchomej i niepotrzebnej (tła)?
+- **Warunki:** światy `walls` (agent i ściana) oraz `wallsbg` (to samo ze statycznym tłem).
+
+| Warunek | Co się dzieje | Co sprawdza |
+|---|---|---|
+| `walls-centered` | kara wewnątrz epizodu, bez kotwic | odniesienie: warunek z `exp2` zmierzony nowymi miarami |
+| `walls-ctrl_supervised` | enkoder uczony regresją prawdziwych pozycji agenta i ściany | góra: ile daje kod, w którym ściana na pewno jest |
+| `walls-split` | dwa kody: połowa wymiarów z karą po batchu, połowa z karą wewnątrz epizodu | czy podział fizyczny daje to, czego nie dała mieszanina |
+| `walls-value-door` | `centered` i głowica nagrody o wadze 1; nagroda to minus odległość agenta od drzwi | czy sygnał wartości, którego nie da się przewidzieć bez ściany, wprowadza ją do kodu |
+| `walls-value-centre` | to samo z nagrodą za odległość od środka areny | kontrola: ta nagroda ściany nie potrzebuje |
+| `walls-value-door-at1000` | głowica nagrody za drzwi dochodzi w kroku 1000, optymalizator startuje od nowa | czy sygnał wartości działa także na kod już ustalony (w `exp7` kotwica akcji w świecie z tłem nie zadziałała) |
+| `wallsbg-centered`, `wallsbg-ctrl_supervised`, `wallsbg-split`, `wallsbg-value-door` | jak wyżej, w świecie ze ścianą i tłem | czy kod bierze ścianę, a tło zostawia |
+
+- **Zapis:** udziały składników i straty co 50 kroków; planowanie na 1024 epizodach.
+- **Jak czytać:**
+  - `lin_r2/wall` mówi, czy ścianę da się odczytać z kodu, a `wall_skill`, czy predyktor z niej
+    korzysta. `sens/wall` może zostać małe także wtedy, gdy ściana w kodzie jest: dopisana do kodu
+    agenta jako stałe przesunięcie o małej amplitudzie niesie mało wariancji.
+  - W planowaniu liczy się `plan_success_wall` (model nieznający ściany ok. 0,35, sufit ok. 0,56),
+    a nie `plan_success`, w którym różnica wynosi najwyżej 3 punkty.
+  - W `*-split`: `report exp11 --only '*-split' --metrics 'part_sens/*' 'part_lin_r2/*'` pokazuje,
+    co trzyma każdy z dwóch kodów.
+- **Oczekuję:**
+  - `walls-split`: ściana w kodzie `batch`, agent w kodzie `centered`, `wall_skill` powyżej 0,5;
+  - `walls-value-door`: `lin_r2/wall` ≥ 0,8 i `wall_skill` powyżej 0,5; `walls-value-centre`: jak
+    `walls-centered`;
+  - `walls-value-door-at1000`: nie wiem. Kara wewnątrz epizodu nie widzi niczego, co w epizodzie
+    stoi, więc nic ścianie nie zagradza drogi; jeśli mimo to nie wejdzie, kod ustalony jest
+    zamknięty także dla sygnału wartości;
+  - `wallsbg-split`: kod `batch` bierze tło, a ściana przepada, bo podział nie wie, co jest ważne;
+  - `wallsbg-value-door`: agent i ściana w kodzie, `sens/background` ok. 0.
+- **Obala:** `walls-value-door` z `lin_r2/wall` poniżej 0,5 (sygnał wartości o wadze 1 nie
+  wprowadza treści nieruchomej) albo `walls-value-centre` ze ścianą w kodzie (wtedy działa
+  jakakolwiek dodatkowa głowica, a nie treść sygnału). `walls-split` z jednym tylko składnikiem w
+  obu kodach obala tezę, że wystarczy podział fizyczny.
+- `walls-ctrl_supervised` pokazuje też, ile `wall_skill` da się w ogóle osiągnąć: ściana zatrzymuje
+  agenta tylko w ok. 3% kroków, więc predyktor ma mało przykładów.
+
+### Eksperyment 12: ruchoma kamera (`exp12`, 6 warunków)
+
+- **Punkt wyjścia:** we wszystkich dotychczasowych eksperymentach kamera jest przybita do areny.
+  To, co stoi w świecie, stoi wtedy także na obrazie: kara po batchu trzyma tylko to (tło, ścianę),
+  a kara wewnątrz epizodu nie trzyma z tego nic. Oko działa inaczej: porusza się, więc rzeczy
+  nieruchome zmieniają położenie na siatkówce przy każdym własnym ruchu.
+- **Pytanie:** czy przy kamerze podążającej za agentem zwykła metoda (`baseline`: SIGReg po
+  batchu, akcja tylko jako wejście predyktora, żadnej kotwicy) sama trzyma pozycję agenta, a ściana
+  wchodzi do kodu jako coś, co zmienia się wraz z własnym ruchem?
+- **Warunki:** `<świat>-<metoda>`. Światy `staticego` (statyczne tło) i `wallsego` (ściana), oba z
+  `egocentric=True`. Metody `baseline`, `centered` i `ctrl_supervised` (góra dla tego świata).
+- **Odniesienie:** te same światy z nieruchomą kamerą to `exp2/static-*` i `exp2/walls-*` (po 4
+  seedy): `static-baseline` tło i planowanie 3–5%, `walls-baseline` ściana i planowanie 0–5%,
+  `walls-centered` agent bez ściany.
+- **Jak czytać:** kropka agenta stoi w środku każdej klatki, więc jego pozycję widać tylko po tym,
+  gdzie jest reszta: brzegi areny, tło, ściana. Podmiana agenta między epizodami przesuwa cały
+  widok, więc `sens/agent` mierzy tu zależność kodu od miejsca, z którego się patrzy. Kod, który
+  trzyma „tło widziane z tego miejsca”, ma wysokie i `sens/agent`, i `sens/background` (suma
+  powyżej 1). O tym, czy pozycja agenta jest w kodzie w użytecznej postaci, mówią `lin_r2/agent` i
+  `plan_success`; o ścianie `lin_r2/wall` i `wall_skill`.
+- **Oczekuję:** `staticego-baseline` z `lin_r2/agent` ≥ 0,9 i planowaniem powyżej 80% (przy
+  nieruchomej kamerze 3–5%); `wallsego-baseline` z agentem i ze ścianą (`lin_r2/wall` ≥ 0,5,
+  `wall_skill` powyżej 0,3). Co zrobi `centered`, nie wiem: przy ruchomej kamerze tło też zmienia
+  się w obrębie epizodu, więc adaptacja może przestać je odsiewać.
+- **Obala:** `staticego-baseline` z `lin_r2/agent` poniżej 0,5 i planowaniem poniżej 20%. Wtedy
+  sam ruchomy czujnik nie usuwa pułapki statycznego tła.
+- Zastrzeżenie: przy tej kamerze własne położenie zmienia cały obraz, więc ma na starcie dużą
+  przewagę nad wszystkim innym. To jest mechanizm, o który chodzi, ale wynik nie mówi nic o
+  świecie, w którym własny ruch zmienia obraz słabo.
+
+### Eksperyment 13: wszystkie pułapki naraz (`exp13`, 7 warunków)
+
+- **Punkt wyjścia:** każdy składnik „przepisu” był dotąd sprawdzany osobno, w świecie z jedną
+  pułapką: adaptacja na statycznym tle (`exp2`), faza wstępna z kotwicą akcji na tle i na
+  dystraktorze (`exp7`), sygnał wartości na obiekcie losowym (`exp3`).
+- **Pytanie:** czy składniki działają razem w świecie, który ma wszystkie pułapki naraz, i co
+  usuwa każdy z nich?
+- **Świat `traps`:** agent, statyczne tło (nieruchome i nieważne), dystraktor (ruchomy i nieważny)
+  oraz ściana (nieruchoma, ale zatrzymuje agenta). Nagroda to minus odległość agenta od drzwi.
+- **Warunki:** każdy kolejny dokłada jeden składnik, dwa ostatnie przed kontrolą odejmują po
+  jednym z pełnego przepisu.
+
+| Warunek | Kara | Kotwice | Faza wstępna |
+|---|---|---|---|
+| `traps-baseline` | po batchu | brak | brak |
+| `traps-centered` | wewnątrz epizodu | brak | brak |
+| `traps-centered-idm` | wewnątrz epizodu | akcja (IDM), waga 1 | 1000 kroków samych kotwic, potem kotwice zostają |
+| `traps-recipe` | wewnątrz epizodu | akcja i wartość (nagroda za drzwi), wagi 1 | jak wyżej |
+| `traps-recipe-noprime` | wewnątrz epizodu | akcja i wartość | brak: kotwice od kroku 0 |
+| `traps-recipe-batch` | po batchu | akcja i wartość | 1000 kroków |
+| `traps-ctrl_supervised` | brak (regresja prawdziwych pozycji) | brak | brak |
+
+- **Zapis:** udziały składników i straty co 50 kroków, planowanie na 1024 epizodach. Kroki fazy
+  wstępnej mają w `track` numery ujemne, a jej straty są w `prime_history`.
+- **Jak czytać:** `report exp13 --per-seed`. Cztery udziały `sens/*` mówią, co zajmuje kod;
+  `lin_r2/wall` i `wall_skill`, czy jest w nim ściana; `plan_success_wall`, czy planowanie z niej
+  korzysta. `plan_agent_success` to planowanie z celem określonym na samym agencie: jeśli jest
+  wyraźnie wyższe od `plan_success`, przeszkadza reszta kodu, a nie model ruchu. Kontrola
+  nadzorowana trzyma z konstrukcji także dystraktor, więc jest górą dla obecności treści, a nie
+  dla jej wyboru.
+- **Oczekuję:**
+  - `traps-baseline`: tło, planowanie kilka procent;
+  - `traps-centered`: dystraktor (w `exp2/moving-centered` wygrał na 4 seedach z 4);
+  - `traps-centered-idm`: agent bez ściany, `wall_skill` ok. 0, planowanie ok. 90%;
+  - `traps-recipe`: agent i ściana, `sens/background` i `sens/distractor` ok. 0, `wall_skill`
+    powyżej 0,5;
+  - `traps-recipe-noprime` i `traps-recipe-batch`: nie wiem, i to jest ich sens. Pierwszy mówi, czy
+    pierwszeństwo kotwic jest konieczne, gdy kara nie nagradza tła; drugi, czy adaptacja jest
+    konieczna, gdy kotwice mają pierwszeństwo.
+- **Obala** przepis: `traps-recipe` bez agenta w kodzie (`lin_r2/agent` poniżej 0,9) albo ze
+  ścianą nie lepiej odczytywalną niż w `traps-centered-idm`.
+- Jeśli `traps-recipe` zawiedzie na ścianie, przyczynę pokazuje prostszy `exp11`
+  (`walls-value-door`, `wallsbg-value-door`).
+
+### Eksperyment 14: wyścig przy zmienionych rozmiarach kropek (`exp14`, 2 warunki)
+
+- **Punkt wyjścia:** w `exp2` i `exp6` kod zajmował dystraktor na tych seedach, na których
+  nieuczona sieć reagowała na agenta słabiej niż w ok. dwóch trzecich tak mocno jak na dystraktor.
+  Miarą jest stosunek udziałów `sens/agent` do `sens/distractor` w kroku 0: cztery najniższe
+  wartości z dwunastu (0,48–0,65) to cztery wygrane dystraktora, a pozostałe (od 0,69 w górę) to
+  wygrane agenta. To zależność między seedami, a nie dowód przyczyny.
+- **Pytanie:** czy zmiana samej reakcji startowej, przez rozmiar kropek, przesuwa zwycięzcę?
+- **Warunki:** świat i metoda jak w `exp2/moving-baseline`, zmienione tylko promienie kropek.
+  Stosunki w tabeli są policzone na sieciach nieuczonych, bez żadnego uczenia.
+
+| Warunek | Promień agenta | Promień dystraktora | Stosunek udziałów w kroku 0 na seedach 0–3 | Zwycięzca |
+|---|---|---|---|---|
+| `exp2/moving-baseline` (odniesienie) | 1,3 | 2,0 | 0,93 / 0,60 / 0,88 / 0,48 | agent, dystraktor, agent, dystraktor |
+| `moving-agentbig` | 2,0 | 1,3 | 2,1 / 2,3 / 2,1 / 1,0 | do sprawdzenia |
+| `moving-distractorbig` | 1,0 | 3,0 | 0,43 / 0,25 / 0,51 / 0,31 | do sprawdzenia |
+
+- **Zapis:** jak w `exp6`: udziały co 10 kroków, straty co 50. Wiersz kroku 0 w `track` pokazuje
+  stosunek danego runu (na innym zestawie epizodów niż w tabeli, więc liczby mogą się nieco
+  różnić).
+- **Jak czytać:** `report exp14 --per-seed`; zwycięzcą runu jest składnik, którego `sens` wychodzi
+  ok. 1.
+- **Oczekuję:** w `moving-agentbig` agent wygrywa na wszystkich czterech seedach (także na 1 i 3), a
+  w `moving-distractorbig` dystraktor na wszystkich czterech (także na 0 i 2).
+- **Obala:** agent wygrywa w `moving-distractorbig` albo dystraktor w `moving-agentbig` na co
+  najmniej dwóch seedach z czterech. Wtedy stosunek reakcji startowych nie jest przyczyną wyniku.
+- Zastrzeżenie: większa kropka zmienia nie tylko reakcję nieuczonej sieci, ale też to, jak łatwo
+  ją potem śledzić. Eksperyment sprawdza regułę „decyduje stosunek w kroku 0”, a nie rozdziela
+  tych dwóch dróg.
+
 ## Opcje
 
 ```bash
-uv run python -m jepalab.run <exp1..exp9> [opcje]
+uv run python -m jepalab.run <exp1..exp14> [opcje]
 ```
 
 | Opcja | Działanie |
@@ -671,21 +958,35 @@ płaskiego (eksperymenty 1–3) ok. 4 min, hierarchicznego (eksperyment 4) ok. 5
 | 7 | 20 w wersji krótkiej, 40 w pełnej | ok. 1 h 25 min albo ok. 2 h 50 min (faza wstępna wydłuża cztery z dziesięciu warunków o ok. 10%) |
 | 8 | 12 (6 warunków × seedy 0 i 1) | ok. 50 min |
 | 9 | 12 (jeden seed) | ok. 70 min |
+| 10 | 20 (10 warunków × seedy 0 i 1) | ok. 1 h 20 min |
+| 11 | 20 (10 warunków × seedy 0 i 1) | ok. 1 h 25 min |
+| 12 | 12 (6 warunków × seedy 0 i 1) | ok. 50 min |
+| 13 | 14 (7 warunków × seedy 0 i 1) | ok. 1 h (trzy warunki mają fazę wstępną) |
+| 14 | 8 (2 warunki × seedy 0–3) | ok. 40 min (gęsty zapis) |
 
-Czasy eksperymentów 6–9 są szacunkiem z powyższych pomiarów, a nie pomiarem.
+Czasy eksperymentów 10–14 są szacunkiem z pomiarów eksperymentów 2, 6 i 7 (run płaski 3,9 min, z
+fazą wstępną 4,4 min, z zapisem co 10 kroków 4,6 min), a nie pomiarem. Eksperymenty 11–13 planują
+na 1024 epizodach zamiast 64 i robią to dwa razy (drugi raz z celem określonym na samym agencie),
+co powinno dodać kilkanaście sekund na run.
 
 ## Zastrzeżenia
 
-- Kod eksperymentów 6–9 przeszedł tylko test dymny (po kilka kroków na warunek, na GPU Apple).
+- Kod eksperymentów 10–14 przeszedł tylko test dymny (po kilka kroków na warunek, na GPU Apple).
   Runów pełnej długości jeszcze nie było, a na CUDA nie był uruchamiany wcale, dlatego najpierw
-  `--smoke`. W eksperymentach 1–5 uczenie przebiega tak jak przed tą zmianą: nowe pola mają
-  wartości domyślne, przy których strata jest liczona tak samo. W teście dymnym eksperymentów 1–3
-  kod sprzed zmiany i po niej daje liczby identyczne co do bitu, a zapisane wyniki eksperymentów
-  1–5 są nadal rozpoznawane jako gotowe. W modelu płaskim dochodzi tylko zapis udziałów składników
-  w `track`, który nie zużywa liczb losowych uczenia.
-- Opisy „Oczekuję” przy eksperymentach 1–5 powstały przed ich uruchomieniem i nie były potem
+  `--smoke`. W eksperymentach 1–9 uczenie przebiega tak jak przed tą zmianą: nowe pola świata mają
+  wartości domyślne, przy których klatki powstają tak samo (na CPU i na GPU Apple identycznie co
+  do bitu). W teście dymnym eksperymentów 1–3 i 6–9 kod sprzed zmiany i po niej daje identyczne
+  liczby we wszystkim, co zapisywał stary kod (116 runów), a zapisane wyniki eksperymentów 1–9
+  (243 pliki) są nadal rozpoznawane jako gotowe. W runach płaskich dochodzą nowe miary: drugie
+  planowanie (`plan_agent_*`), podział planowania na epizody ze ścianą na drodze i bez, znajomość
+  ściany. Liczą się na końcu albo bez liczb losowych, więc niczego wcześniejszego nie zmieniają.
+- Opisy „Oczekuję” przy eksperymentach 1–9 powstały przed ich uruchomieniem i nie były potem
   zmieniane. Część z nich się nie potwierdziła; aktualny stan wiedzy jest w punktach „Punkt
-  wyjścia” przy eksperymentach 6–9.
+  wyjścia” przy eksperymentach 6–14.
+- W opisach eksperymentów 2 i 8 planowanie w świecie `walls` jest porównane z wynikiem kontroli
+  nadzorowanej, 98%. To jeden run na 64 epizodach. Sufit planera policzony na 8192 epizodach to
+  93,5%, a model nieznający ściany ma 90,6% (patrz „Sufit planera”), więc brak ściany w kodzie
+  kosztuje ok. 3 punkty, a nie 6–9.
 - Przebiegi na karcie NVIDIA nie muszą być powtarzalne co do bitu (`cudnn.benchmark`), więc ten sam
   seed i ta sama konfiguracja mogą dać liczby różniące się na dalszych miejscach po przecinku. Na
   GPU Apple dwa przebiegi testu dymnego dały liczby identyczne.
@@ -712,9 +1013,9 @@ Czasy eksperymentów 6–9 są szacunkiem z powyższych pomiarów, a nie pomiare
 | `jepalab/models.py` | enkoder, dekoder (kontrola), predyktor, „receptor” |
 | `jepalab/losses.py` | SIGReg, VICReg, tryby regularyzatora, NLL, temporal discrimination |
 | `jepalab/metrics.py` | sondy, rząd, wrażliwość na składniki obrazu, udział statyczny, CKA |
-| `jepalab/planning.py` | CEM w przestrzeni ukrytej i ocena w prawdziwym świecie |
+| `jepalab/planning.py` | CEM w przestrzeni ukrytej, ocena w prawdziwym świecie i sufit planera przy idealnym modelu |
 | `jepalab/train.py` | pętla uczenia |
-| `jepalab/flat.py` | model eksperymentów 1–3 i kontrole |
+| `jepalab/flat.py` | model eksperymentów 1–3, 6–8 i 10–14 oraz kontrole |
 | `jepalab/hier.py` | model eksperymentu 4 |
 | `jepalab/cifar.py` | eksperyment 5 |
 | `jepalab/experiments.py` | rejestr warunków |

@@ -63,6 +63,14 @@ def vicreg_terms(x: Tensor, gamma: float = 1.0, eps: float = 1e-4) -> tuple[Tens
     return var_loss, cov_loss
 
 
+def split_parts(dim: int) -> dict[str, slice]:
+    """The two codes of the `split` mode: which dimensions get which term of the regulariser."""
+    if dim < 2:
+        raise ValueError("a split code needs at least two dimensions")
+    half = dim // 2
+    return {"batch": slice(0, half), "centered": slice(half, dim)}
+
+
 class Regularizer(nn.Module):
     """Anti-collapse term on a batch of embedding sequences z [B, T, D].
 
@@ -74,6 +82,9 @@ class Regularizer(nn.Module):
                 that features which never change within an episode earn no variance
       mixed     the `batch` term and the `centered` term together, weighted (1 - mix) and mix:
                 what differs between episodes and what changes within them both earn variance
+      split     two codes side by side: the first half of the dimensions gets the `batch` term,
+                the second half the `centered` term, each at full weight. Unlike `mixed`, the
+                two terms do not act on the same numbers (see `split_parts`)
 
     With SIGReg, every mode is scaled by the number of episodes B, which is the sample count of
     the `batch` mode, and not by its own sample count (T in `time`, B*T in the pooled modes).
@@ -86,7 +97,7 @@ class Regularizer(nn.Module):
         super().__init__()
         if kind not in ("none", "sigreg", "vicreg"):
             raise ValueError(f"unknown regulariser {kind!r}")
-        if mode not in ("batch", "flat", "time", "centered", "mixed"):
+        if mode not in ("batch", "flat", "time", "centered", "mixed", "split"):
             raise ValueError(f"unknown regulariser mode {mode!r}")
         if not 0.0 <= mix <= 1.0:
             raise ValueError("the mix of the mixed regulariser must lie between 0 and 1")
@@ -96,6 +107,8 @@ class Regularizer(nn.Module):
     def forward(self, z: Tensor) -> Tensor:
         if self.kind == "none":
             return z.new_zeros(())
+        if self.mode == "split":
+            return sum(self._term(z[..., part], mode) for mode, part in split_parts(z.shape[-1]).items())
         if self.mode != "mixed":
             return self._term(z, self.mode)
         return (1.0 - self.mix) * self._term(z, "batch") + self.mix * self._term(z, "centered")

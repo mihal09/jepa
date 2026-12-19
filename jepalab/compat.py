@@ -25,6 +25,18 @@ LATER_FIELDS: dict[str, dict[str, object]] = {
 }
 
 
+# The same for the world's configuration, which flat and hierarchical runs store under "world".
+LATER_WORLD_FIELDS: dict[str, object] = {
+    "agent_radius": 1.3,  # the blob radii used to be constants of the renderer
+    "distractor_radius": 2.0,
+    "egocentric": False,
+}
+
+
 def with_later_fields(kind: str | None, config: dict) -> dict:
     """A configuration as a result file stores it, completed with the fields added since."""
-    return {**LATER_FIELDS.get(kind or "", {}), **config}
+    done = {**LATER_FIELDS.get(kind or "", {}), **config}
+    world = done.get("world")
+    if isinstance(world, dict):
+        done["world"] = {**LATER_WORLD_FIELDS, **world}
+    return done

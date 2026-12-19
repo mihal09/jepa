@@ -1,4 +1,4 @@
-"""Flat JEPA world model (experiments 1-3 and 6-8) and its controls.
+"""Flat JEPA world model (experiments 1-3, 6-8 and 10-14) and its controls.
 
 One embedding per frame; a predictor maps the embedding of frame t (and, if given, the action)
 to the embedding of frame t+1.
@@ -17,7 +17,7 @@ from torch import nn
 
 from .compat import LATER_FIELDS
 from .device import DeviceInfo, seed_everything
-from .losses import Regularizer, gaussian_nll, temporal_discrimination
+from .losses import Regularizer, gaussian_nll, split_parts, temporal_discrimination
 from .metrics import RidgeProbe, centred, mlp_probe_r2, rank_stats, sensitivity, static_fraction
 from .models import MLP, Decoder, Encoder, Predictor, PredOut, Receptor
 from .planning import evaluate_planning
@@ -55,7 +55,7 @@ class FlatCfg:
     kl_w: float = 0.01  # weight of the KL term of the latent-variable predictor
     # anti-collapse
     reg_kind: str = "sigreg"  # none | sigreg | vicreg
-    reg_mode: str = "batch"  # batch | flat | time | centered | mixed
+    reg_mode: str = "batch"  # batch | flat | time | centered | mixed | split
     reg_mix: float = 0.5  # mixed only: weight of the centered term; the batch term gets the rest
     reg_w: float = 0.1
     var_w: float = 16.0  # VICReg only
@@ -343,6 +343,14 @@ class FlatModel(nn.Module):
 # ---------------------------------------------------------------------- evaluation
 
 
+def code_parts(cfg: FlatCfg) -> dict[str, slice]:
+    """The codes that a run regularises separately inside one embedding (reg_mode "split"),
+    by name; empty for every other run."""
+    if cfg.objective == "jepa" and cfg.reg_kind != "none" and cfg.reg_mode == "split":
+        return split_parts(cfg.dim)
+    return {}
+
+
 @torch.no_grad()
 def _collect(model: FlatModel, world: DotWorld, episodes: int, chunk: int = 128) -> dict:
     """Embeddings and ground truth of freshly sampled episodes, on the CPU."""
@@ -366,9 +374,11 @@ def _collect(model: FlatModel, world: DotWorld, episodes: int, chunk: int = 128)
 
 
 @torch.no_grad()
-def _sensitivity(model: FlatModel, world: DotWorld, episodes: int, chunk: int = 128) -> dict[str, float]:
+def _sensitivity(model: FlatModel, world: DotWorld, episodes: int, chunk: int = 128,
+                 parts: dict[str, slice] | None = None) -> tuple[dict[str, float], dict[str, dict[str, float]]]:
     """Share of the embedding's variance owed to each ingredient of the frame: embed fresh
-    episodes as they are and with one ingredient exchanged between episodes (metrics.sensitivity)."""
+    episodes as they are and with one ingredient exchanged between episodes (metrics.sensitivity).
+    Returns the shares for the whole embedding and, for each of `parts`, the shares within it."""
     names = ingredient_names(world.cfg)
     plain: list[Tensor] = []
     moved: dict[str, list[Tensor]] = {name: [] for name in names}
@@ -381,9 +391,55 @@ def _sensitivity(model: FlatModel, world: DotWorld, episodes: int, chunk: int = 
         for name in names:
             moved[name].append(model.encode(world.swapped(batch, name)).cpu())
     if not plain:
-        return {}
+        return {}, {}
     z = torch.cat(plain)
-    return {name: sensitivity(z, torch.cat(parts)) for name, parts in moved.items()}
+    swapped = {name: torch.cat(chunks) for name, chunks in moved.items()}
+    whole = {name: sensitivity(z, other) for name, other in swapped.items()}
+    within = {
+        part: {name: sensitivity(z[..., dims], other[..., dims]) for name, other in swapped.items()}
+        for part, dims in (parts or {}).items()
+    }
+    return whole, within
+
+
+@torch.no_grad()
+def _wall_skill(step_fn: Callable[[Tensor, Tensor], Tensor], reader: RidgeProbe, data: dict, margin: float,
+                device: torch.device) -> dict[str, float]:
+    """Does the predictor know that the wall stops the agent?
+
+    For every step of the test episodes, the next embedding is predicted from the true one and
+    the action, and the agent's x position is read off both with the linear probe. The
+    difference of the two read-outs is the move the model expects. It is compared with the move
+    the action asks for (the border of the arena taken into account, the wall not):
+
+      free_pass   over the steps the wall did not stop: the share of the asked-for move that the
+                  model expects (a regression slope). 1 when prediction and read-out are right.
+      wall_pass   the same share over the steps at which the wall stopped the agent, where the
+                  true move is zero: 1 for a model that walks through walls, 0 for one that
+                  sees every stop coming.
+      wall_skill  1 - wall_pass / free_pass. NaN when the expected moves do not follow the
+                  agent in the first place (free_pass below 0.5): then there is nothing to stop.
+
+    `wall_blocked_frac` is the share of steps that the wall stopped.
+    """
+    agent, actions = data["factors"]["agent"], data["actions"]  # [E, T, 2], [E, T-1, 2], on the CPU
+    here, after = agent[:, :-1, 0], agent[:, 1:, 0]
+    free = (here + actions[..., 0]).clamp(margin, 1.0 - margin)  # where the agent would be without the wall
+    stopped = (after - free).abs() > 1e-6
+    out = {"wall_blocked_frac": float(stopped.float().mean())}
+    if not bool(stopped.any()) or bool(stopped.all()):
+        return out
+    z = data["z"][:, :-1].flatten(0, 1).to(device)
+    ahead = step_fn(z, actions.flatten(0, 1).to(device))
+    expected = (reader.predict(ahead, "agent")[:, 0] - reader.predict(z, "agent")[:, 0]).view(stopped.shape)
+    asked = (free - here).double()
+
+    def share(where: Tensor) -> float:
+        return float((expected[where] * asked[where]).sum() / asked[where].square().sum())
+
+    out["free_pass"], out["wall_pass"] = share(~stopped), share(stopped)
+    out["wall_skill"] = 1.0 - out["wall_pass"] / out["free_pass"] if out["free_pass"] > 0.5 else float("nan")
+    return out
 
 
 @torch.no_grad()
@@ -401,8 +457,9 @@ def evaluate_flat(model: FlatModel, cfg: FlatCfg, dev: DeviceInfo) -> dict:
     # For reference: the value static_frac would take for a code that held exactly one object's
     # position. Positions change slowly, so even such a code is mostly "static".
     out["static_frac_truth"] = {name: static_fraction(f) for name, f in te["factors"].items() if name != "wall"}
+    parts = code_parts(cfg)
     sens_world = DotWorld(cfg.world, dev.device, cfg.seed + 4_000_003)
-    out["sens"] = _sensitivity(model, sens_world, min(cfg.probe_test_eps, 256))
+    out["sens"], part_sens = _sensitivity(model, sens_world, min(cfg.probe_test_eps, 256), parts=parts)
 
     probe = RidgeProbe().fit(z_tr, f_tr)
     out["lin_r2"] = probe.r2(z_te, f_te)
@@ -417,6 +474,16 @@ def evaluate_flat(model: FlatModel, cfg: FlatCfg, dev: DeviceInfo) -> dict:
     out["within_r2"] = within.r2(
         centred(te["z"]).flatten(0, 1), {name: centred(te["factors"][name]).flatten(0, 1) for name in moving}
     )
+    if parts:
+        # The same questions asked of each separately regularised code on its own: what it holds
+        # (shares and linear read-outs), how large it is, and how much of it is static.
+        out["part_sens"] = part_sens
+        out["part_lin_r2"], out["part_std"], out["part_rankme"], out["part_static_frac"] = {}, {}, {}, {}
+        for part, dims in parts.items():
+            out["part_lin_r2"][part] = RidgeProbe().fit(z_tr[:, dims], f_tr).r2(z_te[:, dims], f_te)
+            stats = rank_stats(z_te[:, dims])
+            out["part_std"][part], out["part_rankme"][part] = stats["total_std"], stats["rankme"]
+            out["part_static_frac"][part] = static_fraction(te["z"][..., dims])
     if cfg.mlp_probe_steps > 0:
         out["mlp_r2"] = {
             name: mlp_probe_r2(z_tr, f_tr[name], z_te, f_te[name], dev.device, cfg.mlp_probe_steps) for name in f_tr
@@ -448,10 +515,23 @@ def evaluate_flat(model: FlatModel, cfg: FlatCfg, dev: DeviceInfo) -> dict:
                 out["rollout_r2"][key], out["copy_r2"][key] = rolled, copied
                 out["rollout_skill"][key] = (rolled - copied) / (1.0 - copied) if copied < 1.0 - 1e-9 else float("nan")
 
+    if model.use_actions and "agent" in f_tr and "wall" in f_tr and not model.adapt:
+        out.update(_wall_skill(model.step_latent, probe, te, cfg.world.margin, dev.device))
+
     # Planning needs single frames to be embeddable, which the adapted representation is not.
     if cfg.plan and model.use_actions and not model.adapt:
         plan_world = DotWorld(cfg.world, dev.device, cfg.seed + 3_000_003)
         out.update(evaluate_planning(plan_world, model.embed, model.step_latent, cfg.plan_episodes))
+        if "agent" in f_tr:
+            # The same task with the goal stated on the agent alone: the planner's cost is the
+            # distance between the agent's positions as the linear probe reads them off the
+            # predicted embedding and off the goal's, and not the distance between the whole
+            # embeddings. A diagnostic, since the probe was fitted on true positions: it shows
+            # what the model could do if the rest of its code did not count towards the goal.
+            # (Same episodes as above, other goals; it runs last, so nothing else changes.)
+            plan_world = DotWorld(cfg.world, dev.device, cfg.seed + 3_000_003)
+            out.update(evaluate_planning(plan_world, model.embed, model.step_latent, cfg.plan_episodes,
+                                         readout=probe.reader("agent", dev.device), prefix="plan_agent"))
     return out
 
 
@@ -475,17 +555,27 @@ def run_flat(cfg: FlatCfg, dev: DeviceInfo, log: Callable[[str], None] | None = 
     track_batch = track_world.sample(64)
     track_swapped = {name: track_world.swapped(track_batch, name) for name in ingredient_names(cfg.world)}
     track: list[dict] = []
+    parts = code_parts(cfg)
 
     def tracker(step: int) -> None:
         with torch.no_grad():
             z = model.encode(track_batch.obs)
-            sens = {name: sensitivity(z, model.encode(obs)) for name, obs in track_swapped.items()}
+            swapped = {name: model.encode(obs) for name, obs in track_swapped.items()}
+        sens = {name: sensitivity(z, other) for name, other in swapped.items()}
         stats = rank_stats(z.flatten(0, 1))
-        track.append({"step": step, **stats, "sens": sens})
+        row = {"step": step, **stats, "sens": sens}
+        if parts:  # separately regularised codes: the shares within each of them as well
+            row["part_sens"] = {
+                part: {name: sensitivity(z[..., dims], other[..., dims]) for name, other in swapped.items()}
+                for part, dims in parts.items()
+            }
+        track.append(row)
         # The result file keeps every row. The log shows one at most as often as it shows the
         # losses, so that dense tracking does not drown everything else.
         if log is not None and (step % max(cfg.log_every, cfg.track_every, 1) == 0 or step == cfg.steps):
             shares = "".join(f", sens[{name}] {value:.2f}" for name, value in sens.items())
+            for part, within in row.get("part_sens", {}).items():
+                shares += "".join(f", {part}[{name}] {value:.2f}" for name, value in within.items())
             log(f"step {step}: rankme {stats['rankme']:.2f}, total_std {stats['total_std']:.3g}{shares}")
 
     def prime_tracker(step: int) -> None:

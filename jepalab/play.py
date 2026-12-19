@@ -15,8 +15,9 @@ the world's own renderer.
 Keys: arrows or WASD move (Shift: small steps); a held mouse button steers toward the pointer;
 Space pauses, and then an arrow key, a click or N advances one step; R starts a new episode; +
 and - change the speed; 1-9, 0 and Tab switch worlds; B, M, X, L, O, G change the background,
-the moving distractor, the random object, the wall, the OU objects and the reward; V switches
-the brightness range; P saves a screenshot; H hides the help; Esc quits.
+the moving distractor, the random object, the wall, the OU objects and the reward; E switches
+between the fixed camera and the one that follows the agent; V switches the brightness range;
+P saves a screenshot; H hides the help; Esc quits.
 
 Needs a display and pygame, which the experiments themselves do not use: hence --group play.
 """
@@ -53,13 +54,22 @@ INK, DIM, NOTE = (215, 215, 225), (140, 140, 155), (255, 210, 90)
 
 def experiment_worlds() -> dict[str, WorldCfg]:
     """Every distinct world the experiments train on, in their order, named <experiment>/<world>
-    after the first condition that uses it (a condition's name starts with its world's name)."""
+    after the first condition that uses it (a condition's name starts with its world's name).
+    A world whose name is taken already, because it differs from an earlier one only in the
+    reward or in a blob's size, is called by the whole name of its condition instead, so that
+    the part after the slash stays enough to pick a world."""
     names: dict[WorldCfg, str] = {}
+    taken: set[str] = set()
     for exp, (_, make) in EXPERIMENTS.items():
         for cond in make():
             world = getattr(cond.cfg, "world", None)  # the CIFAR experiment has no world
-            if world is not None:
-                names.setdefault(world, f"{exp}/{cond.name.split('-')[0]}")
+            if world is None or world in names:
+                continue
+            short = cond.name.split("-")[0]
+            if short in taken:
+                short = cond.name
+            taken.add(short)
+            names[world] = f"{exp}/{short}"
     return {name: world for world, name in names.items()}
 
 
@@ -93,7 +103,8 @@ def help_lines(worlds: dict[str, WorldCfg]) -> list[str]:
         "Tab: next world     " + "  ".join(f"{key}:{name}" for key, name in zip(DIGITS, worlds)),
         "B background     M moving distractor",
         "X random object     L wall     O OU objects",
-        "G reward: the centre or the random object",
+        "E camera: fixed or following the agent",
+        "G reward: the centre, the random object or the door",
         "V brightness range     P screenshot",
         "H hide this help     Esc quit",
     ]
@@ -136,6 +147,8 @@ class Session:
             return None
         if self.cfg.reward == "chase":
             return -float((self.agent - self.batch.factors["stoch"][:, self.t]).norm())
+        if self.cfg.reward == "door":
+            return -float((self.agent - self.batch.wall).norm())
         return -float((self.agent - 0.5).norm())
 
     def positions(self) -> dict[str, tuple[float, float]]:
@@ -233,6 +246,8 @@ class Viewer:
         cfg = dataclasses.replace(self.session.cfg, **fields)
         if cfg.reward == "chase" and not (cfg.agent and cfg.stochastic):
             cfg = dataclasses.replace(cfg, reward="goal")  # nothing is left to chase
+        if cfg.reward == "door" and not (cfg.agent and cfg.walls):
+            cfg = dataclasses.replace(cfg, reward="goal")  # no door is left to go to
         self.load(cfg, "custom")
 
     # ------------------------------------------------------------------ input
@@ -259,6 +274,8 @@ class Viewer:
         for left, top in (self.left, self.right):
             if left <= point[0] < left + self.side and top <= point[1] < top + self.side:
                 ax, ay = agent[0].tolist()
+                if self.session.cfg.egocentric and (left, top) == self.left:
+                    ax, ay = 0.5, 0.5  # in the egocentric picture the agent is in the middle
                 reach = self.session.cfg.agent_step
                 dx = (point[0] - left) / self.side - ax
                 dy = (point[1] - top) / self.side - ay
@@ -302,11 +319,18 @@ class Viewer:
             self.change(walls=not cfg.walls)
         elif key == pygame.K_o:
             self.change(ou_taus=() if cfg.ou_taus else OU_TAUS)
+        elif key == pygame.K_e:
+            if not cfg.agent:
+                self.say("this world has no agent, so there is nobody for the camera to follow")
+            else:
+                self.change(egocentric=not cfg.egocentric)
         elif key == pygame.K_g:
             if not cfg.agent:
                 self.say("this world has no agent, so it has no reward")
             elif cfg.reward == "goal":
                 self.change(reward="chase", stochastic=True)
+            elif cfg.reward == "chase":
+                self.change(reward="door", walls=True)
             else:
                 self.change(reward="goal")
         elif key == pygame.K_v:
@@ -399,7 +423,13 @@ class Viewer:
         places = s.positions()
         if "agent" in places:
             # The reward is minus the length of this line.
-            target = at(*(places["stoch"] if cfg.reward == "chase" else (0.5, 0.5)))
+            if cfg.reward == "chase":
+                spot = places["stoch"]
+            elif cfg.reward == "door":
+                spot = tuple(s.batch.wall[0].tolist())
+            else:
+                spot = (0.5, 0.5)
+            target = at(*spot)
             pygame.draw.line(self.screen, NOTE, at(*places["agent"]), target, 1)
             pygame.draw.line(self.screen, NOTE, (target[0] - 7, target[1]), (target[0] + 7, target[1]), 1)
             pygame.draw.line(self.screen, NOTE, (target[0], target[1] - 7), (target[0], target[1] + 7), 1)

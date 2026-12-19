@@ -48,6 +48,15 @@ DEFAULT_METRICS = {
     "exp7": ["sens/agent", "sens/background", "sens/distractor", "lin_r2/agent", "plan_success"],
     "exp8": ["rankme", "sens/agent", "sens/background", "sens/wall", "lin_r2/agent", "lin_r2/wall", "plan_success"],
     "exp9": ["rankme", "copy_skill", "sens/*", "lin_r2/*"],
+    "exp10": ["total_std", "rankme", "sens/agent", "sens/background", "sens/distractor", "lin_r2/agent",
+              "within_r2/agent", "plan_success"],
+    "exp11": ["sens/agent", "sens/wall", "sens/background", "lin_r2/agent", "lin_r2/wall", "wall_skill",
+              "plan_success", "plan_success_wall", "plan_success_open"],
+    "exp12": ["rankme", "sens/agent", "sens/background", "sens/wall", "lin_r2/agent", "lin_r2/wall", "wall_skill",
+              "plan_success", "plan_success_wall"],
+    "exp13": ["sens/agent", "sens/background", "sens/distractor", "sens/wall", "lin_r2/agent", "lin_r2/wall",
+              "wall_skill", "plan_success", "plan_success_wall", "plan_agent_success"],
+    "exp14": ["sens/agent", "sens/distractor", "lin_r2/agent", "lin_r2/distractor", "plan_success"],
 }
 WIDE_LIMIT = 10  # more metric columns than this are printed one per line
 

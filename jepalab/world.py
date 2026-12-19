@@ -11,6 +11,10 @@ Every frame is a 3-channel image holding a few coloured blobs:
 plus optional background noise (fresh in every frame, or one pattern per episode, which is
 the slow-feature trap of Sobal et al. 2022) and an optional wall with a door that blocks the
 agent. Episodes are generated directly on the training device.
+
+The camera normally looks at the whole arena from a fixed place. With ``egocentric`` it follows
+the agent instead: every frame shows the arena as seen from where the agent is, so nothing that
+stands still in the arena stands still in the picture.
 """
 
 from __future__ import annotations
@@ -21,13 +25,15 @@ from dataclasses import dataclass
 import torch
 import torch.nn.functional as F
 
+from .compat import LATER_WORLD_FIELDS
 from .device import Rng
 
 Tensor = torch.Tensor
 
 CHANNELS = 3
 
-# name -> (colour, blob radius in pixels of a 32-pixel image)
+# name -> (colour, blob radius in pixels of a 32-pixel image). The radii of the agent and of
+# the distractor are fields of the configuration; the ones here are their defaults.
 _STYLES = {
     "agent": ((1.0, 1.0, 1.0), 1.3),
     "distractor": ((0.0, 1.0, 1.0), 2.0),
@@ -35,6 +41,9 @@ _STYLES = {
 }
 _OU_COLOURS = ((1.0, 0.1, 0.1), (0.1, 1.0, 0.1), (0.2, 0.3, 1.0), (1.0, 1.0, 0.1))
 _OU_RADIUS = 2.0
+# Egocentric view: the arena is this much brighter than what lies outside it, so its edges are
+# landmarks and the agent's place in the arena can always be read off the frame.
+_EGO_FLOOR = 0.25
 
 
 @dataclass(frozen=True)
@@ -54,8 +63,24 @@ class WorldCfg:
     door_half: float = 0.12  # half-height of the door in the wall
     ou_taus: tuple[float, ...] = ()  # decorrelation time, in frames, of each OU object
     ou_std: float = 0.2  # stationary std of the OU objects' positions
-    reward: str = "goal"  # goal: -distance(agent, centre) | chase: -distance(agent, stoch)
+    # goal: -distance(agent, centre) | chase: -distance(agent, stoch) | door: -distance(agent, door)
+    reward: str = "goal"
     margin: float = 0.08  # objects stay this far from the border
+    agent_radius: float = 1.3  # blob radius of the agent, in pixels of a 32-pixel image
+    distractor_radius: float = 2.0  # the same for the distractor
+    # The camera follows the agent: pixel (x, y) of a frame shows the arena point (x, y) + agent
+    # - 0.5. The agent then sits in the middle of every frame, and the rest of the arena shifts
+    # against its movement. The arena is drawn slightly brighter than its surroundings.
+    egocentric: bool = False
+
+
+# Results made before these fields existed are read as if they held the defaults (see compat.py).
+_drift = {name: value for name, value in LATER_WORLD_FIELDS.items() if getattr(WorldCfg, name) != value}
+if _drift:
+    raise RuntimeError(f"compat.LATER_WORLD_FIELDS and the defaults of WorldCfg disagree on {sorted(_drift)}")
+for _name in ("agent", "distractor"):
+    if getattr(WorldCfg, f"{_name}_radius") != _STYLES[_name][1]:
+        raise RuntimeError(f"the default radius of the {_name} differs between WorldCfg and _STYLES")
 
 
 def factor_names(cfg: WorldCfg) -> tuple[str, ...]:
@@ -109,10 +134,16 @@ class DotWorld:
             raise ValueError("an episode needs at least two frames")
         if cfg.background not in ("none", "static", "changing"):
             raise ValueError(f"unknown background {cfg.background!r}")
-        if cfg.reward not in ("goal", "chase"):
+        if cfg.reward not in ("goal", "chase", "door"):
             raise ValueError(f"unknown reward {cfg.reward!r}")
         if cfg.reward == "chase" and not (cfg.agent and cfg.stochastic):
             raise ValueError("the chase reward needs both the agent and the stochastic object")
+        if cfg.reward == "door" and not (cfg.agent and cfg.walls):
+            raise ValueError("the door reward needs both the agent and the wall")
+        if cfg.egocentric and not cfg.agent:
+            raise ValueError("an egocentric view needs an agent to follow")
+        if min(cfg.agent_radius, cfg.distractor_radius) <= 0:
+            raise ValueError("blob radii must be positive")
         if cfg.walls and not cfg.agent:
             raise ValueError("walls only make sense with an agent")
         if not (cfg.agent or cfg.distractor or cfg.stochastic or cfg.ou_taus):
@@ -122,8 +153,9 @@ class DotWorld:
         self.rng = Rng(self.device, seed)
         self.grid = ((torch.arange(cfg.size, dtype=torch.float32) + 0.5) / cfg.size).to(self.device)
         self._styles: dict[str, tuple[Tensor, float]] = {}
+        radii = {"agent": cfg.agent_radius, "distractor": cfg.distractor_radius}
         for name, (colour, radius) in _STYLES.items():
-            self._styles[name] = (torch.tensor(colour, device=self.device), radius / 32.0)
+            self._styles[name] = (torch.tensor(colour, device=self.device), radii.get(name, radius) / 32.0)
         for i in range(len(cfg.ou_taus)):
             colour = _OU_COLOURS[i % len(_OU_COLOURS)]
             self._styles[f"ou{i}"] = (torch.tensor(colour, device=self.device), _OU_RADIUS / 32.0)
@@ -152,8 +184,15 @@ class DotWorld:
         Returns images [N, 3, S, S]."""
         size = self.cfg.size
         n = next(iter(pos.values())).shape[0]
+        # The arena coordinates that each pixel of the frame shows.
         gx = self.grid.view(1, 1, size)
         gy = self.grid.view(1, size, 1)
+        inside = None
+        if self.cfg.egocentric:
+            eye = pos["agent"]
+            gx = gx + (eye[:, 0].view(n, 1, 1) - 0.5)  # [N, 1, S]
+            gy = gy + (eye[:, 1].view(n, 1, 1) - 0.5)  # [N, S, 1]
+            inside = (gx >= 0.0) & (gx < 1.0) & (gy >= 0.0) & (gy < 1.0)  # [N, S, S]: the arena
         img = torch.zeros(n, CHANNELS, size, size, device=self.device)
         for name, p in pos.items():
             colour, radius = self._styles[name]
@@ -163,9 +202,24 @@ class DotWorld:
         if wall is not None:
             on_wall = (gx - wall[:, 0].view(n, 1, 1)).abs() < 0.75 / size
             off_door = (gy - wall[:, 1].view(n, 1, 1)).abs() >= self.cfg.door_half
-            img = img + 0.6 * (on_wall & off_door).float().unsqueeze(1)
+            drawn = on_wall & off_door
+            if inside is not None:
+                drawn = drawn & inside  # the wall ends where the arena ends
+            img = img + 0.6 * drawn.float().unsqueeze(1)
+        if inside is None:
+            if bg is not None:
+                img = img + F.interpolate(bg, size=(size, size), mode="nearest")
+            return img
+        lit = inside.float().unsqueeze(1)
+        img = img + _EGO_FLOOR * lit
         if bg is not None:
-            img = img + F.interpolate(bg, size=(size, size), mode="nearest")
+            # The cell of the low-resolution pattern that each pixel falls into: at an agent in
+            # the middle of the arena this is the nearest-neighbour upsampling of the fixed view.
+            r = bg.shape[-1]
+            ix = torch.floor(gx * r).long().clamp(0, r - 1).expand(n, size, size)
+            iy = torch.floor(gy * r).long().clamp(0, r - 1).expand(n, size, size)
+            cell = (iy * r + ix).view(n, 1, size * size).expand(n, CHANNELS, size * size)
+            img = img + bg.flatten(2).gather(2, cell).view(n, CHANNELS, size, size) * lit
         return img
 
     def frame(self, batch: Batch, t: int, agent: Tensor) -> Tensor:
@@ -281,6 +335,8 @@ class DotWorld:
             reward = -(pos["agent"] - 0.5).norm(dim=-1)
         elif cfg.reward == "chase":
             reward = -(pos["agent"] - pos["stoch"]).norm(dim=-1)
+        elif cfg.reward == "door":
+            reward = -(pos["agent"] - wall.unsqueeze(1)).norm(dim=-1)  # to the middle of the door
 
         factors = dict(pos)
         if wall is not None:

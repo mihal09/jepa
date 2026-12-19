@@ -217,6 +217,156 @@ def exp9() -> list[Condition]:
     return out
 
 
+def exp10() -> list[Condition]:
+    """The shape of the regulariser. SIGReg asks for an isotropic Gaussian: every direction of
+    the 64-dimensional code has to vary, and independently of the others. Is it this demand for
+    content, and not prediction as such, that hands the code to the static background, leaves
+    an anchor of weight 1 without effect (exp1, exp7) and lets the first few hundred steps
+    choose between two moving objects (exp2, exp6)?
+    `var` keeps nothing but a floor under each dimension's standard deviation (VICReg without
+    its covariance term): it guards the scale, and a code that repeats one number 64 times
+    satisfies it. `vicreg` adds the covariance term, which asks for 64 uncorrelated dimensions,
+    that is for content again. The rows with SIGReg exist: exp1's static-sigreg-none, -idm and
+    -reward, exp2's moving-baseline and moving-idm."""
+    shapes = {"var": {"reg_kind": "vicreg", "cov_w": 0.0}, "vicreg": {"reg_kind": "vicreg"}}
+    action, value = {"idm": {"idm_w": 1.0}}, {"reward": {"reward_w": 1.0}}
+    worlds = {
+        "static": (WorldCfg(background="static"), {"none": {}, **action, **value}),
+        "moving": (WorldCfg(distractor=True), {"none": {}, **action}),
+    }
+    return [
+        Condition(
+            f"{wname}-{sname}-{aname}",
+            "flat",
+            FlatCfg(world=world, log_every=50, track_every=50, **shape, **anchor),
+        )
+        for wname, (world, anchors) in worlds.items()
+        for sname, shape in shapes.items()
+        for aname, anchor in anchors.items()
+    ]
+
+
+def exp11() -> list[Condition]:
+    """Static content that matters. A wall stands still, so the regulariser within the episode
+    (exp2's `centered`) leaves it out of the code, and the model plans as if the agent could walk
+    through it. The regulariser across episodes keeps the wall and loses the agent, and a
+    weighted mixture of the two keeps one or the other (exp8). Two other routes to a code that
+    holds both:
+      split   two codes side by side, one regulariser each (losses.split_parts)
+      value   a reward head whose target cannot be predicted without the wall: minus the
+              distance from the agent to the door. `value-centre` is its control, a reward that
+              needs the agent alone, and `value-door-at1000` adds the same head to a code that
+              has had 1000 steps to settle (as exp7 did with the action anchor).
+    The world `wallsbg` adds a static background, which stands still too and matters to
+    nothing: does the code take the wall and leave the background?"""
+    walls = WorldCfg(walls=True)
+    wallsbg = replace(walls, background="static")
+    # Many planning episodes: the wall is in the way in about one of seven, and those decide.
+    common = {"plan_episodes": 1024, "log_every": 50, "track_every": 50}
+    centred = {"reg_mode": "centered"}
+    door = {"reward_w": 1.0, **centred}
+
+    def arm(name: str, world: WorldCfg, **fields) -> Condition:
+        return Condition(name, "flat", FlatCfg(world=world, **common, **fields))
+
+    return [
+        arm("walls-centered", walls, **centred),  # the reference: exp2's arm, measured again
+        arm("walls-ctrl_supervised", walls, objective="supervised"),  # the ceiling
+        arm("walls-split", walls, reg_mode="split"),
+        arm("walls-value-door", replace(walls, reward="door"), **door),
+        arm("walls-value-centre", walls, **door),
+        arm("walls-value-door-at1000", replace(walls, reward="door"), anchor_start=1000, **door),
+        arm("wallsbg-centered", wallsbg, **centred),
+        arm("wallsbg-ctrl_supervised", wallsbg, objective="supervised"),
+        arm("wallsbg-split", wallsbg, reg_mode="split"),
+        arm("wallsbg-value-door", replace(wallsbg, reward="door"), **door),
+    ]
+
+
+def exp12() -> list[Condition]:
+    """A sensor that moves. In every experiment so far the camera is fixed to the arena, so what
+    stands still in the world stands still in the picture, and the two ways of regularising
+    split over it: across episodes the code holds only that (the background, the wall), within
+    the episode it holds none of it. Here the camera follows the agent (WorldCfg.egocentric).
+    Nothing in the picture stands still any more: background and wall shift against every move
+    the agent makes, and the agent's own blob never leaves the middle, so its position shows
+    only in where everything else is.
+    Does the plain method (`baseline`: SIGReg across episodes, no anchor) now keep the agent's
+    position, and does the wall get into the code as something that changes when the agent
+    moves? The same worlds under the fixed camera are exp2's static-* and walls-*."""
+    worlds = {
+        "staticego": WorldCfg(background="static", egocentric=True),
+        "wallsego": WorldCfg(walls=True, egocentric=True),
+    }
+    methods = {"baseline": {}, "centered": {"reg_mode": "centered"}, "ctrl_supervised": {"objective": "supervised"}}
+    return [
+        Condition(f"{wname}-{mname}", "flat", FlatCfg(world=world, plan_episodes=1024, track_every=100, **method))
+        for wname, world in worlds.items()
+        for mname, method in methods.items()
+    ]
+
+
+def exp13() -> list[Condition]:
+    """Every trap at once, and what each ingredient removes. One world holds the agent, a static
+    background (exp1's trap), a bouncing distractor (exp2's) and a wall (static, but it stops the
+    agent). The arms add one ingredient at a time:
+      baseline         SIGReg across episodes, the predictor is given the action
+      centered         the regulariser acts within the episode
+      centered-idm     and the action anchor (inverse dynamics) trains the encoder alone for
+                       1000 steps, then stays on at weight 1
+      recipe           and a value anchor does the same: a reward head for minus the distance
+                       from the agent to the door
+      recipe-noprime   the recipe without the head start: both anchors from step 0
+      recipe-batch     the recipe with the regulariser across episodes
+    The last two leave out one ingredient each. What should come out of the recipe is a code
+    with the agent and the wall in it, and neither the background nor the distractor."""
+    world = WorldCfg(background="static", distractor=True, walls=True, reward="door")
+    first = {"prime_steps": 1000}  # the anchors alone for 1000 steps; they stay on afterwards
+    anchors = {"idm_w": 1.0, "reward_w": 1.0}
+    arms = {
+        "baseline": {},
+        "centered": {"reg_mode": "centered"},
+        "centered-idm": {"reg_mode": "centered", "idm_w": 1.0, **first},
+        "recipe": {"reg_mode": "centered", **anchors, **first},
+        "recipe-noprime": {"reg_mode": "centered", **anchors},
+        "recipe-batch": {**anchors, **first},
+        "ctrl_supervised": {"objective": "supervised"},
+    }
+    return [
+        Condition(
+            f"traps-{name}",
+            "flat",
+            FlatCfg(world=world, plan_episodes=1024, log_every=50, track_every=50, **fields),
+        )
+        for name, fields in arms.items()
+    ]
+
+
+def exp14() -> list[Condition]:
+    """The early race, by intervention. In exp2 and exp6 the distractor took the code on the
+    seeds whose untrained network responded to the agent less than about two thirds as strongly
+    as to the distractor (the ratio of the two shares at step 0; 12 seeds of 12). That is a
+    correlation over seeds. Here the response is set by hand, through the size of the blobs.
+    With the usual sizes (agent 1.3 pixels, distractor 2.0) the ratio on seeds 0-3 is 0.93,
+    0.60, 0.88 and 0.48, and the agent won on 0 and 2, the distractor on 1 and 3.
+      agentbig       agent 2.0, distractor 1.3: ratios 2.1, 2.3, 2.1, 1.0
+      distractorbig  agent 1.0, distractor 3.0: ratios 0.43, 0.25, 0.51, 0.31
+    If the start decides, the agent wins on every seed of the first and the distractor on every
+    seed of the second. The row of step 0 in `track` holds each run's own ratio."""
+    sizes = {
+        "agentbig": {"agent_radius": 2.0, "distractor_radius": 1.3},
+        "distractorbig": {"agent_radius": 1.0, "distractor_radius": 3.0},
+    }
+    return [
+        Condition(
+            f"moving-{name}",
+            "flat",
+            FlatCfg(world=WorldCfg(distractor=True, **radii), log_every=50, track_every=10),
+        )
+        for name, radii in sizes.items()
+    ]
+
+
 EXPERIMENTS: dict[str, tuple[str, Callable[[], list[Condition]]]] = {
     "exp1": ("anchors versus the regulariser", exp1),
     "exp2": ("adaptation: regularising what changes within a trajectory", exp2),
@@ -227,6 +377,11 @@ EXPERIMENTS: dict[str, tuple[str, Callable[[], list[Condition]]]] = {
     "exp7": ("anchor timing: priming, head start, strength, a late start and its control", exp7),
     "exp8": ("partial adaptation: a regulariser across episodes and within them", exp8),
     "exp9": ("the horizon as a filter: one head, one horizon per run", exp9),
+    "exp10": ("the shape of the regulariser: a floor under the scale, or a demand for content", exp10),
+    "exp11": ("static content that matters: two codes, or a value signal", exp11),
+    "exp12": ("a sensor that moves with the agent", exp12),
+    "exp13": ("every trap at once: what each ingredient of the recipe removes", exp13),
+    "exp14": ("the early race, by intervention on the size of the blobs", exp14),
 }
 
 

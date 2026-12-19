@@ -5,6 +5,8 @@ All float64 linear algebra runs on the CPU, because the Apple GPU backend has no
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import torch
 import torch.nn.functional as F
 from torch import nn
@@ -89,6 +91,13 @@ class RidgeProbe:
 
     def predict(self, x: Tensor, name: str) -> Tensor:
         return self._scale(x) @ self.w[name] + self.y_mu[name]
+
+    def reader(self, name: str, device: torch.device) -> Callable[[Tensor], Tensor]:
+        """The read-out of one target as a float32 function on `device`, for loops that cannot
+        afford a trip to the CPU for every batch (planning)."""
+        mu, sd = self.mu.float().to(device), self.sd.float().to(device)
+        w, y_mu = self.w[name].float().to(device), self.y_mu[name].float().to(device)
+        return lambda x: ((x - mu) / sd) @ w + y_mu
 
     def r2(self, x: Tensor, targets: dict[str, Tensor]) -> dict[str, float]:
         xs = self._scale(x)

@@ -195,10 +195,12 @@ def _headline(result: dict) -> str:
     metrics = result.get("metrics") or {}
     bits: list[str] = []
     if result.get("kind") == "flat":
-        for key in ("rankme", "total_std", "plan_success"):
+        for key in ("rankme", "total_std", "plan_success", "wall_skill"):
             if key in metrics:
                 bits.append(f"{key} {metrics[key]:.3g}")
         bits += [f"sens[{name}] {value:.2f}" for name, value in metrics.get("sens", {}).items()]
+        for part, within in metrics.get("part_sens", {}).items():
+            bits += [f"{part}[{name}] {value:.2f}" for name, value in within.items()]
         bits += [f"R2[{name}] {value:.2f}" for name, value in metrics.get("lin_r2", {}).items()]
     elif result.get("kind") == "hier":
         for name, head in metrics.get("heads", {}).items():
