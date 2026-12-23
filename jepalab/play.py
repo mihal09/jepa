@@ -103,7 +103,7 @@ def help_lines(worlds: dict[str, WorldCfg]) -> list[str]:
         "Tab: next world     " + "  ".join(f"{key}:{name}" for key, name in zip(DIGITS, worlds)),
         "B background     M moving distractor",
         "X random object     L wall     O OU objects",
-        "E camera: fixed or following the agent",
+        "E camera: fixed, following the agent, half-way, wandering",
         "G reward: the centre, the random object or the door",
         "V brightness range     P screenshot",
         "H hide this help     Esc quit",
@@ -142,23 +142,32 @@ class Session:
             self.total += reward
 
     def reward(self) -> float | None:
-        """The world's reward in the current state: minus the distance to the target."""
+        """The world's reward in the current state: minus the distance to the target, or, with
+        `reward_reach`, a reward paid only close to the door."""
         if self.agent is None:
             return None
         if self.cfg.reward == "chase":
             return -float((self.agent - self.batch.factors["stoch"][:, self.t]).norm())
         if self.cfg.reward == "door":
-            return -float((self.agent - self.batch.wall).norm())
+            distance, reach = float((self.agent - self.batch.wall).norm()), self.cfg.reward_reach
+            return -distance if reach == 0 else max(0.0, 1.0 - distance / reach)
         return -float((self.agent - 0.5).norm())
 
     def positions(self) -> dict[str, tuple[float, float]]:
         out = {}
         for name, track in self.batch.factors.items():
-            if name == "wall":
+            if name in ("wall", "camera"):
                 continue
             x, y = (self.agent[0] if name == "agent" else track[0, self.t]).tolist()
             out[name] = (x, y)
         return out
+
+    def agent_in_picture(self) -> tuple[float, float]:
+        """Where the agent's blob sits in the current frame, in picture coordinates (0 to 1)."""
+        if not self.cfg.egocentric:
+            return tuple(self.agent[0].tolist())
+        camera = self.batch.factors["camera"][:, self.t] if "camera" in self.batch.factors else None
+        return tuple((self.agent - self.world.eye(self.agent, camera) + 0.5)[0].tolist())
 
     def observation(self) -> Tensor:
         """The current frame, [3, S, S], drawn by the world's own renderer."""
@@ -274,8 +283,8 @@ class Viewer:
         for left, top in (self.left, self.right):
             if left <= point[0] < left + self.side and top <= point[1] < top + self.side:
                 ax, ay = agent[0].tolist()
-                if self.session.cfg.egocentric and (left, top) == self.left:
-                    ax, ay = 0.5, 0.5  # in the egocentric picture the agent is in the middle
+                if (left, top) == self.left:
+                    ax, ay = self.session.agent_in_picture()
                 reach = self.session.cfg.agent_step
                 dx = (point[0] - left) / self.side - ax
                 dy = (point[1] - top) / self.side - ay
@@ -323,7 +332,11 @@ class Viewer:
             if not cfg.agent:
                 self.say("this world has no agent, so there is nobody for the camera to follow")
             else:
-                self.change(egocentric=not cfg.egocentric)
+                # fixed -> follows the agent -> follows half of every move -> wanders by itself
+                order = [(False, "agent", 1.0), (True, "agent", 1.0), (True, "agent", 0.5), (True, "wander", 1.0)]
+                now = (cfg.egocentric, cfg.camera, cfg.camera_gain)
+                moving, camera, gain = order[(order.index(now) + 1) % len(order) if now in order else 0]
+                self.change(egocentric=moving, camera=camera, camera_gain=gain)
         elif key == pygame.K_g:
             if not cfg.agent:
                 self.say("this world has no agent, so it has no reward")
@@ -390,9 +403,12 @@ class Viewer:
         if s.agent is None:
             lines.append("no agent here: you can only watch")
         else:
-            target = "stoch" if cfg.reward == "chase" else "the centre"
+            target = {"chase": "stoch", "door": "the door"}.get(cfg.reward, "the centre")
+            meaning = f"minus the distance to {target}"
+            if cfg.reward_reach > 0:
+                meaning = f"1 in the door, falling to 0 at a distance of {cfg.reward_reach:g}"
             lines.append(f"action ({s.action[0]:+.3f}, {s.action[1]:+.3f}), at most {cfg.agent_step:g} per axis")
-            lines.append(f"reward {s.reward():+.3f} = minus the distance to {target}")
+            lines.append(f"reward {s.reward():+.3f} = {meaning}")
             lines.append(f"reward summed over the episode {s.total:+.2f}")
         for name, (x, y) in s.positions().items():
             line = f"{name} ({x:.3f}, {y:.3f})"

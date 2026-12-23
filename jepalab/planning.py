@@ -11,7 +11,7 @@ from collections.abc import Callable
 
 import torch
 
-from .world import DotWorld, WorldCfg
+from .world import Batch, DotWorld, WorldCfg
 
 Tensor = torch.Tensor
 
@@ -52,11 +52,69 @@ def _share(hit: Tensor, among: Tensor) -> float:
     return float(hit[among].float().mean()) if bool(among.any()) else float("nan")
 
 
+def _view(world: DotWorld, batch: Batch, t: int, agent: Tensor, before: Tensor, context: int) -> Tensor:
+    """What the encoder sees at time t with the agent at `agent`: frame t, and with context = 2
+    also the frame before it, in which the agent was at `before`."""
+    now = world.frame(batch, t, agent)
+    return now if context == 1 else torch.cat([world.frame(batch, t - 1, before), now], dim=1)
+
+
+def _rank_correlation(a: Tensor, b: Tensor) -> Tensor:
+    """Spearman's correlation of a and b [E, P] over their second axis; one value per row."""
+    ranks = [x.argsort(dim=1).argsort(dim=1).float() for x in (a, b)]
+    ranks = [r - r.mean(dim=1, keepdim=True) for r in ranks]
+    return (ranks[0] * ranks[1]).sum(1) / (ranks[0].square().sum(1) * ranks[1].square().sum(1)).sqrt()
+
+
+@torch.no_grad()
+def plan_ranking(world: DotWorld, embed: Callable[[Tensor], Tensor], step_fn: Callable[[Tensor, Tensor], Tensor],
+                 episodes: int = 128, plans: int = 32, horizon: int = 6, context: int = 1) -> dict[str, float]:
+    """Does the planner's cost put plans in the right order?
+
+    From one state, `plans` random action sequences are compared by their true cost (the squared
+    distance between agent and goal, summed over the horizon) and by the cost the planner uses,
+    the same sum over embeddings. The rank correlation of the two within a state, averaged over
+    states, is given twice:
+      plan_rank_encoded    the embeddings are those of the true frames that each plan leads to:
+                           is distance in the code a good stand-in for distance in the world?
+      plan_rank_predicted  the embeddings are the ones the predictor rolls out: the cost that
+                           planning really works with. What it lacks to the first is the
+                           predictor's doing.
+    1: the right order, 0: no relation. Unlike the success rate it is not a yes or no per episode,
+    so it separates models of which all, or none, reach the goal.
+    All random numbers come from the world's own generator.
+    """
+    cfg, rng = world.cfg, world.rng
+    batch = world.sample(episodes)
+    first = context - 1
+    start, before = batch.factors["agent"][:, first], batch.factors["agent"][:, 0]
+    angle, reach = 2 * math.pi * rng.rand(episodes), 0.15 + 0.20 * rng.rand(episodes)
+    offset = reach.unsqueeze(1) * torch.stack([angle.cos(), angle.sin()], dim=1)
+    goal = (start + offset).clamp(cfg.margin, 1.0 - cfg.margin)
+    z_goal = embed(_view(world, batch, first, goal, goal, context))
+    z_start = embed(_view(world, batch, first, start, before, context))
+    actions = (2 * rng.rand(plans, episodes, horizon, 2) - 1) * cfg.agent_step
+    true, encoded, predicted = (torch.zeros(episodes, plans, device=start.device) for _ in range(3))
+    for p in range(plans):
+        pos, last, z = start, before, z_start
+        for h in range(horizon):
+            last, pos = pos, world.step_agent(pos, actions[p, :, h], batch.wall)
+            z = step_fn(z, actions[p, :, h])
+            seen = embed(_view(world, batch, first + h + 1, pos, last, context))
+            true[:, p] += (pos - goal).square().sum(1)
+            encoded[:, p] += (seen - z_goal).square().sum(1)
+            predicted[:, p] += (z - z_goal).square().sum(1)
+    return {
+        "plan_rank_encoded": float(_rank_correlation(encoded, true).mean()),
+        "plan_rank_predicted": float(_rank_correlation(predicted, true).mean()),
+    }
+
+
 @torch.no_grad()
 def evaluate_planning(world: DotWorld, embed: Callable[[Tensor], Tensor],
                       step_fn: Callable[[Tensor, Tensor], Tensor], episodes: int = 64,
                       success_radius: float = 0.06, readout: Callable[[Tensor], Tensor] | None = None,
-                      prefix: str = "plan") -> dict[str, float]:
+                      prefix: str = "plan", context: int = 1) -> dict[str, float]:
     """Closed-loop control in the true world: replan at every step, act, observe the new frame.
 
     The goal is given as an image: the first frame of the episode with the agent moved to the
@@ -69,10 +127,15 @@ def evaluate_planning(world: DotWorld, embed: Callable[[Tensor], Tensor],
     `prefix` names the results. In a world with a wall the success rate is also given separately
     for the episodes in which the wall stands in the straight line from start to goal
     (`_success_wall`; their share is `_wall_frac`) and for the others (`_success_open`).
+
+    With context = 2, `embed` takes pairs of consecutive frames, so the task starts at the second
+    frame of the episode and is one move shorter. The goal is then an agent that has been
+    standing at the goal position for two frames.
     """
     cfg = world.cfg
     batch = world.sample(episodes)
-    pos = batch.factors["agent"][:, 0]
+    first = context - 1
+    pos = batch.factors["agent"][:, first]
     candidates, min_reach = 8, 0.15
     angle = 2 * math.pi * torch.rand(episodes, candidates, device=pos.device)
     reach = min_reach + 0.20 * torch.rand(episodes, candidates, device=pos.device)
@@ -82,12 +145,13 @@ def evaluate_planning(world: DotWorld, embed: Callable[[Tensor], Tensor],
     far_enough = apart >= min_reach - 1e-6
     pick = torch.where(far_enough.any(dim=1), far_enough.float().argmax(dim=1), apart.argmax(dim=1))
     goal = options[torch.arange(episodes, device=pos.device), pick]
-    z_goal = embed(world.frame(batch, 0, goal))
-    origin = pos
+    z_goal = embed(_view(world, batch, first, goal, goal, context))
+    origin, before = pos, batch.factors["agent"][:, 0]
     start = (pos - goal).norm(dim=1)
-    for t in range(cfg.T - 1):
-        action = plan_cem(step_fn, embed(world.frame(batch, t, pos)), z_goal, cfg.agent_step, readout=readout)
-        pos = world.step_agent(pos, action, batch.wall)
+    for t in range(first, cfg.T - 1):
+        z = embed(_view(world, batch, t, pos, before, context))
+        action = plan_cem(step_fn, z, z_goal, cfg.agent_step, readout=readout)
+        before, pos = pos, world.step_agent(pos, action, batch.wall)
     final = (pos - goal).norm(dim=1)
     hit = final < success_radius
     out = {

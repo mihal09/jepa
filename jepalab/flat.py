@@ -1,7 +1,7 @@
-"""Flat JEPA world model (experiments 1-3, 6-8 and 10-14) and its controls.
+"""Flat JEPA world model (every experiment but 4, 5 and 9) and its controls.
 
-One embedding per frame; a predictor maps the embedding of frame t (and, if given, the action)
-to the embedding of frame t+1.
+One embedding per frame (or, with `context`, per pair of consecutive frames); a predictor maps
+the embedding of frame t (and, if given, the action) to the embedding of frame t+1.
 """
 
 from __future__ import annotations
@@ -9,7 +9,8 @@ from __future__ import annotations
 import copy
 import time
 from collections.abc import Callable
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields, replace
+from pathlib import Path
 
 import torch
 import torch.nn.functional as F
@@ -17,10 +18,11 @@ from torch import nn
 
 from .compat import LATER_FIELDS
 from .device import DeviceInfo, seed_everything
-from .losses import Regularizer, gaussian_nll, split_parts, temporal_discrimination
-from .metrics import RidgeProbe, centred, mlp_probe_r2, rank_stats, sensitivity, static_fraction
+from .losses import Regularizer, gaussian_nll, ridge_residual, split_parts, temporal_discrimination
+from .metrics import RidgeProbe, centred, mlp_probe_r2, rank_stats, sensitivity, settled_step, static_fraction
 from .models import MLP, Decoder, Encoder, Predictor, PredOut, Receptor
-from .planning import evaluate_planning
+from .planning import evaluate_planning, plan_ranking
+from .replay import Replay, StoredEpisodes
 from .train import fit
 from .world import Batch, DotWorld, WorldCfg, factor_names, ingredient_names
 
@@ -48,24 +50,42 @@ class FlatCfg:
     pred_residual: bool = True
     latent_dim: int = 8
     use_actions: bool = True
+    # How many frames the encoder sees at once. With 2, the code of time t is computed from frames
+    # t-1 and t, so it can hold velocities. An episode of T frames then has T-1 codes, from t = 1.
+    context: int = 1
     # prediction loss
     onestep_w: float = 1.0  # one step ahead from every true embedding
     rollout_w: float = 1.0  # open-loop rollout from the first frame over the whole episode
     nll_beta: float = 0.0  # beta-NLL exponent of the heteroscedastic predictor; 0 = plain NLL
     kl_w: float = 0.01  # weight of the KL term of the latent-variable predictor
     # anti-collapse
-    reg_kind: str = "sigreg"  # none | sigreg | vicreg
+    reg_kind: str = "sigreg"  # none | sigreg | vicreg | visreg
     reg_mode: str = "batch"  # batch | flat | time | centered | mixed | split
     reg_mix: float = 0.5  # mixed only: weight of the centered term; the batch term gets the rest
     reg_w: float = 0.1
-    var_w: float = 16.0  # VICReg only
+    # The regulariser's weight grows linearly from 0 to reg_w over this many steps; 0 = reg_w at once.
+    reg_ramp: int = 0
+    # VICReg: weight of its variance term. VISReg: weight of the whole term; times reg_w that is 1.6
+    # against a prediction loss of weight 1, close to the ratio 0.6 : 0.4 its authors start from.
+    var_w: float = 16.0
     cov_w: float = 8.0  # VICReg only
     adapt_repr: bool = False  # subtract each episode's temporal mean from the representation itself
     target: str = "online"  # online (gradients on both sides) | stopgrad | ema
     ema_start: float = 0.99
     # anchors: losses whose targets the encoder cannot rewrite
     idm_w: float = 0.0  # inverse dynamics: the action from two consecutive embeddings
+    # How the action is read:
+    #   pair   a small network sees both embeddings side by side
+    #   delta  a small network sees their difference only (Delta-JEPA, arXiv 2606.31232)
+    #   ridge  no network: the best linear read-out of the difference, solved anew for every batch
+    #          (losses.ridge_residual); idm_noise is the noise it has to read through
+    idm_kind: str = "pair"
+    idm_span: int = 1  # the embeddings lie this many steps apart; every action in between is read
+    idm_noise: float = 0.1
     reward_w: float = 0.0
+    # Touch: from the embedding and the action, will the wall stop the agent? Stops are rare (3-4 %
+    # of the steps), so stops and free steps count half each.
+    touch_w: float = 0.0
     receptor_w: float = 0.0  # regression onto a frozen random projection of the frame
     tdisc_w: float = 0.0  # temporal discrimination (adjacent or distant frames)
     tdisc_gap: int = 4
@@ -75,6 +95,11 @@ class FlatCfg:
     # fresh optimiser and schedule, so it is an ordinary run from another starting point.
     prime_steps: int = 0
     prime_only: bool = False  # the anchors act in the priming phase and not in the run proper
+    # The background of the world that priming takes place in: same | none | static | changing.
+    prime_background: str = "same"
+    # A phase of this many steps, after any priming and before the run proper, in which the
+    # predictor alone learns, on the embeddings of an encoder that stands still.
+    pred_first: int = 0
     # Step of the run proper at which the anchors join, at full weight. The optimiser starts
     # afresh there (empty moment estimates, a new warm-up), so the anchors meet what they meet at
     # the start of a run, only with a network that has settled. Up to that step the run is the
@@ -83,6 +108,13 @@ class FlatCfg:
     # post-hoc arm: learn the encoder from passive video, freeze it, then fit an action predictor
     posthoc: bool = False
     posthoc_steps: int = 3000
+    # training data
+    train_episodes: int = 0  # 0: every episode is new; N > 0: N episodes, used again and again
+    # The share of each batch taken from recent episodes that the model predicted badly: from the
+    # `replay_top` share, by largest one-step error, of the last `replay_pool` episodes.
+    replay: float = 0.0
+    replay_pool: int = 2048
+    replay_top: float = 0.25
     # optimisation
     steps: int = 6000
     batch: int = 64
@@ -123,14 +155,31 @@ class FlatModel(nn.Module):
         world = cfg.world
         if (cfg.use_actions or cfg.posthoc or cfg.idm_w > 0 or cfg.reward_w > 0) and not world.agent:
             raise ValueError("actions, inverse dynamics and the reward head need a world with an agent")
+        if cfg.touch_w > 0 and not world.walls:
+            raise ValueError("touch needs a wall")
+        if cfg.context not in (1, 2) or world.T <= cfg.context:
+            raise ValueError("the encoder sees 1 or 2 frames, and an episode has to be longer than that")
+        if cfg.idm_kind not in ("pair", "delta", "ridge"):
+            raise ValueError(f"unknown kind of inverse dynamics {cfg.idm_kind!r}")
+        if not 1 <= cfg.idm_span <= world.T - cfg.context:
+            raise ValueError("idm_span must be at least 1 and fit into an episode")
+        if cfg.idm_kind == "ridge" and cfg.idm_noise <= 0:
+            raise ValueError("the ridge read-out needs idm_noise > 0")
         if cfg.onestep_w <= 0 and cfg.rollout_w <= 0:
             raise ValueError("onestep_w and rollout_w cannot both be zero: the predictor would have no loss")
         self.cfg, self.dev = cfg, dev
         jepa = cfg.objective == "jepa"
         if jepa:
-            if cfg.prime_steps < 0 or cfg.anchor_start < 0:
-                raise ValueError("prime_steps and anchor_start cannot be negative")
-            if cfg.prime_steps > 0 and max(cfg.idm_w, cfg.reward_w, cfg.receptor_w, cfg.tdisc_w) <= 0:
+            if min(cfg.prime_steps, cfg.anchor_start, cfg.pred_first, cfg.reg_ramp) < 0:
+                raise ValueError("prime_steps, anchor_start, pred_first and reg_ramp cannot be negative")
+            if cfg.pred_first > 0 and cfg.pred_kind != "det":
+                raise ValueError("pred_first is written for the deterministic predictor")
+            if cfg.prime_background != "same" and cfg.prime_steps <= 0:
+                raise ValueError("prime_background needs a priming phase (prime_steps > 0)")
+            if cfg.replay > 0 and cfg.onestep_w <= 0:
+                raise ValueError("replay ranks episodes by the one-step error, so onestep_w must be positive")
+            anchors = (cfg.idm_w, cfg.reward_w, cfg.receptor_w, cfg.tdisc_w, cfg.touch_w)
+            if cfg.prime_steps > 0 and max(anchors) <= 0:
                 raise ValueError("a priming phase needs an anchor: nothing else trains in it")
             if cfg.prime_only and cfg.prime_steps <= 0:
                 raise ValueError("prime_only needs a priming phase (prime_steps > 0)")
@@ -138,6 +187,9 @@ class FlatModel(nn.Module):
                 raise ValueError("anchor_start must be smaller than the number of training steps")
         self.prime_steps = cfg.prime_steps if jepa else 0
         self.anchor_start = cfg.anchor_start if jepa else 0
+        self.pred_first = cfg.pred_first if jepa else 0
+        self.replay = cfg.replay if jepa else 0.0
+        self.surprise: Tensor | None = None  # with replay: the last batch's largest one-step errors, [B]
         self.step = 0  # the training step whose loss is being computed; `fit` keeps it current
         self.posthoc = jepa and cfg.posthoc
         self.adapt = jepa and cfg.adapt_repr
@@ -146,16 +198,19 @@ class FlatModel(nn.Module):
         self.use_actions = cfg.use_actions and not self.posthoc
         self.factor_names = factor_names(world)
 
-        self.encoder = Encoder(cfg.dim, cfg.width, world.size)
+        self.encoder = Encoder(cfg.dim, cfg.width, world.size, frames=cfg.context)
         if cfg.objective == "random":
             self.encoder.requires_grad_(False)
         self.predictor = self._new_predictor(cfg.pred_kind if jepa else "det")
         self.reg = Regularizer(cfg.reg_kind if jepa else "none", cfg.reg_mode, cfg.var_w, cfg.cov_w, cfg.reg_mix)
-        self.idm = MLP(2 * cfg.dim, 2, 256) if jepa and cfg.idm_w > 0 else None
+        self.has_idm = jepa and cfg.idm_w > 0
+        idm_in = cfg.dim * (2 if cfg.idm_kind == "pair" else 1)
+        self.idm = MLP(idm_in, 2 * cfg.idm_span, 256) if self.has_idm and cfg.idm_kind != "ridge" else None
         self.reward_head = MLP(cfg.dim, 1, 256) if jepa and cfg.reward_w > 0 else None
         self.receptor = Receptor(world.size) if jepa and cfg.receptor_w > 0 else None
         self.receptor_head = MLP(cfg.dim, Receptor.OUT_DIM, 256) if jepa and cfg.receptor_w > 0 else None
         self.tdisc = MLP(2 * cfg.dim, 1, 256) if jepa and cfg.tdisc_w > 0 else None
+        self.touch = MLP(cfg.dim + 2, 1, 256) if jepa and cfg.touch_w > 0 else None
         self.target_encoder = copy.deepcopy(self.encoder).requires_grad_(False) if self.normalise else None
         self.sup_head = nn.Linear(cfg.dim, 2 * len(self.factor_names)) if cfg.objective == "supervised" else None
         self.decoder = Decoder(cfg.dim, cfg.width, world.size) if cfg.objective == "autoencoder" else None
@@ -168,7 +223,7 @@ class FlatModel(nn.Module):
     # ------------------------------------------------------------------ forward passes
 
     def embed(self, frames: Tensor, encoder: nn.Module | None = None) -> Tensor:
-        """frames [N, 3, S, S] -> embeddings [N, D] in float32."""
+        """frames [N, 3 * context, S, S] -> embeddings [N, D] in float32."""
         net = self.encoder if encoder is None else encoder
         with self.dev.autocast():
             top = net.features(frames)[-1]
@@ -182,12 +237,30 @@ class FlatModel(nn.Module):
         return z
 
     def encode(self, obs: Tensor, encoder: nn.Module | None = None) -> Tensor:
-        """obs [B, T, 3, S, S] -> [B, T, D]."""
+        """obs [B, T, 3, S, S] -> [B, T - context + 1, D], one embedding per time from
+        t = context - 1 on (see `aligned`)."""
+        if self.cfg.context == 2:
+            obs = torch.cat([obs[:, :-1], obs[:, 1:]], dim=2)  # the earlier frame first
         b, t = obs.shape[:2]
         z = self.embed(obs.flatten(0, 1), encoder).view(b, t, -1)
         if self.adapt:
             z = z - z.mean(dim=1, keepdim=True)
         return z
+
+    def aligned(self, batch: Batch) -> Batch:
+        """The batch from the first time that has an embedding. With one frame of context that is
+        the batch as it is."""
+        skip = self.cfg.context - 1
+        if skip == 0:
+            return batch
+
+        def cut(x: Tensor | None) -> Tensor | None:
+            return None if x is None else x[:, skip:]
+
+        return replace(
+            batch, obs=cut(batch.obs), actions=cut(batch.actions), reward=cut(batch.reward), bg=cut(batch.bg),
+            stopped=cut(batch.stopped), factors={name: cut(value) for name, value in batch.factors.items()},
+        )
 
     def predict(self, z: Tensor, actions: Tensor | None = None, z_next: Tensor | None = None) -> PredOut:
         """One latent step. `actions` are in world units; a passive predictor ignores them."""
@@ -199,6 +272,10 @@ class FlatModel(nn.Module):
 
     def set_step(self, step: int) -> None:
         self.step = step
+
+    def _reg_weight(self) -> float:
+        ramp = self.cfg.reg_ramp
+        return self.cfg.reg_w * (min(1.0, self.step / ramp) if ramp > 0 else 1.0)
 
     def _anchors_active(self) -> bool:
         """Whether the anchors count at the current step of the run proper: not if they act in
@@ -217,7 +294,8 @@ class FlatModel(nn.Module):
 
     def loss(self, batch: Batch) -> tuple[Tensor, dict[str, Tensor]]:
         cfg = self.cfg
-        z = self.encode(batch.obs)
+        obs = batch.obs
+        z, batch = self.encode(obs), self.aligned(batch)
         if cfg.objective != "jepa":
             return self._control_loss(batch, z)
         if cfg.target == "online":
@@ -226,7 +304,7 @@ class FlatModel(nn.Module):
             target = z.detach()
         else:
             with torch.no_grad():
-                target = self.encode(batch.obs, self.target_encoder)
+                target = self.encode(obs, self.target_encoder)
         actions = batch.actions if self.use_actions else None
         parts: dict[str, Tensor] = {}
         total = z.new_zeros(())
@@ -238,6 +316,8 @@ class FlatModel(nn.Module):
             else:
                 parts["pred"] = gaussian_nll(out.mean, out.logvar, target[:, 1:], cfg.nll_beta)
             total = total + cfg.onestep_w * parts["pred"]
+            if self.replay > 0:
+                self.surprise = (out.mean - target[:, 1:]).detach().square().mean(dim=-1).amax(dim=1)
             if out.kl is not None:
                 parts["kl"] = out.kl.mean()
                 total = total + cfg.kl_w * parts["kl"]
@@ -246,7 +326,7 @@ class FlatModel(nn.Module):
             total = total + cfg.rollout_w * parts["rollout"]
         if self.reg.kind != "none":
             parts["reg"] = self.reg(z)
-            total = total + cfg.reg_w * parts["reg"]
+            total = total + self._reg_weight() * parts["reg"]
         total = self._add_anchors(batch, z, total, parts, self._anchors_active())
         return total, parts
 
@@ -256,9 +336,8 @@ class FlatModel(nn.Module):
         anchors are left out of the loss altogether: their heads then get no gradient at all,
         and the optimiser leaves them alone (no update, no weight decay)."""
         cfg = self.cfg
-        if self.idm is not None:
-            guess = self.idm(torch.cat([z[:, :-1], z[:, 1:]], dim=-1))
-            parts["idm"] = F.mse_loss(guess, batch.actions / cfg.world.agent_step)
+        if self.has_idm:
+            parts["idm"] = self._idm_loss(z, batch.actions / cfg.world.agent_step)
             if active:
                 total = total + cfg.idm_w * parts["idm"]
         if self.reward_head is not None:
@@ -274,14 +353,43 @@ class FlatModel(nn.Module):
             parts["tdisc"] = temporal_discrimination(self.tdisc, z, cfg.tdisc_gap)
             if active:
                 total = total + cfg.tdisc_w * parts["tdisc"]
+        if self.touch is not None:
+            guess = self.touch(torch.cat([z[:, :-1], batch.actions / cfg.world.agent_step], dim=-1)).squeeze(-1)
+            stopped = batch.stopped.float()
+            each = F.binary_cross_entropy_with_logits(guess, stopped, reduction="none")
+            on_stops = (each * stopped).sum() / stopped.sum().clamp_min(1.0)
+            on_free = (each * (1.0 - stopped)).sum() / (1.0 - stopped).sum().clamp_min(1.0)
+            parts["touch"] = 0.5 * (on_stops + on_free)
+            if active:
+                total = total + cfg.touch_w * parts["touch"]
         return total
+
+    def _idm_loss(self, z: Tensor, actions: Tensor) -> Tensor:
+        """Inverse dynamics: mean squared error of the actions between two embeddings `idm_span`
+        steps apart, in units in which an action component lies in [-1, 1]. 1/3 is the value for
+        an embedding that says nothing about them."""
+        span = self.cfg.idm_span
+        steps = z.shape[1] - span
+        before, after = z[:, :steps], z[:, span:]
+        between = torch.cat([actions[:, i : i + steps] for i in range(span)], dim=-1)  # [B, steps, 2 * span]
+        if self.cfg.idm_kind == "pair":
+            return F.mse_loss(self.idm(torch.cat([before, after], dim=-1)), between)
+        if self.cfg.idm_kind == "delta":
+            return F.mse_loss(self.idm(after - before), between)
+        return ridge_residual((after - before).flatten(0, 1), between.flatten(0, 1), self.cfg.idm_noise)
 
     def prime_loss(self, batch: Batch) -> tuple[Tensor, dict[str, Tensor]]:
         """The priming phase: the anchors alone, at their weights, shape the encoder."""
-        z = self.encode(batch.obs)
+        z, batch = self.encode(batch.obs), self.aligned(batch)
         parts: dict[str, Tensor] = {}
         total = self._add_anchors(batch, z, z.new_zeros(()), parts, True)
         return total, parts
+
+    def pred_first_loss(self, batch: Batch) -> tuple[Tensor, dict[str, Tensor]]:
+        """The phase before the run proper in which only the predictor learns."""
+        with torch.no_grad():
+            z = self.encode(batch.obs)
+        return self._predictor_loss(z, self.aligned(batch).actions if self.use_actions else None)
 
     def _predictor_loss(self, z: Tensor, actions: Tensor | None) -> tuple[Tensor, dict[str, Tensor]]:
         """The prediction losses, weighted as in the main objective, for a predictor that learns
@@ -324,7 +432,7 @@ class FlatModel(nn.Module):
     def posthoc_loss(self, batch: Batch) -> tuple[Tensor, dict[str, Tensor]]:
         with torch.no_grad():
             z = self.encode(batch.obs)
-        return self._predictor_loss(z, batch.actions)
+        return self._predictor_loss(z, self.aligned(batch).actions)
 
     @torch.no_grad()
     def update_target(self, momentum: float) -> None:
@@ -359,6 +467,7 @@ def _collect(model: FlatModel, world: DotWorld, episodes: int, chunk: int = 128)
     for start in range(0, episodes, chunk):
         batch = world.sample(min(chunk, episodes - start))
         zs.append(model.encode(batch.obs).cpu())
+        batch = model.aligned(batch)
         if batch.actions is not None:
             acts.append(batch.actions.cpu())
         if batch.bg_code is not None:
@@ -467,7 +576,7 @@ def evaluate_flat(model: FlatModel, cfg: FlatCfg, dev: DeviceInfo) -> dict:
     # episode means removed. lin_r2 is dominated by where an object is in the episode as a whole;
     # this one asks whether its motion is followed. It is also the only fair read-out for the
     # adapted representation, which cannot hold absolute positions by construction.
-    moving = [name for name in tr["factors"] if name != "wall"]
+    moving = [name for name in tr["factors"] if name != "wall"]  # a wandering camera moves too
     within = RidgeProbe().fit(
         centred(tr["z"]).flatten(0, 1), {name: centred(tr["factors"][name]).flatten(0, 1) for name in moving}
     )
@@ -521,7 +630,8 @@ def evaluate_flat(model: FlatModel, cfg: FlatCfg, dev: DeviceInfo) -> dict:
     # Planning needs single frames to be embeddable, which the adapted representation is not.
     if cfg.plan and model.use_actions and not model.adapt:
         plan_world = DotWorld(cfg.world, dev.device, cfg.seed + 3_000_003)
-        out.update(evaluate_planning(plan_world, model.embed, model.step_latent, cfg.plan_episodes))
+        view = {"context": cfg.context}
+        out.update(evaluate_planning(plan_world, model.embed, model.step_latent, cfg.plan_episodes, **view))
         if "agent" in f_tr:
             # The same task with the goal stated on the agent alone: the planner's cost is the
             # distance between the agent's positions as the linear probe reads them off the
@@ -531,7 +641,10 @@ def evaluate_flat(model: FlatModel, cfg: FlatCfg, dev: DeviceInfo) -> dict:
             # (Same episodes as above, other goals; it runs last, so nothing else changes.)
             plan_world = DotWorld(cfg.world, dev.device, cfg.seed + 3_000_003)
             out.update(evaluate_planning(plan_world, model.embed, model.step_latent, cfg.plan_episodes,
-                                         readout=probe.reader("agent", dev.device), prefix="plan_agent"))
+                                         readout=probe.reader("agent", dev.device), prefix="plan_agent", **view))
+            rank_world = DotWorld(cfg.world, dev.device, cfg.seed + 11_000_003)
+            episodes = min(128, cfg.probe_test_eps)
+            out.update(plan_ranking(rank_world, model.embed, model.step_latent, episodes, **view))
     return out
 
 
@@ -547,6 +660,24 @@ def run_flat(cfg: FlatCfg, dev: DeviceInfo, log: Callable[[str], None] | None = 
     model = FlatModel(cfg, dev).to(dev.device)
     if model.receptor is not None:
         model.receptor.calibrate(world.sample(64).obs.flatten(0, 1))
+    # Where training episodes come from. Phases before the run proper have streams of their own
+    # and leave this one untouched; with a finite data set they shuffle the same episodes.
+    stored = StoredEpisodes(world, cfg.train_episodes, data_seed + 12_000_003) if cfg.train_episodes > 0 else None
+
+    def episodes_from(offset: int, world_cfg: WorldCfg = cfg.world) -> DotWorld | StoredEpisodes:
+        if stored is not None and world_cfg == cfg.world:
+            return stored.shuffled(data_seed + offset)
+        return DotWorld(world_cfg, dev.device, data_seed + offset)
+
+    source: DotWorld | StoredEpisodes | Replay = world if stored is None else stored
+    loss_fn = model.loss
+    if model.replay > 0:
+        source = Replay(source, cfg.replay, cfg.replay_pool, cfg.replay_top, data_seed + 13_000_003)
+
+        def loss_fn(batch: Batch) -> tuple[Tensor, dict[str, Tensor]]:
+            result = model.loss(batch)
+            source.feedback(model.surprise)
+            return result
 
     # One fixed set of episodes is embedded again and again during training, as it is and with
     # one ingredient at a time exchanged between episodes: which ingredient the embedding holds,
@@ -600,23 +731,39 @@ def run_flat(cfg: FlatCfg, dev: DeviceInfo, log: Callable[[str], None] | None = 
         # without priming sees. The anchors draw no random numbers (temporal discrimination
         # apart), so the regulariser's directions are the same too, and the two runs differ in
         # the encoder they start from.
-        prime_world = DotWorld(cfg.world, dev.device, data_seed + 6_000_003)
+        prime_cfg = cfg.world
+        if cfg.prime_background != "same":
+            prime_cfg = replace(cfg.world, background=cfg.prime_background)
+        prime_world = episodes_from(6_000_003, prime_cfg)
         prime_history, diverged = fit(
             model, prime_world, params, model.prime_steps, cfg, model.prime_loss, prime_tracker, log
         )
         model.sync_target()  # an EMA target starts the run proper as a copy of the primed encoder
         if log is not None and not diverged:
             log("primed; the run proper starts with a fresh optimiser")
+    pred_history: list[dict] = []
+    if model.pred_first > 0 and not diverged:
+        if log is not None:
+            log(f"{model.pred_first} steps on the predictor alone; the encoder stands still")
+        # A short phase with a short warm-up. It draws no random numbers from the global
+        # generator, so the run proper differs from a run without it only in its predictor.
+        short = replace(cfg, warmup=min(cfg.warmup, max(1, model.pred_first // 10)))
+        pred_history, diverged = fit(
+            model, episodes_from(10_000_003), list(model.predictor.parameters()), model.pred_first, short,
+            model.pred_first_loss, None, log
+        )
+        if log is not None and not diverged:
+            log("the encoder joins; the run proper starts with a fresh optimiser")
     if not diverged:
         history, diverged = fit(
-            model, world, params, cfg.steps, cfg, model.loss, tracker, log, restart_at=model.anchor_start
+            model, source, params, cfg.steps, cfg, loss_fn, tracker, log, restart_at=model.anchor_start
         )
     posthoc_history: list[dict] = []
     if model.posthoc and not diverged:
         if log is not None:
             log("encoder frozen; fitting the action-conditioned predictor")
         posthoc_history, diverged = fit(
-            model, world, model.start_posthoc(), cfg.posthoc_steps, cfg, model.posthoc_loss, None, log
+            model, source, model.start_posthoc(), cfg.posthoc_steps, cfg, model.posthoc_loss, None, log
         )
     dev.synchronize()
     train_seconds = time.time() - started
@@ -632,6 +779,7 @@ def run_flat(cfg: FlatCfg, dev: DeviceInfo, log: Callable[[str], None] | None = 
         with dev.exact() as exact:  # measurements never use reduced precision
             model.dev = exact
             metrics = evaluate_flat(model, cfg, exact)
+        metrics["settled_at"] = settled_step(track)
 
     return {
         "kind": "flat",
@@ -643,5 +791,29 @@ def run_flat(cfg: FlatCfg, dev: DeviceInfo, log: Callable[[str], None] | None = 
         "track": track,
         "history": history,
         "prime_history": prime_history,
+        "pred_history": pred_history,
         "posthoc_history": posthoc_history,
+        # Not for the JSON file: the runner stores the weights in a file of their own.
+        "weights": {name: value.detach().cpu() for name, value in model.state_dict().items()},
     }
+
+
+def load_flat(path: str | Path, dev: DeviceInfo) -> tuple[FlatModel, FlatCfg]:
+    """The trained model of a finished run, from the weights file that the runner stored, ready
+    to be measured: `evaluate_flat(model, cfg, dev)` gives the metrics of the result file."""
+    saved = torch.load(path, map_location="cpu", weights_only=True)
+    stored = dict(saved["config"])
+
+    def known(cls, values: dict) -> dict:  # a file from later code may hold fields this code lacks
+        extra = set(values) - {f.name for f in fields(cls)}
+        if extra:
+            raise ValueError(f"{path} was made with unknown {cls.__name__} fields {sorted(extra)}")
+        return values
+
+    # Fields that are newer than the file take their defaults, which change nothing (compat.py).
+    cfg = FlatCfg(**known(FlatCfg, {**stored, "world": WorldCfg(**known(WorldCfg, stored["world"]))}))
+    model = FlatModel(cfg, dev)
+    if model.posthoc:
+        model.start_posthoc()  # the predictor of a post-hoc run is the one fitted afterwards
+    model.load_state_dict(saved["state"])
+    return model.to(dev.device), cfg

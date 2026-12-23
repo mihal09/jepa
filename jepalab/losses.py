@@ -63,6 +63,55 @@ def vicreg_terms(x: Tensor, gamma: float = 1.0, eps: float = 1e-4) -> tuple[Tens
     return var_loss, cov_loss
 
 
+def visreg_loss(x: Tensor, num_slices: int = 256, eps: float = 1e-4) -> Tensor:
+    """x: [..., N, D] -> the VISReg term (Wu, Balestriero & Levine 2026, algorithm 1), computed over
+    the N axis and averaged over the leading axes: scale + shape + centre, each at weight 1.
+
+      scale   mean over dimensions of (1 - std)^2
+      shape   sliced Wasserstein distance to a Gaussian: random projections of the code, sorted,
+              against the quantiles of N(0, 1). It sees the code divided by its own standard
+              deviations, through which no gradient flows, so it cannot trade scale for shape
+      centre  mean over dimensions of the squared mean
+    Where SIGReg tests scale and shape at once, this keeps every dimension's scale apart from
+    the rest: like VICReg's variance term it is a pressure per dimension.
+    """
+    n, d = x.shape[-2], x.shape[-1]
+    mu = x.mean(dim=-2, keepdim=True)
+    x = x - mu
+    std = (x.square().mean(dim=-2, keepdim=True) + eps**2).sqrt()  # smooth where a dimension is dead
+    directions = torch.randn(d, num_slices, device=x.device, dtype=x.dtype)
+    directions = directions / directions.norm(dim=0, keepdim=True)
+    projected = ((x / std.detach()) @ directions).sort(dim=-2).values  # [..., N, slices]
+    ranks = torch.arange(1, n + 1, device=x.device, dtype=x.dtype) / (n + 1)
+    quantiles = math.sqrt(2.0) * torch.erfinv(2.0 * ranks - 1.0)  # the inverse CDF of N(0, 1)
+    scale, shape = (1.0 - std).square().mean(), (projected - quantiles.unsqueeze(-1)).square().mean()
+    return scale + shape + mu.square().mean()
+
+
+def ridge_residual(x: Tensor, y: Tensor, noise: float) -> Tensor:
+    """What the best linear read-out leaves unexplained: the mean squared error, per column of
+    y [N, K], of reading y off x [N, D] when noise of standard deviation `noise` is added to every
+    dimension of x. The read-out is solved for this very batch (a ridge regression of strength
+    noise^2), so nothing is learnt.
+
+    The usual anchor reads the code through a small network that has to learn how. If the code
+    shows it nothing in the first steps, it learns to ignore the code, and the encoder gets no
+    gradient that would change this. Here the read-out is always the best one for the code as it
+    is, so any trace of y in x is worth making larger.
+
+    How large is set by `noise`, in the units of the code. Without it an arbitrarily small trace
+    would explain y completely and the anchor would be content. Rows are centred, so the value
+    for an x that says nothing is the variance of y.
+    """
+    x, y = x - x.mean(dim=0), y - y.mean(dim=0)
+    n = x.shape[0]
+    gram, moment = x.T @ x / n, x.T @ y / n
+    # Cholesky rather than a general solver: the matrix is symmetric and at least noise^2.
+    factor = torch.linalg.cholesky(gram + noise**2 * torch.eye(x.shape[1], device=x.device, dtype=x.dtype))
+    explained = torch.linalg.solve_triangular(factor, moment, upper=False).square().sum(dim=0)
+    return (y.square().mean(dim=0) - explained).mean()
+
+
 def split_parts(dim: int) -> dict[str, slice]:
     """The two codes of the `split` mode: which dimensions get which term of the regulariser."""
     if dim < 2:
@@ -90,12 +139,14 @@ class Regularizer(nn.Module):
     the `batch` mode, and not by its own sample count (T in `time`, B*T in the pooled modes).
     One weight then means the same pressure against the same departure from the Gaussian in
     every mode, and the modes differ only in which set of samples has to look Gaussian.
+
+    With VISReg, `var_w` multiplies the whole term (its three parts keep equal weights).
     """
 
     def __init__(self, kind: str = "sigreg", mode: str = "batch", var_w: float = 16.0, cov_w: float = 8.0,
                  mix: float = 0.5):
         super().__init__()
-        if kind not in ("none", "sigreg", "vicreg"):
+        if kind not in ("none", "sigreg", "vicreg", "visreg"):
             raise ValueError(f"unknown regulariser {kind!r}")
         if mode not in ("batch", "flat", "time", "centered", "mixed", "split"):
             raise ValueError(f"unknown regulariser mode {mode!r}")
@@ -117,6 +168,8 @@ class Regularizer(nn.Module):
         x = self._samples(z, mode)
         if self.kind == "sigreg":
             return self.sigreg(x, z.shape[0])
+        if self.kind == "visreg":
+            return self.var_w * visreg_loss(x)
         var_loss, cov_loss = vicreg_terms(x)
         return self.var_w * var_loss + self.cov_w * cov_loss
 

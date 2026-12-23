@@ -367,6 +367,134 @@ def exp14() -> list[Condition]:
     ]
 
 
+def exp15() -> list[Condition]:
+    """Who gets the first say. The race for the code ends within some 150 steps (exp6, exp14), and
+    under SIGReg the feature that the untrained network answers to most strongly wins it; under
+    `var` the agent wins on every seed (exp10). Two explanations, one intervention for each:
+      visreg      a penalty on each dimension's own scale helps the weaker feature to catch up,
+                  one on scale and shape at once does not. VISReg asks for a Gaussian as SIGReg
+                  does, but with the scale term kept apart
+      ramp        the penalty decides before prediction has a say: here it grows from nothing to
+                  its weight over 500 steps
+      predfirst   the same, the other way round: the predictor learns to use the action on the
+                  untrained encoder (300 steps) before the encoder starts to move
+    In the world with a static background the question is whether an anchor of weight 1, dead
+    under SIGReg on every seed (exp1, exp2), comes to life under VISReg."""
+    common = {"log_every": 50, "track_every": 10}
+    moving, static = WorldCfg(distractor=True), WorldCfg(background="static")
+    visreg = {"reg_kind": "visreg"}
+    return [
+        Condition("moving-visreg", "flat", FlatCfg(world=moving, **visreg, **common)),
+        Condition("moving-ramp", "flat", FlatCfg(world=moving, reg_ramp=500, **common)),
+        Condition("moving-predfirst", "flat", FlatCfg(world=moving, pred_first=300, **common)),
+        Condition("static-visreg-idm", "flat", FlatCfg(world=static, idm_w=1.0, **visreg, **common)),
+        Condition("static-visreg-reward", "flat", FlatCfg(world=static, reward_w=1.0, **visreg, **common)),
+    ]
+
+
+# exp13's world with every trap in it, and what it calls recipe-noprime: the regulariser within
+# the episode and both anchors from the first step. The anchors live on two seeds of four there.
+TRAPS = WorldCfg(background="static", distractor=True, walls=True, reward="door")
+NO_HEAD_START = {"reg_mode": "centered", "idm_w": 1.0, "reward_w": 1.0, "plan_episodes": 1024}
+
+
+def exp16() -> list[Condition]:
+    """An anchor that cannot die. The action anchor of weight 1 dies where its reader, a small
+    network, learns to ignore the code before the code holds anything of the agent. Three
+    readers, everything else as in the runs where it died (exp1's static-sigreg-idm, 4 seeds of
+    4, and exp13's traps-recipe-noprime, 2 of 4):
+      ridge    nothing to learn: the best linear read-out, solved anew for every batch
+      delta    a network that sees only the difference of the two codes, in which nothing that
+               stands still can drown the agent
+      delta3   the same over three steps, all three actions to be read"""
+    readers = {"ridge": {"idm_kind": "ridge"}, "delta": {"idm_kind": "delta"},
+               "delta3": {"idm_kind": "delta", "idm_span": 3}}
+    worlds = {"static": (WorldCfg(background="static"), {"idm_w": 1.0}), "traps": (TRAPS, NO_HEAD_START)}
+    return [
+        Condition(f"{wname}-{rname}", "flat", FlatCfg(world=world, log_every=50, track_every=50, **fields, **reader))
+        for wname, (world, fields) in worlds.items()
+        for rname, reader in readers.items()
+    ]
+
+
+def exp17() -> list[Condition]:
+    """How closely must the camera be tied to the agent? In exp12 it follows every move exactly,
+    and the plain method keeps the agent although a static background fills the picture. Here it
+    follows a share of each move (gain25, gain50, gain75), or wanders by itself with moves like
+    the agent's (wander): the picture then shifts just as much, but not through the agent's
+    doing. The ends of the scale exist: exp1's static-sigreg-none (a camera that stands still)
+    and exp12's staticego-baseline (one that follows completely)."""
+    cameras = {f"gain{round(100 * gain)}": {"camera_gain": gain} for gain in (0.25, 0.5, 0.75)}
+    cameras["wander"] = {"camera": "wander"}
+    return [
+        Condition(f"staticego-{name}", "flat",
+                  FlatCfg(world=WorldCfg(background="static", egocentric=True, **camera), plan_episodes=1024,
+                          track_every=50))
+        for name, camera in cameras.items()
+    ]
+
+
+def exp18() -> list[Condition]:
+    """Does JEPA prefer the agent only because it sees one frame at a time? One frame shows where
+    the distractor is and not where it is heading, so the predictor cannot follow it, while the
+    agent's move is given by the action. With two frames the distractor's heading is visible and
+    both can be predicted. If the distractor now takes the code under `var` and `vicreg` too,
+    where the agent won on every seed (exp10), the preference was blindness and any model with a
+    memory needs an outside signal for what matters. `var-idm` adds one: the action anchor.
+    Episodes have 17 frames, so that there are 16 codes as before."""
+    world = WorldCfg(distractor=True, T=17)
+    var = {"reg_kind": "vicreg", "cov_w": 0.0}
+    arms = {"sigreg": {}, "var": var, "vicreg": {"reg_kind": "vicreg"}, "var-idm": {**var, "idm_w": 1.0}}
+    return [
+        Condition(f"moving2-{name}", "flat", FlatCfg(world=world, context=2, log_every=50, track_every=10, **fields))
+        for name, fields in arms.items()
+    ]
+
+
+def exp21() -> list[Condition]:
+    """From being in the code to being used. The wall stops the agent in 3-4 % of the steps, so
+    even a code that holds the wall gives the predictor few examples of what it does, and in
+    exp11 the wall came in through a reward that all but spells out where the door is. Here:
+      touch          a second sense instead of a reward: from the code and the action, say whether
+                     the wall will stop the agent
+      replay         no outside signal; half of every batch are recent episodes that held the
+                     largest prediction errors
+      touch-replay   both
+      value-replay   exp11's value-door with replay
+      value-sparse   a reward that is paid only within 0.2 of the door
+    Reference: exp11's walls-centered and walls-value-door, the same runs without all this."""
+    walls = WorldCfg(walls=True)
+    door = replace(walls, reward="door")
+    common = {"reg_mode": "centered", "plan_episodes": 1024, "log_every": 50, "track_every": 50}
+    arms = {
+        "touch": (walls, {"touch_w": 1.0}),
+        "replay": (walls, {"replay": 0.5}),
+        "touch-replay": (walls, {"touch_w": 1.0, "replay": 0.5}),
+        "value-replay": (door, {"reward_w": 1.0, "replay": 0.5}),
+        "value-sparse": (replace(door, reward_reach=0.2), {"reward_w": 1.0}),
+    }
+    return [
+        Condition(f"walls-{name}", "flat", FlatCfg(world=world, **common, **fields))
+        for name, (world, fields) in arms.items()
+    ]
+
+
+def exp23() -> list[Condition]:
+    """Practice before experience. Priming the encoder with the action anchor, on the very world
+    it will live in, decides what the code holds long after the anchor is gone (exp7's
+    static-idm-prime, 4 seeds of 4). Can the practice take place in a made-up world, as the
+    brain's does before the eyes open?
+      empty      nothing but the agent. The encoder never meets a background before the run proper
+      patterns   random patterns behind the agent, new in every frame, so that they have to be
+                 ignored but never stand still as the real background does"""
+    return [
+        Condition(f"static-prime-{name}", "flat",
+                  FlatCfg(world=WorldCfg(background="static"), idm_w=1.0, prime_steps=1000, prime_only=True,
+                          prime_background=background, log_every=50, track_every=50))
+        for name, background in (("empty", "none"), ("patterns", "changing"))
+    ]
+
+
 EXPERIMENTS: dict[str, tuple[str, Callable[[], list[Condition]]]] = {
     "exp1": ("anchors versus the regulariser", exp1),
     "exp2": ("adaptation: regularising what changes within a trajectory", exp2),
@@ -382,6 +510,13 @@ EXPERIMENTS: dict[str, tuple[str, Callable[[], list[Condition]]]] = {
     "exp12": ("a sensor that moves with the agent", exp12),
     "exp13": ("every trap at once: what each ingredient of the recipe removes", exp13),
     "exp14": ("the early race, by intervention on the size of the blobs", exp14),
+    # The numbers follow PLAN_BADAN.md; those that are missing here are not written yet.
+    "exp15": ("who gets the first say: scale apart from shape, a slow penalty, the predictor first", exp15),
+    "exp16": ("an anchor that cannot die: read by a formula, or off the difference of two codes", exp16),
+    "exp17": ("how closely the camera must be tied to the agent", exp17),
+    "exp18": ("two frames at once: is the preference for the agent only blindness?", exp18),
+    "exp21": ("from being in the code to being used: touch, replay, a sparse reward", exp21),
+    "exp23": ("practice before experience: priming in a made-up world", exp23),
 }
 
 
@@ -402,5 +537,8 @@ def shrink(kind: str, cfg):
     if kind == "flat":
         small.update(posthoc_steps=10, plan_episodes=4)
         # The timing of the anchors has to fit into the few steps that are left.
-        small.update(prime_steps=min(cfg.prime_steps, 8), anchor_start=min(cfg.anchor_start, 8))
+        small.update(prime_steps=min(cfg.prime_steps, 8), anchor_start=min(cfg.anchor_start, 8),
+                     pred_first=min(cfg.pred_first, 8), reg_ramp=min(cfg.reg_ramp, 8))
+        # So does filling the store that episodes are replayed from.
+        small.update(train_episodes=min(cfg.train_episodes, 64), replay_pool=min(cfg.replay_pool, 16))
     return replace(cfg, **small)

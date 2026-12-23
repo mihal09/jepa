@@ -21,6 +21,18 @@ LATER_FIELDS: dict[str, dict[str, object]] = {
         "anchor_start": 0,
         "data_seed": -1,
         "noise_seed": -1,
+        "reg_ramp": 0,
+        "pred_first": 0,
+        "idm_kind": "pair",
+        "idm_span": 1,
+        "idm_noise": 0.1,  # read only by idm_kind "ridge", which is newer too
+        "touch_w": 0.0,
+        "prime_background": "same",
+        "context": 1,
+        "train_episodes": 0,
+        "replay": 0.0,
+        "replay_pool": 2048,  # read only with replay > 0
+        "replay_top": 0.25,
     },
 }
 
@@ -30,6 +42,9 @@ LATER_WORLD_FIELDS: dict[str, object] = {
     "agent_radius": 1.3,  # the blob radii used to be constants of the renderer
     "distractor_radius": 2.0,
     "egocentric": False,
+    "camera": "agent",  # read only with a moving camera, which is newer too
+    "camera_gain": 1.0,
+    "reward_reach": 0.0,
 }
 
 

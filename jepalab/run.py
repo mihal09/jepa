@@ -12,6 +12,9 @@ Nothing of value lives only in the terminal. A grid leaves in results/<experimen
     <condition>/seed<k>.log        the lines of that run alone (kept even if the run is killed half-way)
     <condition>/seed<k>.error.txt  the traceback, if the run failed
 
+The weights of flat models go to a directory of their own next to the results, which git ignores:
+weights/results/<experiment>/<condition>/seed<k>.pt (about 7 MB each; `flat.load_flat` reads them).
+
 A run whose JSON file exists is skipped, so an interrupted grid resumes where it stopped. That
 holds only if the file was made with the same configuration: a result of a different
 configuration (another --steps or --set, or defaults that have changed since) is neither reused
@@ -168,6 +171,13 @@ def write_json(path: Path, result: dict) -> None:
     os.replace(partial, path)  # a run killed half-way never leaves a truncated result
 
 
+def save_weights(path: Path, state: dict, cfg) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_suffix(".pt.partial")
+    torch.save({"config": dataclasses.asdict(cfg), "state": state}, partial)
+    os.replace(partial, path)
+
+
 def same_config(path: Path, cfg) -> bool:
     """Whether the result file at `path` was made with the configuration `cfg`. Fields that the
     file is too old to hold are read at their neutral values."""
@@ -267,9 +277,11 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(str(err.args[0]))
 
     root = Path(args.out) if args.out else ROOT / "results"
+    # Next to the results and not among them, so that adding the results to git leaves them out.
+    weights_dir = root.parent / "weights" / root.name
     if args.smoke:
-        root = root / "_smoke"
-    out_dir = root / args.experiment
+        root, weights_dir = root / "_smoke", weights_dir / "_smoke"
+    out_dir, weights_dir = root / args.experiment, weights_dir / args.experiment
     grid_log = out_dir / "run.log"
     command = shlex.join(["python", "-m", "jepalab.run", *(sys.argv[1:] if argv is None else argv)])
     setup_logging(grid_log, args.quiet)
@@ -281,7 +293,7 @@ def main(argv: list[str] | None = None) -> int:
         dev = pick_device(args.device, args.amp)
         LOG.info("%s (%s): %d runs on %s", args.experiment, title, len(jobs), dev.describe())
         LOG.info("torch %s, python %s, %s", torch.__version__, platform.python_version(), platform.platform())
-        LOG.info("results and logs in %s", out_dir)
+        LOG.info("results and logs in %s, weights in %s", out_dir, weights_dir)
 
         # Decide up front what happens to each run, so that results which are in the way are
         # announced at the start and not somewhere in the middle of the night.
@@ -340,6 +352,9 @@ def main(argv: list[str] | None = None) -> int:
                         "platform": platform.platform(),
                     },
                 )
+                weights = result.pop("weights", None)
+                if weights is not None:
+                    save_weights(weights_dir / cond.name / f"seed{seed}.pt", weights, cfg)
                 write_json(path, result)
                 error_path.unlink(missing_ok=True)
                 done += 1

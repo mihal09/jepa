@@ -14,13 +14,14 @@ agent. Episodes are generated directly on the training device.
 
 The camera normally looks at the whole arena from a fixed place. With ``egocentric`` it follows
 the agent instead: every frame shows the arena as seen from where the agent is, so nothing that
-stands still in the arena stands still in the picture.
+stands still in the arena stands still in the picture. The camera can also follow the agent only
+part of the way (``camera_gain``), or wander about on its own (``camera="wander"``).
 """
 
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import torch
 import torch.nn.functional as F
@@ -72,6 +73,17 @@ class WorldCfg:
     # - 0.5. The agent then sits in the middle of every frame, and the rest of the arena shifts
     # against its movement. The arena is drawn slightly brighter than its surroundings.
     egocentric: bool = False
+    # What the moving camera does (read only with `egocentric`).
+    #   agent   it follows the agent, by the share `camera_gain` of every move: 1 keeps the agent in
+    #           the middle of the picture, 0 is a camera that stands still
+    #   wander  it moves by itself, in steps drawn like the agent's own actions but independent of
+    #           them. The picture then shifts as much as under a camera that follows the agent,
+    #           and the shift says nothing about what the agent does
+    camera: str = "agent"
+    camera_gain: float = 1.0
+    # door reward only: 0 pays minus the distance to the door everywhere. A value > 0 pays only
+    # within that distance of the door, from 0 at its edge to 1 in the door, and nothing elsewhere.
+    reward_reach: float = 0.0
 
 
 # Results made before these fields existed are read as if they held the defaults (see compat.py).
@@ -95,29 +107,39 @@ def factor_names(cfg: WorldCfg) -> tuple[str, ...]:
     names += [f"ou{i}" for i in range(len(cfg.ou_taus))]
     if cfg.walls:
         names.append("wall")
+    if camera_wanders(cfg):
+        names.append("camera")
     return tuple(names)
+
+
+def camera_wanders(cfg: WorldCfg) -> bool:
+    """Whether the camera has a path of its own, which is then a factor of the world."""
+    return cfg.egocentric and cfg.camera == "wander"
 
 
 def ingredient_names(cfg: WorldCfg) -> tuple[str, ...]:
     """What a frame is drawn from: the objects, then "background" and "wall" where the world has
     them. `DotWorld.swapped` can exchange each of these between episodes."""
-    names = [name for name in factor_names(cfg) if name != "wall"]
+    names = [name for name in factor_names(cfg) if name not in ("wall", "camera")]
     if cfg.background != "none":
         names.append("background")
     if cfg.walls:
         names.append("wall")
+    if camera_wanders(cfg):
+        names.append("camera")
     return tuple(names)
 
 
 @dataclass
 class Batch:
-    obs: Tensor  # [B, T, 3, S, S]
+    obs: Tensor | None  # [B, T, 3, S, S]; None in stored episodes, which keep what frames are drawn from
     actions: Tensor | None  # [B, T-1, 2]; present when the world has an agent
     factors: dict[str, Tensor]  # name -> [B, T, d], the ground truth that probes try to read out
     reward: Tensor | None  # [B, T]
     bg_code: Tensor | None  # [B, 3*r*r], unit variance; only for a static background
     bg: Tensor | None  # [B, T, 3, r, r], the low-resolution background that was drawn
     wall: Tensor | None  # [B, 2] = (x of the wall, y of the door)
+    stopped: Tensor | None = None  # [B, T-1], bool: the wall stopped the agent; in worlds with a wall
 
 
 def _reflect(x: Tensor, lo: float, hi: float) -> Tensor:
@@ -142,6 +164,16 @@ class DotWorld:
             raise ValueError("the door reward needs both the agent and the wall")
         if cfg.egocentric and not cfg.agent:
             raise ValueError("an egocentric view needs an agent to follow")
+        if cfg.camera not in ("agent", "wander"):
+            raise ValueError(f"unknown camera {cfg.camera!r}")
+        if not 0.0 <= cfg.camera_gain <= 1.0:
+            raise ValueError("the camera follows the agent by a share between 0 and 1")
+        if not cfg.egocentric and (cfg.camera != "agent" or cfg.camera_gain != 1.0):
+            raise ValueError("camera and camera_gain describe a moving camera: set egocentric as well")
+        if cfg.camera == "wander" and cfg.camera_gain != 1.0:
+            raise ValueError("a wandering camera follows nobody, so camera_gain has no meaning for it")
+        if cfg.reward_reach < 0 or (cfg.reward_reach > 0 and cfg.reward != "door"):
+            raise ValueError("reward_reach is a distance and applies to the door reward only")
         if min(cfg.agent_radius, cfg.distractor_radius) <= 0:
             raise ValueError("blob radii must be positive")
         if cfg.walls and not cfg.agent:
@@ -169,19 +201,32 @@ class DotWorld:
 
     def step_agent(self, pos: Tensor, action: Tensor, wall: Tensor | None) -> Tensor:
         """One step of the agent's true dynamics. pos, action: [N, 2]; wall: [N, 2] or None."""
+        return self._move(pos, action, wall)[0]
+
+    def _move(self, pos: Tensor, action: Tensor, wall: Tensor | None) -> tuple[Tensor, Tensor | None]:
+        """The agent's next position and, in a world with a wall, whether the wall stopped it."""
         cfg = self.cfg
         new = (pos + action).clamp(cfg.margin, 1.0 - cfg.margin)
         if wall is None:
-            return new
+            return new, None
         wall_x, door_y = wall[:, 0], wall[:, 1]
         crosses = (pos[:, 0] - wall_x) * (new[:, 0] - wall_x) < 0
         in_door = (pos[:, 1] - door_y).abs() < cfg.door_half
         blocked = crosses & ~in_door
-        return torch.stack([torch.where(blocked, pos[:, 0], new[:, 0]), new[:, 1]], dim=1)
+        return torch.stack([torch.where(blocked, pos[:, 0], new[:, 0]), new[:, 1]], dim=1), blocked
 
-    def render(self, pos: dict[str, Tensor], bg: Tensor | None, wall: Tensor | None) -> Tensor:
-        """pos: name -> [N, 2] as (x, y); bg: [N, 3, r, r] or None; wall: [N, 2] or None.
-        Returns images [N, 3, S, S]."""
+    def eye(self, agent: Tensor, camera: Tensor | None) -> Tensor:
+        """The arena point in the middle of the picture of a moving camera. agent: [N, 2];
+        camera: [N, 2], the place of a camera that wanders, else None."""
+        if camera is not None:
+            return camera
+        gain = self.cfg.camera_gain
+        return agent if gain == 1.0 else 0.5 + gain * (agent - 0.5)
+
+    def render(self, pos: dict[str, Tensor], bg: Tensor | None, wall: Tensor | None,
+               camera: Tensor | None = None) -> Tensor:
+        """pos: name -> [N, 2] as (x, y); bg: [N, 3, r, r] or None; wall: [N, 2] or None;
+        camera: [N, 2], given only where the camera wanders. Returns images [N, 3, S, S]."""
         size = self.cfg.size
         n = next(iter(pos.values())).shape[0]
         # The arena coordinates that each pixel of the frame shows.
@@ -189,7 +234,7 @@ class DotWorld:
         gy = self.grid.view(1, size, 1)
         inside = None
         if self.cfg.egocentric:
-            eye = pos["agent"]
+            eye = self.eye(pos["agent"], camera)
             gx = gx + (eye[:, 0].view(n, 1, 1) - 0.5)  # [N, 1, S]
             gy = gy + (eye[:, 1].view(n, 1, 1) - 0.5)  # [N, S, 1]
             inside = (gx >= 0.0) & (gx < 1.0) & (gy >= 0.0) & (gy < 1.0)  # [N, S, S]: the arena
@@ -226,27 +271,31 @@ class DotWorld:
         """Frame t of a sampled batch, redrawn with the agent moved to `agent` ([B, 2])."""
         pos = {"agent": agent}
         for name, traj in batch.factors.items():
-            if name not in ("agent", "wall"):
+            if name not in ("agent", "wall", "camera"):
                 pos[name] = traj[:, t]
         bg = None if batch.bg is None else batch.bg[:, t]
-        return self.render(pos, bg, batch.wall)
+        camera = batch.factors["camera"][:, t] if "camera" in batch.factors else None
+        return self.render(pos, bg, batch.wall, camera)
 
-    def _render_episodes(self, pos: dict[str, Tensor], bg: Tensor | None, wall: Tensor | None) -> Tensor:
-        """`render` for whole episodes. pos: name -> [B, T, 2]; bg: [B, T, 3, r, r] or None;
-        wall: [B, 2] or None. Returns [B, T, 3, S, S]."""
-        b, t = next(iter(pos.values())).shape[:2]
+    def _render_episodes(self, factors: dict[str, Tensor], bg: Tensor | None, wall: Tensor | None) -> Tensor:
+        """`render` for whole episodes. factors: name -> [B, T, 2], the wall's entry is not read;
+        bg: [B, T, 3, r, r] or None; wall: [B, 2] or None. Returns [B, T, 3, S, S]."""
+        pos = {name: p.reshape(-1, 2) for name, p in factors.items() if name not in ("wall", "camera")}
+        b, t = next(iter(factors.values())).shape[:2]
         return self.render(
-            {name: p.reshape(b * t, 2) for name, p in pos.items()},
+            pos,
             None if bg is None else bg.reshape(b * t, *bg.shape[2:]),
             None if wall is None else wall.repeat_interleave(t, dim=0),
+            factors["camera"].reshape(b * t, 2) if "camera" in factors else None,
         ).view(b, t, CHANNELS, self.cfg.size, self.cfg.size)
 
     def swapped(self, batch: Batch, name: str) -> Tensor:
         """The observations of `batch`, [B, T, 3, S, S], redrawn with one ingredient taken from
-        the neighbouring episode of the batch: an object (by its factor name), "background" or
-        "wall" (see `ingredient_names`). Everything else stays as it was, so the change in a
-        model's embeddings shows how much they depend on that one ingredient. Only the picture
-        changes: with another wall drawn, the agent still follows the path it actually took.
+        the neighbouring episode of the batch: an object (by its factor name), "background",
+        "wall" or the path of a wandering "camera" (see `ingredient_names`). Everything else
+        stays as it was, so the change in a model's embeddings shows how much they depend on
+        that one ingredient. Only the picture changes: with another wall drawn, the agent still
+        follows the path it actually took.
         Needs at least two episodes."""
         pos = {key: value for key, value in batch.factors.items() if key != "wall"}
         bg, wall = batch.bg, batch.wall
@@ -257,6 +306,11 @@ class DotWorld:
         else:
             pos[name] = pos[name].roll(1, dims=0)
         return self._render_episodes(pos, bg, wall)
+
+    def redrawn(self, batch: Batch) -> Batch:
+        """A batch stored without its frames, with the frames drawn again: the same pictures as
+        when it was sampled, since everything that is random in a frame is stored."""
+        return replace(batch, obs=self._render_episodes(batch.factors, batch.bg, batch.wall))
 
     # ------------------------------------------------------------------ sampling
 
@@ -271,15 +325,18 @@ class DotWorld:
         if cfg.walls:
             wall = torch.stack([0.3 + 0.4 * rng.rand(b), 0.25 + 0.5 * rng.rand(b)], dim=1)
 
-        actions = None
+        actions = stopped = None
         if cfg.agent:
             actions = (2 * rng.rand(b, t - 1, 2) - 1) * cfg.agent_step
             p = lo + span * rng.rand(b, 2)
-            traj = [p]
+            traj, stops = [p], []
             for i in range(t - 1):
-                p = self.step_agent(p, actions[:, i], wall)
+                p, stop = self._move(p, actions[:, i], wall)
                 traj.append(p)
+                stops.append(stop)
             pos["agent"] = torch.stack(traj, dim=1)
+            if wall is not None:
+                stopped = torch.stack(stops, dim=1)
 
         if cfg.distractor:
             q = lo + span * rng.rand(b, 2)
@@ -328,7 +385,15 @@ class DotWorld:
         elif cfg.background == "changing":
             bg = cfg.bg_strength * rng.randn(b, t, CHANNELS, r, r)
 
-        obs = self._render_episodes(pos, bg, wall)
+        camera = None
+        if camera_wanders(cfg):  # drawn last, so that everything else is what it is without it
+            shifts = (2 * rng.rand(b, t - 1, 2) - 1) * cfg.agent_step
+            c = lo + span * rng.rand(b, 2)
+            traj = [c]
+            for i in range(t - 1):
+                c = (c + shifts[:, i]).clamp(lo, hi)
+                traj.append(c)
+            camera = torch.stack(traj, dim=1)
 
         reward = None
         if cfg.agent and cfg.reward == "goal":
@@ -336,9 +401,12 @@ class DotWorld:
         elif cfg.reward == "chase":
             reward = -(pos["agent"] - pos["stoch"]).norm(dim=-1)
         elif cfg.reward == "door":
-            reward = -(pos["agent"] - wall.unsqueeze(1)).norm(dim=-1)  # to the middle of the door
+            distance = (pos["agent"] - wall.unsqueeze(1)).norm(dim=-1)  # to the middle of the door
+            reward = -distance if cfg.reward_reach == 0 else (1.0 - distance / cfg.reward_reach).clamp_min(0.0)
 
         factors = dict(pos)
         if wall is not None:
             factors["wall"] = wall.unsqueeze(1).expand(b, t, 2).contiguous()
-        return Batch(obs, actions, factors, reward, bg_code, bg, wall)
+        if camera is not None:
+            factors["camera"] = camera
+        return self.redrawn(Batch(None, actions, factors, reward, bg_code, bg, wall, stopped))

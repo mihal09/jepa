@@ -49,16 +49,17 @@ class Encoder(nn.Module):
     """Per-frame CNN with three levels (1/2, 1/4 and 1/8 of the input resolution).
 
     The embedding is a linear read-out of the flattened last feature map. There is no global
-    pooling, because pooling would throw away where things are.
+    pooling, because pooling would throw away where things are. With frames > 1 the input is that
+    many consecutive frames, stacked as channels.
     """
 
-    def __init__(self, dim: int = 64, width: int = 32, size: int = 32, head: bool = True):
+    def __init__(self, dim: int = 64, width: int = 32, size: int = 32, head: bool = True, frames: int = 1):
         super().__init__()
         if size % 8:
             raise ValueError("image size must be divisible by 8")
         if width % 8:
             raise ValueError("width must be divisible by 8 (GroupNorm uses 8 groups)")
-        self.stem = ConvBlock(CHANNELS, width, 1)
+        self.stem = ConvBlock(CHANNELS * frames, width, 1)
         self.blocks = nn.ModuleList(
             [ConvBlock(width, 2 * width, 2), ConvBlock(2 * width, 4 * width, 2), ConvBlock(4 * width, 8 * width, 2)]
         )

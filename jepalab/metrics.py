@@ -5,6 +5,7 @@ All float64 linear algebra runs on the CPU, because the Apple GPU backend has no
 
 from __future__ import annotations
 
+import math
 from collections.abc import Callable
 
 import torch
@@ -195,6 +196,22 @@ def sensitivity(z: Tensor, z_swapped: Tensor) -> float:
     if total < 1e-12:
         return float("nan")
     return float((z - z_swapped).square().sum(-1).mean()) / (2.0 * total)
+
+
+def settled_step(track: list[dict], tolerance: float = 0.1) -> int | None:
+    """When the content of the code was decided: the first tracked step of the run proper from
+    which the share of every ingredient (`sens`) stays within `tolerance` of its final value.
+    None if a share is undefined at the end (a code that does not vary)."""
+    rows = [row for row in track if row["step"] >= 0]
+    if not rows or not all(math.isfinite(value) for value in rows[-1]["sens"].values()):
+        return None
+    final, settled = rows[-1]["sens"], rows[-1]["step"]
+    for row in reversed(rows):
+        # Written so that a share that is not a number counts as not settled.
+        if not all(abs(row["sens"][name] - value) <= tolerance for name, value in final.items()):
+            break
+        settled = row["step"]
+    return settled
 
 
 @torch.no_grad()
